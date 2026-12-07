@@ -6,7 +6,7 @@
 
 **Covers:** R5.4, R3.4
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t05`)
+**Status:** `✅` verified (branch `phase/01-local-deployment`)
 
 - [x] R5.4's criterion holds: editing the profile's name, tagline or current focus changes the hero
 - [x] R3.4's criterion holds: Vitest shows the title helper yields the name and the description helper yields `<name>: <tagline>`, and the built page's tab title matches
