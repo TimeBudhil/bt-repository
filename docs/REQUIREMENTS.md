@@ -39,28 +39,28 @@ _Last updated: 2026-12-07_
 | R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `✅` |
 | R3.4 | Site name, `<title>` and meta description come from the profile content | Changing the name in `profile.ts` updates the browser tab title and the header | `✅` |
 
-### R4: Design tokens `🔵`
+### R4: Design tokens `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `🔵` |
-| R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `🔵` |
+| R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `✅` |
+| R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `✅` |
 
-### R5: Layout and chrome `🔵`
+### R5: Layout and chrome `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R5.1 | Sticky glass header pill, ported from the prototypes as a shared component, links to each section | Clicking a nav link scrolls to that section | `🔵` |
-| R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `🔵` |
-| R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `🔵` |
+| R5.1 | Sticky glass header pill, ported from the prototypes as a shared component, links to each section | Clicking a nav link scrolls to that section | `✅` |
+| R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `✅` |
+| R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
-| R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `🔵` |
+| R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
 
-### R6: Sections `🔵`
+### R6: Sections `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `🔵` |
+| R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `✅` |
 | R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `✅` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
@@ -75,13 +75,13 @@ _Last updated: 2026-12-07_
 | R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `✅` |
 | R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `✅` |
 
-### R8: Background motion `🔵`
+### R8: Background motion `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R8.1 | Four blobs float and travel with scroll (M4), driven by one `requestAnimationFrame` loop writing `transform`, with no React render per frame | Vitest covers the pure `blobPosition(t, p)`; React profiler shows 0 commits while scrolling | `🔵` |
-| R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `🔵` |
-| R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `🔵` |
+| R8.1 | Four blobs float and travel with scroll (M4), driven by one `requestAnimationFrame` loop writing `transform`, with no React render per frame | Vitest covers the pure `blobPosition(t, p)`; React profiler shows 0 commits while scrolling | `✅` |
+| R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
+| R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
 
 ### R9: Build, CI and deploy `🟡`
 
@@ -119,13 +119,13 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
 | N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `🔵` |
-| N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `🔵` |
+| N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 
 ### N2: Accessibility `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `🔵` |
+| N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `✅` |
 | N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `🔵` |
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `🔵` |
 
@@ -135,7 +135,7 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | N3.1 | Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | Manual pass of the main page and a thought page in each | `🔵` |
 | N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `🔵` |
-| N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `🔵` |
+| N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `✅` |
 
 ### N4: SEO `⬜`
 
