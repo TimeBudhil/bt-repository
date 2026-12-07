@@ -26,7 +26,7 @@ _Last updated: 2026-12-07_
 | Project row | One project's title, period, summary and tech list, separated by a rule; never a card | project card |
 | Rail | The two-column section layout: sticky section label left, content right | |
 | Scroll travel | A blob's path across the page driven by scroll progress | |
-| Section | One labelled block of the main page (About, Projects, Kind words, Thoughts, Contact) | |
+| Section | One labelled block of the main page (About, labelled "Who I am"; Projects, Kind words, Thoughts, Contact) | |
 | Section entry | A `SectionEntry` file: id, label, `Component`, optional `hidden` and `hasContent` | |
 | Section label | The sticky left-column heading of a section | |
 | Section registry | The ordered list in `src/app/sections/sections.ts` that drives sections, nav and anchors | |
