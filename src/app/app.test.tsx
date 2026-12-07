@@ -14,8 +14,8 @@ describe('App', () => {
   })
 
   it('renders the hero above the first section', () => {
-    expect(html.indexOf('</header>')).toBeGreaterThan(-1)
-    expect(html.indexOf('</header>')).toBeLessThan(html.indexOf('id="about"'))
+    expect(html.indexOf('<h1')).toBeGreaterThan(-1)
+    expect(html.indexOf('<h1')).toBeLessThan(html.indexOf('id="about"'))
   })
 
   it('renders About with the profile bio and three skill columns', () => {
@@ -24,5 +24,16 @@ describe('App', () => {
       expect(html).toMatch(new RegExp(`<dt[^>]*>${label}</dt>`))
     }
     expect(html).toContain('TypeScript')
+  })
+
+  it('opens with a skip link that targets the main content', () => {
+    expect(html).toMatch(/^<a href="#main"[^>]*>Skip to content<\/a>/)
+    expect(html).toContain('<main id="main"')
+  })
+
+  it('mounts the header with a nav link for each visible section', () => {
+    expect(html).toMatch(
+      /<nav aria-label="Sections"[^>]*>.*href="\/#about".*<\/nav>/,
+    )
   })
 })
