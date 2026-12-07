@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 import { Rail } from '@/components/rail'
-=======
 import { Background } from '@/features/background/background'
->>>>>>> phase/01-local-deployment
 import { sections } from './sections/sections'
 
 export function App() {
