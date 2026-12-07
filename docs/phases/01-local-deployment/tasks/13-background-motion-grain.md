@@ -12,3 +12,8 @@
 - [ ] R8.2's criterion holds: with reduced motion on, blobs don't move on time or scroll and anchor jumps are instant
 - [ ] R8.3's criterion holds: the grain overlay is visible and doesn't block clicks or text selection
 - [ ] N1.3's criterion holds: a 10s scroll trace shows no long task over 50ms from the loop
+
+_Unverified:_ R8.1 as a whole: the Vitest half (deterministic, in range, reverses on scroll back) passed, but the React profiler check (0 commits while scrolling) needs a by-hand browser pass.
+_Unverified:_ R8.2: reduced-motion behaviour (blobs frozen, instant anchor jumps) needs a by-hand browser pass.
+_Unverified:_ R8.3: grain visibility and click-through/selection need a by-hand browser pass.
+_Unverified:_ N1.3: the 10s scroll trace needs a by-hand browser performance recording.
