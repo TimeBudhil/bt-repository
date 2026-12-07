@@ -8,38 +8,38 @@
  */
 export const endorsements = [
   {
-    name: 'Alex Rivera',
-    role: 'Engineering Manager, Example Corp',
+    name: 'David Kang',
+    role: 'Software Engineer, Apple',
     photo: {
-      src: '/images/endorsers/alex-rivera.svg',
-      alt: 'Portrait of Alex Rivera',
+      src: '/images/endorsers/david-kang.svg',
+      alt: 'Portrait of David Kang',
     },
-    linkedinUrl: 'https://www.linkedin.com/in/example-alex-rivera',
+    linkedinUrl: 'https://www.linkedin.com/in/dvdkang/',
     endorsedFor: 'Leadership',
     quote:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Jane led the team through a hard migration with patience and clarity.',
+      'Budhil demonstrates exceptional leadership through clear communication, sound decision-making, and the ability to inspire, motivate, and empower others to achieve shared goals.',
   },
   {
-    name: 'Sam Patel',
-    role: 'Senior Designer, Placeholder Studio',
+    name: 'Rei Yamada',
+    role: 'Creative Visionary, CLO Virtual Fashion',
     photo: {
-      src: '/images/endorsers/sam-patel.svg',
-      alt: 'Portrait of Sam Patel',
+      src: '/images/endorsers/rei-yamada.svg',
+      alt: 'Portrait of Rei Yamada',
     },
-    linkedinUrl: 'https://www.linkedin.com/in/example-sam-patel',
-    endorsedFor: 'Collaboration',
+    linkedinUrl: 'https://www.linkedin.com/in/rei-yamada/',
+    endorsedFor: 'Forward-Thinking',
     quote:
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Working with Jane made every handoff feel easy.',
+      'Consistently demonstrates the initiative to anticipate challenges, recognize future opportunities, and bring people together to achieve ambitious goals.',
   },
   {
-    name: 'Morgan Lee',
+    name: 'Polo Altynski-Ross',
     photo: {
-      src: '/images/endorsers/morgan-lee.svg',
-      alt: 'Portrait of Morgan Lee',
+      src: '/images/endorsers/polo-altynski-ross.svg',
+      alt: 'Portrait of Polo Altynski-Ross',
     },
-    linkedinUrl: 'https://www.linkedin.com/in/example-morgan-lee',
-    endorsedFor: 'Problem solving',
+    linkedinUrl: 'https://www.linkedin.com/in/poloaltynski/',
+    endorsedFor: 'Curiosity',
     quote:
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Jane finds the simple answer hiding inside the complicated question.',
+      'Their willingness to admit uncertainty reflects genuine humility and a commitment to understanding rather than simply being right.',
   },
 ]

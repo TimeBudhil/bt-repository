@@ -1,7 +1,0 @@
-A short reading list
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. This note is plain text, so it renders as simple paragraphs split on blank lines.
-
-Integer posuere erat a ante venenatis dapibus. Curabitur blandit tempus porttitor, nulla vitae elit libero, a pharetra augue.
-
-Maecenas faucibus mollis interdum. Donec ullamcorper nulla non metus auctor fringilla.
