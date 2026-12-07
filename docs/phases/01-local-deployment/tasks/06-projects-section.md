@@ -6,7 +6,7 @@
 
 **Covers:** R3.1 [projects], R6.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t06`)
 
 - [ ] R3.1's criterion holds for projects: Vitest covers the parse step
 - [ ] R6.2's criterion holds: Vitest shows the featured selector drops non-featured projects and keeps content order, and the link helper falls back to the repo

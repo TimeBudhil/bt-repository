@@ -1,28 +1,24 @@
 import { getProfile } from '../lib/load-profile'
 
-/** "Who I am": bio, skills grouped by category, and current focus. */
+/** "Who I am": bio paragraphs and skills grouped by category. */
 export function AboutSection() {
-  const { name, tagline, bio, skillGroups, currentFocus } = getProfile()
+  const { bio, skillGroups } = getProfile()
 
   return (
     <div>
-      <p>
-        {name} · {tagline}
-      </p>
       {bio.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph} className="text-body text-ink mb-4 leading-[1.6]">
+          {paragraph}
+        </p>
       ))}
-      {currentFocus ? <p>{currentFocus}</p> : null}
-      {skillGroups.map((group) => (
-        <section key={group.label} aria-label={group.label}>
-          <h3>{group.label}</h3>
-          <ul>
-            {group.skills.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <dl className="text-meta mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-3">
+        {skillGroups.map((group) => (
+          <div key={group.label}>
+            <dt className="text-ink-muted">{group.label}</dt>
+            <dd className="text-ink">{group.skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
