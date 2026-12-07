@@ -1,7 +1,22 @@
 import { renderToReadableStream } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { AppRoutes } from './app'
+
+// Thought pages render fixture thoughts (one .md, one .txt) from
+// tests/fixtures/thoughts/, so these tests don't depend on the real content.
+vi.mock('@/features/thoughts/lib/load-thought-bodies', async () => {
+  const { parseThoughts } =
+    await import('@/features/thoughts/lib/parse-thoughts')
+  const store = parseThoughts(
+    import.meta.glob<string>('../../tests/fixtures/thoughts/*', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }),
+  )
+  return { getThoughts: () => store }
+})
 
 async function render(path: string) {
   const stream = await renderToReadableStream(
