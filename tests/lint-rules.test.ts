@@ -126,6 +126,15 @@ describe('cross-folder imports use @/ (R1.3)', () => {
     expect(ruleIds(await lintMessages(file))).toContain('no-restricted-imports')
   })
 
+  it('fails a relative import of a file in the parent folder', async () => {
+    write('src/features/lint-fixture-a/thing.ts')
+    const file = write(
+      'src/features/lint-fixture-a/lib/user.ts',
+      "import { x } from '../thing'\nexport const y = x\n",
+    )
+    expect(ruleIds(await lintMessages(file))).toContain('no-restricted-imports')
+  })
+
   it('fails a relative import into a subfolder', async () => {
     write('src/features/lint-fixture-a/lib/thing.ts')
     const file = write(
