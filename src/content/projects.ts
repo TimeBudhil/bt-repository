@@ -9,53 +9,54 @@
  */
 export const projects = [
   {
-    slug: 'lorem-dashboard',
-    title: 'Lorem Dashboard',
+    slug: 'japanese-dictionary',
+    title: 'Japanese Dictionary',
     summary:
-      'A placeholder analytics dashboard. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-    tech: ['React', 'TypeScript', 'Tailwind CSS'],
-    links: {
-      repo: 'https://github.com/example/lorem-dashboard',
-      demo: 'https://example.com/lorem-dashboard',
-    },
-    startDate: '2025-02',
-    featured: true,
-  },
-  {
-    slug: 'ipsum-api',
-    title: 'Ipsum API',
-    summary:
-      'A placeholder REST service. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
-    tech: ['Java', 'Spring Boot', 'PostgreSQL'],
-    links: {
-      repo: 'https://github.com/example/ipsum-api',
-    },
-    startDate: '2024-06',
-    endDate: '2024-12',
-    featured: true,
-  },
-  {
-    slug: 'dolor-cli',
-    title: 'Dolor CLI',
-    summary:
-      'A placeholder command-line tool. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
-    tech: ['Go'],
-    links: {
-      demo: 'https://example.com/dolor-cli',
-    },
-    startDate: '2023-09',
-    endDate: '2024-01',
-    featured: false,
-  },
-  {
-    slug: 'sit-amet-notes',
-    title: 'Sit Amet Notes',
-    summary:
-      'A placeholder note-taking app. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.',
-    tech: ['Python', 'SQLite'],
+      'A comprehensive Japanese-English dictionary designed around the needs of language learners, inspired by jisho.org and built on open linguistic datasets. Supports flexible search across vocabulary, kanji, names, and example sentences using English, romaji, kana, kanji, and inflected forms. Also enables learners to organize personal vocabulary lists and seamlessly transfer them to and from Anki.',
+    tech: [
+      'React',
+      'TypeScript',
+      'Java',
+      'Spring Boot',
+      'PostgreSQL',
+      'JMdict',
+      'KanjiVG'
+    ],
     links: {},
-    startDate: '2022-03',
-    endDate: '2022-08',
-    featured: false,
+    startDate: '2025-01',
+    featured: true,
   },
+  {
+    slug: 'trip-companion',
+    title: 'Trip Companion',
+    summary:
+      'A collaborative travel-planning application designed to make discovering, organizing, and experiencing trips more enjoyable. Combines shared trip planning, location discovery, group decision-making, and contextual notifications to reduce planning friction and help travelers stay present. Explores a more flexible approach to travel: balancing structured itineraries with spontaneous exploration.',
+    tech: [
+      'React',
+      'TypeScript',
+      'Python',
+      'AI Integration',
+      'Maps APIs'
+    ],
+    links: {},
+    startDate: '2025-01',
+    featured: true,
+  },
+  {
+    slug: 'nexpath',
+    title: 'NexPath',
+    summary:
+      'An educational technology platform focused on improving how learners navigate educational opportunities. As Technical Product Lead, I work across product strategy, software architecture, and full-stack development, helping translate product vision into technical direction and working software. A hands-on leadership role combining engineering, product development, and the exploration of AI-powered capabilities.',
+    tech: [
+      'Java',
+      'Spring Boot',
+      'React',
+      'TypeScript',
+      'AWS',
+      'Spring AI'
+    ],
+    links: {},
+    startDate: '2025-01',
+    featured: true,
+  }
 ]
