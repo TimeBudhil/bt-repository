@@ -10,7 +10,7 @@ describe('parseThoughts', () => {
     const { list } = parseThoughts({
       '/x/2026-10-02-on-small-steps.md': mdFrontmatter,
     })
-    expect(list[0]).toMatchObject({
+    expect(list[0]).toEqual({
       slug: 'on-small-steps',
       date: '2026-10-02',
       title: 'Small steps',
