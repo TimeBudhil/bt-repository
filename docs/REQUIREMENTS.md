@@ -27,17 +27,17 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | R2.1 | One ordered list of section entries drives the page sections, header nav links and anchor ids | Vitest: reordering the list reorders rendered sections and nav items with no other edit | `✅` |
 | R2.2 | `hidden: true` on a section entry removes the section and its nav link | Vitest: a hidden entry yields no section and no nav item | `✅` |
-| R2.3 | A section whose content is empty hides itself | Vitest: empty endorsements yield no Kind words section and no nav item | `⬜` |
+| R2.3 | A section whose content is empty hides itself | Vitest: empty endorsements yield no Kind words section and no nav item | `🟡` |
 | R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `⬜` |
 
 ### R3: Content and loaders `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R3.1 | Each feature reads its content through one content loader: a pure `parseX(raw)` and a cached `getX()` | Vitest covers `parseX` for every feature | `⬜` |
+| R3.1 | Each feature reads its content through one content loader: a pure `parseX(raw)` and a cached `getX()` | Vitest covers `parseX` for every feature | `🟡` |
 | R3.2 | Invalid content fails dev and build, naming the file and every bad field | Vitest asserts the `parseContent` message format; a bad fixture fails `npm run build` | `✅` |
-| R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `⬜` |
-| R3.4 | Site name, `<title>` and meta description come from the profile content | Changing the name in `profile.ts` updates the browser tab title and the header | `🟡` |
+| R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `🟡` |
+| R3.4 | Site name, `<title>` and meta description come from the profile content | Changing the name in `profile.ts` updates the browser tab title and the header | `✅` |
 
 ### R4: Design tokens `🔵`
 
@@ -53,7 +53,7 @@ _Last updated: 2026-12-07_
 | R5.1 | Sticky glass header pill, ported from the prototypes as a shared component, links to each section | Clicking a nav link scrolls to that section | `🟡` |
 | R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `🟡` |
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `🔵` |
-| R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `🟡` |
+| R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
 | R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `⬜` |
 
 ### R6: Sections `🟡`
@@ -62,9 +62,9 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `🔵` |
 | R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `🟡` |
-| R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `⬜` |
-| R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `⬜` |
-| R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `⬜` |
+| R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `🟡` |
+| R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `🟡` |
+| R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `🟡` |
 
 ### R7: Routing `⬜`
 
