@@ -41,7 +41,7 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] justify-center">
+    <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center">
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
         <a href="/#top" className="rounded-full px-3 py-1.5 font-semibold">
           {monogram}

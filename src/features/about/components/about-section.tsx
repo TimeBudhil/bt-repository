@@ -7,7 +7,7 @@ export function AboutSection() {
   return (
     <div>
       {bio.map((paragraph) => (
-        <p key={paragraph} className="text-body text-ink mb-4 leading-[1.6]">
+        <p key={paragraph} className="text-body text-ink mb-4 leading-body">
           {paragraph}
         </p>
       ))}
