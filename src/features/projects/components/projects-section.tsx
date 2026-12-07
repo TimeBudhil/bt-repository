@@ -1,0 +1,49 @@
+import { getProjects } from '../lib/load-projects'
+import { projectLink, projectPeriod } from '../lib/project-format'
+
+/** "Projects": featured projects as rows, in content order. */
+export function ProjectsSection() {
+  const { featured } = getProjects()
+
+  return (
+    <ul>
+      {featured.map((project) => {
+        const href = projectLink(project.links)
+        return (
+          <li
+            key={project.slug}
+            className="border-rule/70 py-6 first:pt-0 last:pb-0 [&:not(:first-child)]:border-t"
+          >
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-title text-ink-strong font-semibold">
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink-strong hover:text-accent"
+                  >
+                    {project.title}
+                    <span aria-hidden="true"> ↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  project.title
+                )}
+              </h3>
+              <p className="text-meta text-ink-muted shrink-0 tabular-nums">
+                {projectPeriod(project)}
+              </p>
+            </div>
+            <p className="text-row text-ink-soft mt-2">{project.summary}</p>
+            {project.tech.length > 0 && (
+              <p className="text-meta text-ink-muted mt-2">
+                {project.tech.join(' · ')}
+              </p>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
