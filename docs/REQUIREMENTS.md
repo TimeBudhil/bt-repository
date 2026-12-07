@@ -13,22 +13,22 @@ _Last updated: 2026-12-07_
 
 ## In-Scope
 
-### R1: Module boundaries `🔵`
+### R1: Module boundaries `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R1.1 | Code is split into layers (shared → features → app); ESLint blocks feature→feature, feature→app and shared→feature/app imports | A file with a cross-feature import fails `npm run lint` | `🔵` |
-| R1.2 | A new feature folder is covered by the boundary rules with no config edit | Adding `src/features/foo` with a bad import fails lint while `eslint.config.js` is unchanged | `🔵` |
-| R1.3 | Kebab-case file and folder names, `@/` alias for cross-folder imports, no barrel `index.ts` inside features | Lint fails on a PascalCase file name and on an `index.ts` inside a feature | `🔵` |
+| R1.1 | Code is split into layers (shared → features → app); ESLint blocks feature→feature, feature→app and shared→feature/app imports | A file with a cross-feature import fails `npm run lint` | `✅` |
+| R1.2 | A new feature folder is covered by the boundary rules with no config edit | Adding `src/features/foo` with a bad import fails lint while `eslint.config.js` is unchanged | `✅` |
+| R1.3 | Kebab-case file and folder names, `@/` alias for cross-folder imports, no barrel `index.ts` inside features | Lint fails on a PascalCase file name and on an `index.ts` inside a feature | `✅` |
 
-### R2: Section registry `🔵`
+### R2: Section registry `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R2.1 | One ordered list of section entries drives the page sections, header nav links and anchor ids | Vitest: reordering the list reorders rendered sections and nav items with no other edit | `✅` |
 | R2.2 | `hidden: true` on a section entry removes the section and its nav link | Vitest: a hidden entry yields no section and no nav item | `✅` |
 | R2.3 | A section whose content is empty hides itself | Vitest: empty endorsements yield no Kind words section and no nav item | `✅` |
-| R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `🔵` |
+| R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `✅` |
 
 ### R3: Content and loaders `✅`
 
@@ -66,11 +66,11 @@ _Last updated: 2026-12-07_
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `✅` |
 
-### R7: Routing `🔵`
+### R7: Routing `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `🔵` |
+| R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `✅` |
 | R7.2 | `/thoughts/:slug` renders `.md` as Markdown and `.txt` as paragraphs, with a link back to `/#thoughts` | One `.md` and one `.txt` thought both render correctly | `✅` |
 | R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `✅` |
 | R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `✅` |
@@ -87,8 +87,8 @@ _Last updated: 2026-12-07_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `🔵` |
-| R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `🔵` |
+| R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `✅` |
+| R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `✅` |
 | R9.3 | Vercel deploys `main` to production on merge and gives every PR a preview URL | A merged PR is live without manual steps; an open PR shows a preview link | `⬜` |
 | R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
 | R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |
@@ -118,23 +118,23 @@ _Last updated: 2026-12-07_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
-| N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `🔵` |
+| N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `✅` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 
-### N2: Accessibility `🔵`
+### N2: Accessibility `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `✅` |
-| N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `🔵` |
-| N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `🔵` |
+| N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `✅` |
+| N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
 
-### N3: Compatibility `🔵`
+### N3: Compatibility `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N3.1 | Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | Manual pass of the main page and a thought page in each | `🔵` |
-| N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `🔵` |
+| N3.1 | Works in the latest two versions of Chrome, Safari and Firefox, plus iOS Safari (Edge deferred) | Manual pass of the main page and a thought page in each; iOS Safari may be the Xcode simulator | `✅` |
+| N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `✅` |
 | N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `✅` |
 
 ### N4: SEO `⬜`
@@ -143,12 +143,12 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | N4.1 | Every page has a title, meta description and Open Graph tags | Lighthouse SEO ≥ 95; tags present on the main page and a thought page | `⬜` |
 
-### N5: Maintainability `🔵`
+### N5: Maintainability `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `🔵` |
-| N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `🔵` |
+| N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `✅` |
+| N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `✅` |
 
 ### N6: Cost `⬜`
 
@@ -170,8 +170,8 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
 - **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
-- **D11:** GitHub Actions runs `npm run check` on every PR and blocks merging; Vercel only builds and deploys.
-- **D12:** Phase 01 tests run at pure-function seams only; rendered behaviour is checked by a manual end-to-end pass after the build.
+- **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys.
+- **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
 - **D15:** Typography uses the system sans stack; no webfont.

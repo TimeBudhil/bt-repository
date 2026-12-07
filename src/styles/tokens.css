@@ -14,6 +14,19 @@
   --blob-blur: 80px;
   --blob-opacity: 0.7;
   --grain-opacity: 0.12;
+  /* Blob start positions (left, top) and sizes */
+  --blob-terracotta-x: -8vw;
+  --blob-terracotta-y: -12vh;
+  --blob-terracotta-size: 45vw;
+  --blob-gold-x: 62vw;
+  --blob-gold-y: -5vh;
+  --blob-gold-size: 38vw;
+  --blob-sunset-x: 55vw;
+  --blob-sunset-y: 60vh;
+  --blob-sunset-size: 40vw;
+  --blob-sand-x: 5vw;
+  --blob-sand-y: 65vh;
+  --blob-sand-size: 30vw;
 
   /* Text */
   --ink-strong: #3b2a1e;
@@ -39,6 +52,8 @@
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 
   /* Type */
   --font-sans-stack:
@@ -50,14 +65,24 @@
   --text-body: 1.125rem;
   --text-row: 1rem;
   --text-meta: 0.875rem;
+  --line-body: 1.6;
 
-  /* Spacing and layout */
+  /* Spacing and layout. --space-unit backs the numeric scale (mt-4 = 4 units). */
+  --space-unit: 0.25rem;
   --space-section: 3.5rem;
   --space-hero: 8rem;
   --space-gutter: 1.5rem;
   --space-rail-gap: 3rem;
+  --space-header-clear: 7rem;
+  --space-scroll-offset: 6rem;
+  --space-edge: 1rem;
+  --space-menu-top: 5rem;
   --size-rail: 180px;
   --size-container: 56rem;
+  --size-tagline: 36rem;
+  --size-reading: 65ch;
+  --size-menu: 20rem;
+  --radius-pill: 9999px;
 }
 
 @theme inline {
@@ -78,6 +103,38 @@
   --color-nav-active: var(--nav-active);
   --color-nav-hover: var(--nav-hover);
   --color-focus: var(--focus-ring);
+  --color-glass-light: var(--glass-light);
+  --color-glass-mask: var(--glass-mask);
+
+  --blur-blob: var(--blob-blur);
+  --opacity-blob: var(--blob-opacity);
+  --opacity-grain: var(--grain-opacity);
+  --spacing-blob-terracotta-x: var(--blob-terracotta-x);
+  --spacing-blob-terracotta-y: var(--blob-terracotta-y);
+  --spacing-blob-terracotta-size: var(--blob-terracotta-size);
+  --spacing-blob-gold-x: var(--blob-gold-x);
+  --spacing-blob-gold-y: var(--blob-gold-y);
+  --spacing-blob-gold-size: var(--blob-gold-size);
+  --spacing-blob-sunset-x: var(--blob-sunset-x);
+  --spacing-blob-sunset-y: var(--blob-sunset-y);
+  --spacing-blob-sunset-size: var(--blob-sunset-size);
+  --spacing-blob-sand-x: var(--blob-sand-x);
+  --spacing-blob-sand-y: var(--blob-sand-y);
+  --spacing-blob-sand-size: var(--blob-sand-size);
+
+  --blur-glass: var(--glass-blur);
+  --blur-glass-fallback: var(--glass-blur-fallback);
+  --saturate-glass: var(--glass-sat);
+  --brightness-glass: var(--glass-bright);
+  --opacity-glass-rim: var(--glass-rim);
+  --opacity-glass-tint: var(--glass-tint-a);
+  --radius-glass: var(--glass-radius);
+  --radius-glass-squircle: var(--glass-radius-squircle);
+  --spacing-glass-ring: var(--glass-ring);
+
+  --outline-width-focus-ring: var(--focus-ring-width);
+  --outline-offset-focus-ring: var(--focus-ring-offset);
+  --radius-pill: var(--radius-pill);
 
   --font-sans: var(--font-sans-stack);
   --text-name: var(--text-name);
@@ -87,13 +144,22 @@
   --text-body: var(--text-body);
   --text-row: var(--text-row);
   --text-meta: var(--text-meta);
+  --leading-body: var(--line-body);
 
+  --spacing: var(--space-unit);
   --spacing-section: var(--space-section);
   --spacing-hero: var(--space-hero);
   --spacing-gutter: var(--space-gutter);
   --spacing-rail-gap: var(--space-rail-gap);
   --spacing-rail: var(--size-rail);
+  --spacing-header-clear: var(--space-header-clear);
+  --spacing-edge: var(--space-edge);
+  --spacing-scroll-offset: var(--space-scroll-offset);
+  --spacing-menu-top: var(--space-menu-top);
+  --container-menu: var(--size-menu);
   --container-page: var(--size-container);
+  --container-tagline: var(--size-tagline);
+  --container-reading: var(--size-reading);
 }
 
 /* Fixed sand gradient, system sans (D15). */

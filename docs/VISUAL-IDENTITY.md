@@ -80,7 +80,7 @@ Each blob is blurred 80px at 70% opacity and drifts on a 26s loop. A grain overl
 
 ```
 ┌───────────── glass header pill (sticky, centred, top 16px) ─────────────┐
-│  BT   About   Projects   Kind words   Thoughts   Contact                │
+│  BT   Who I am   Projects   Kind words   Thoughts   Contact             │
 └──────────────────────────────────────────────────────────────────────────┘
 
   Budhil Thijm                                   ← hero, ~128px top/bottom padding
@@ -88,7 +88,7 @@ Each blob is blurred 80px at 70% opacity and drifts on a 26s loop. A grain overl
   ● Current focus status line
 
   ───────────────────────────────────────────────  ← 1px rule, --rule
-  About        │ Bio paragraphs…
+  Who I am     │ Bio paragraphs…
   (sticky)     │ Languages · Frameworks · Tools (3-col definition list)
   ───────────────────────────────────────────────
   Projects     │ Title ↗                               2025-02 – now
@@ -106,7 +106,7 @@ Each blob is blurred 80px at 70% opacity and drifts on a 26s loop. A grain overl
 - Each section is a two-column grid, `180px | 1fr`, with a 48px gap and 56px vertical
   padding, separated by a top rule. The label column is `position: sticky; top: 112px`.
 - **Below 768px** the label stacks above its content and stops being sticky.
-- Section order: About → Projects → Kind words → Thoughts → Contact. Section ids
+- Section order: About (labelled "Who I am") → Projects → Kind words → Thoughts → Contact. Section ids
   match the nav anchors, and the header highlights the section in view (IntersectionObserver).
 
 ## Components

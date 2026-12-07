@@ -16,9 +16,9 @@ export function Rail({ id, label, children }: RailProps) {
   return (
     <section
       id={id}
-      className="border-rule py-section grid scroll-mt-28 gap-4 border-t md:grid-cols-[var(--size-rail)_1fr] md:gap-x-[var(--space-rail-gap)]"
+      className="border-rule py-section grid scroll-mt-header-clear gap-4 border-t md:grid-cols-[var(--size-rail)_1fr] md:gap-x-rail-gap"
     >
-      <h2 className="text-label text-ink-muted font-medium md:sticky md:top-28 md:self-start">
+      <h2 className="text-label text-ink-muted font-medium md:sticky md:top-header-clear md:self-start">
         {label}
       </h2>
       <div>{children}</div>
