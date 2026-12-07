@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
 import {
   BLOB_COUNT,
   blobPosition,
@@ -18,7 +19,7 @@ export function Background() {
   const refs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = prefersReducedMotion()
     document.documentElement.style.scrollBehavior = reduce ? 'auto' : 'smooth'
     // D9: reduced motion freezes the blobs at their start positions.
     if (reduce) return
