@@ -30,15 +30,26 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
+/**
+ * Hits that are not palette colours, by file. Keep this list short and say
+ * why: anything here bypasses the token rule.
+ */
+const NOT_PALETTE: Record<string, { hit: string; why: string }> = {
+  'src/components/glass/glass-filter.tsx': {
+    hit: 'color(',
+    why: 'displacement-map channel values (red = x shift, green = y shift) inside an SVG data URL, where CSS variables cannot reach',
+  },
+}
+
 describe('colour literal scan (R4.1)', () => {
   it('finds none in src outside the tokens file', () => {
     const hits = [...sourceFiles(join(root, 'src')), join(root, 'index.html')]
       .map((f) => relative(root, f))
       .filter((rel) => rel !== tokensRel)
       .flatMap((rel) =>
-        findColourLiterals(readFileSync(join(root, rel), 'utf8')).map(
-          (hit) => `${rel}: ${hit}`,
-        ),
+        findColourLiterals(readFileSync(join(root, rel), 'utf8'))
+          .filter((hit) => NOT_PALETTE[rel]?.hit !== hit)
+          .map((hit) => `${rel}: ${hit}`),
       )
     expect(hits).toEqual([])
   })
@@ -52,6 +63,12 @@ describe('colour literal scan (R4.1)', () => {
     const css =
       'a{color:#3b2a1e}b{background:rgba(0,0,0,0.1)}c{color:hsl(1 2% 3%)}'
     expect(findColourLiterals(css)).toHaveLength(3)
+  })
+
+  it('flags CSS color() functions', () => {
+    expect(findColourLiterals('stop-color="color(srgb 1 0 0)"')).toEqual([
+      'color(',
+    ])
   })
 
   it('ignores var() uses, anchors and non-colour text', () => {
