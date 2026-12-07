@@ -24,6 +24,22 @@
   --accent-decor: #d9822b;
   --rule: rgb(59 42 30 / 0.15);
 
+  /* Glass header (dark tone) */
+  --glass-light: #fff;
+  --glass-mask: #000;
+  --glass-blur: 5.5px;
+  --glass-blur-fallback: 14px;
+  --glass-sat: 1.2;
+  --glass-bright: 1.06;
+  --glass-rim: 0.85;
+  --glass-tint-a: 0.25;
+  --glass-radius: 28px;
+  --glass-radius-squircle: 44px;
+  --glass-ring: 1.5px;
+  --nav-active: rgb(0 0 0 / 0.1);
+  --nav-hover: rgb(0 0 0 / 0.05);
+  --focus-ring: var(--accent);
+
   /* Type */
   --font-sans-stack:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -59,6 +75,9 @@
   --color-accent: var(--accent);
   --color-accent-decor: var(--accent-decor);
   --color-rule: var(--rule);
+  --color-nav-active: var(--nav-active);
+  --color-nav-hover: var(--nav-hover);
+  --color-focus: var(--focus-ring);
 
   --font-sans: var(--font-sans-stack);
   --text-name: var(--text-name);
