@@ -1,35 +1,41 @@
-// Validates content before it reaches the browser. Ported from the first
-// portfolio's check-thoughts: once the thoughts loader exists it is run
-// through Vite and its error (naming file and field) fails the check. With no
-// content yet there is nothing to validate and the check passes.
-import { existsSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { runnerImport } from 'vite'
+// Validates content before it reaches the browser: runs every content file
+// through its loader (via Vite, see import-from-src.ts). The first invalid file
+// throws the loader's error, naming the file and every bad field, and fails
+// `npm run check` and `npm run build`.
+import { importFromSrc } from './import-from-src.ts'
 
-const root = fileURLToPath(new URL('..', import.meta.url))
-const THOUGHTS_LOADER = 'src/features/thoughts/lib/load-thought-bodies.ts'
-const CONTACT_LOADER = 'src/features/contact/lib/load-contact.ts'
-const PROFILE_LOADER = 'src/features/about/lib/load-profile.ts'
+type ContentLoader = { loader: string; getter: string }
 
-async function load<T>(loader: string): Promise<T | undefined> {
-  if (!existsSync(`${root}${loader}`)) return undefined
-  const { module } = await runnerImport<T>(`/${loader}`, {
-    root,
-    configFile: false,
-    logLevel: 'error',
-    resolve: { alias: { '@': `${root}src` } },
-  })
-  return module
+/** Every file and folder in `src/content`, with the loader that validates it. */
+export const CONTENT_LOADERS: Record<string, ContentLoader> = {
+  'src/content/profile.ts': {
+    loader: 'src/features/about/lib/load-profile.ts',
+    getter: 'getProfile',
+  },
+  'src/content/projects.ts': {
+    loader: 'src/features/projects/lib/load-projects.ts',
+    getter: 'getProjects',
+  },
+  'src/content/endorsements.ts': {
+    loader: 'src/features/endorsements/lib/load-endorsements.ts',
+    getter: 'getEndorsements',
+  },
+  'src/content/contact.ts': {
+    loader: 'src/features/contact/lib/load-contact.ts',
+    getter: 'getContact',
+  },
+  'src/content/thoughts/': {
+    loader: 'src/features/thoughts/lib/load-thought-bodies.ts',
+    getter: 'getThoughts',
+  },
 }
 
 /** Loads and validates all content; throws naming file and bad fields. */
 export async function checkContent(): Promise<void> {
-  const profile = await load<{ getProfile: () => unknown }>(PROFILE_LOADER)
-  profile?.getProfile()
-  const contact = await load<{ getContact: () => unknown }>(CONTACT_LOADER)
-  contact?.getContact()
-  const thoughts = await load<{ getThoughts: () => unknown }>(THOUGHTS_LOADER)
-  thoughts?.getThoughts()
+  for (const { loader, getter } of Object.values(CONTENT_LOADERS)) {
+    const module = await importFromSrc<Record<string, () => unknown>>(loader)
+    module[getter]()
+  }
 }
 
 if (import.meta.main) {
