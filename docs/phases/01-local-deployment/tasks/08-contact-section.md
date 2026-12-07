@@ -6,7 +6,7 @@
 
 **Covers:** R3.1 [contact], R6.5
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t08`)
+**Status:** `✅` verified (branch `phase/01-local-deployment`)
 
 - [x] R3.1's criterion holds for contact: Vitest covers the parse step
 - [x] R6.5's criterion holds: Vitest shows a blank GitHub or LinkedIn value yields no link for it and a grammatical sentence
