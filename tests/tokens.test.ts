@@ -1,0 +1,111 @@
+// R4.1, R4.2, N2.1: seam is pure functions over the tokens file and source text.
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { describe, expect, it } from 'vitest'
+
+import { contrastRatio } from '../src/lib/contrast.ts'
+
+import { findColourLiterals } from './colour-scan.ts'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const tokensRel = 'src/styles/tokens.css'
+const tokensCss = readFileSync(join(root, tokensRel), 'utf8')
+
+function rootTokens(css: string) {
+  const block = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+  const out: Record<string, string> = {}
+  for (const m of block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    out[m[1]] = m[2].trim()
+  }
+  return out
+}
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name)
+    if (statSync(p).isDirectory()) return sourceFiles(p)
+    return /\.(tsx?|css|html)$/.test(name) ? [p] : []
+  })
+}
+
+describe('colour literal scan (R4.1)', () => {
+  it('finds none in src outside the tokens file', () => {
+    const hits = [...sourceFiles(join(root, 'src')), join(root, 'index.html')]
+      .map((f) => relative(root, f))
+      .filter((rel) => rel !== tokensRel)
+      .flatMap((rel) =>
+        findColourLiterals(readFileSync(join(root, rel), 'utf8')).map(
+          (hit) => `${rel}: ${hit}`,
+        ),
+      )
+    expect(hits).toEqual([])
+  })
+
+  it('flags a hex colour added to a component', () => {
+    const tsx = 'export const A = () => <div style={{ color: "#abc" }} />'
+    expect(findColourLiterals(tsx)).toEqual(['#abc'])
+  })
+
+  it('flags 6/8-digit hex and rgb()/hsl() functions', () => {
+    const css =
+      'a{color:#3b2a1e}b{background:rgba(0,0,0,0.1)}c{color:hsl(1 2% 3%)}'
+    expect(findColourLiterals(css)).toHaveLength(3)
+  })
+
+  it('ignores var() uses, anchors and non-colour text', () => {
+    expect(
+      findColourLiterals('<a href="/#contact" className="text-ink">x</a>'),
+    ).toEqual([])
+  })
+})
+
+describe('token file', () => {
+  const tokens = rootTokens(tokensCss)
+
+  it('defines the VISUAL-IDENTITY colour tokens on :root', () => {
+    expect(tokens['--bg-top']).toBe('#f4ebdc')
+    expect(tokens['--bg-mid']).toBe('#efe1cb')
+    expect(tokens['--bg-bottom']).toBe('#ead6bb')
+    expect(tokens['--ink-strong']).toBe('#3b2a1e')
+    expect(tokens['--accent']).toBe('#87492a')
+    expect(tokens['--blob-gold']).toBe('#f2cf7e')
+  })
+
+  it('maps every token into @theme via var() so theme blocks recolour it (R4.2)', () => {
+    const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
+    expect(theme).toContain('--color-ink-strong: var(--ink-strong)')
+    expect(theme).toContain('--font-sans: var(--font-sans-stack)')
+    const literals = theme
+      .split('\n')
+      .filter((l) => l.includes('--color-') && !l.includes('var(--'))
+    expect(literals).toEqual([])
+  })
+})
+
+describe('contrast (N2.1)', () => {
+  it('matches a known worked example', () => {
+    expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 1)
+    expect(contrastRatio('#777777', '#ffffff')).toBeCloseTo(4.48, 1)
+  })
+
+  it('every text token reaches 4.5:1 on all three background tones', () => {
+    const tokens = rootTokens(tokensCss)
+    const textTokens = [
+      '--ink-strong',
+      '--ink',
+      '--ink-soft',
+      '--ink-muted',
+      '--accent',
+    ]
+    const failures: string[] = []
+    for (const t of textTokens) {
+      for (const bg of ['--bg-top', '--bg-mid', '--bg-bottom']) {
+        const ratio = contrastRatio(tokens[t], tokens[bg])
+        if (ratio < 4.5) failures.push(`${t} on ${bg}: ${ratio.toFixed(2)}`)
+      }
+    }
+    expect(failures).toEqual([])
+  })
+})
