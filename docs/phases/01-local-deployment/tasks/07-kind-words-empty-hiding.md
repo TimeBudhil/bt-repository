@@ -8,6 +8,6 @@
 
 **Status:** `🟡` in progress (branch `phase/01-local-deployment-t07`)
 
-- [ ] R3.1's criterion holds for endorsements: Vitest covers the parse step
-- [ ] R6.3's criterion holds: Kind words renders each quote with its caption, without a role when none is given
-- [ ] R2.3's criterion holds: Vitest shows empty endorsements yield no Kind words section and no nav item
+- [x] R3.1's criterion holds for endorsements: Vitest covers the parse step
+- [x] R6.3's criterion holds: Kind words renders each quote with its caption, without a role when none is given
+- [x] R2.3's criterion holds: Vitest shows empty endorsements yield no Kind words section and no nav item
