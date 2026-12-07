@@ -1,13 +1,11 @@
-import { getProjects } from '../lib/load-projects'
+import { getFeaturedProjects } from '../lib/load-projects'
 import { projectLink, projectPeriod } from '../lib/project-format'
 
 /** "Projects": featured projects as rows, in content order. */
 export function ProjectsSection() {
-  const { featured } = getProjects()
-
   return (
     <ul>
-      {featured.map((project) => {
+      {getFeaturedProjects().map((project) => {
         const href = projectLink(project.links)
         return (
           <li

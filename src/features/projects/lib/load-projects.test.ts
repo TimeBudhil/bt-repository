@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseProjects } from './load-projects'
+import { parseProjects, selectFeatured } from './load-projects'
 
 const project = (slug: string, extra: Record<string, unknown> = {}) => ({
   slug,
@@ -18,8 +18,7 @@ describe('parseProjects', () => {
       project('old', { startDate: '2020-01' }),
       project('new', { startDate: '2025-01' }),
     ]
-    const { all } = parseProjects(raw)
-    expect(all.map((p) => p.slug)).toEqual(['old', 'new'])
+    expect(parseProjects(raw).map((p) => p.slug)).toEqual(['old', 'new'])
   })
 
   it('featured drops non-featured projects and keeps content order', () => {
@@ -30,7 +29,7 @@ describe('parseProjects', () => {
       project('y', { featured: false }),
       project('c'),
     ]
-    expect(parseProjects(raw).featured.map((p) => p.slug)).toEqual([
+    expect(selectFeatured(parseProjects(raw)).map((p) => p.slug)).toEqual([
       'b',
       'a',
       'c',

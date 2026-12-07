@@ -14,7 +14,7 @@ export const CONTENT_LOADERS: Record<string, ContentLoader> = {
   },
   'src/content/projects.ts': {
     loader: 'src/features/projects/lib/load-projects.ts',
-    getter: 'getProjects',
+    getter: 'getFeaturedProjects',
   },
   'src/content/endorsements.ts': {
     loader: 'src/features/endorsements/lib/load-endorsements.ts',
