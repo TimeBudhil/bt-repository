@@ -28,3 +28,22 @@ html {
 .skip-link:focus {
   transform: none;
 }
+
+/* Mobile menu sheet: the native <dialog> is a transparent frame around Glass. */
+.menu-sheet {
+  margin: 5rem auto auto;
+  width: min(20rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+.menu-sheet::backdrop {
+  background: transparent;
+}
+@media (min-width: 768px) {
+  .menu-sheet {
+    display: none;
+  }
+}

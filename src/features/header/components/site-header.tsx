@@ -1,5 +1,8 @@
+import { useRef } from 'react'
+import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { useActiveSection } from '../hooks/use-active-section'
+import { menuScrollBehavior } from '../lib/menu-scroll'
 
 export type NavItem = { href: string; label: string }
 
@@ -7,11 +10,24 @@ export type NavItem = { href: string; label: string }
 const idOf = (href: string) => href.slice(href.indexOf('#') + 1)
 
 /**
- * The sticky glass pill: BT plus one link per nav item. Task 12 swaps the
- * link row for the BT + menu sheet below 768px; the pill and links stay here.
+ * The sticky glass pill: BT plus one link per nav item from 768px up; below
+ * that, BT plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
  */
 export function SiteHeader({ items }: { items: readonly NavItem[] }) {
   const active = useActiveSection(items.map((item) => idOf(item.href)))
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
+  const pickLink = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault()
+    dialogRef.current?.close()
+    const id = idOf(href)
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: menuScrollBehavior(reduce) })
+    history.replaceState(null, '', `/#${id}`)
+  }
 
   return (
     <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] justify-center">
@@ -19,7 +35,10 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
         <a href="/#top" className="rounded-full px-3 py-1.5 font-semibold">
           BT
         </a>
-        <nav aria-label="Sections" className="flex items-center gap-1">
+        <nav
+          aria-label="Sections"
+          className="hidden items-center gap-1 md:flex"
+        >
           {items.map(({ href, label }) => (
             <a
               key={href}
@@ -33,7 +52,48 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
             </a>
           ))}
         </nav>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => dialogRef.current?.showModal()}
+          className="rounded-full px-3 py-1.5 md:hidden"
+        >
+          Menu
+        </button>
       </Glass>
+      <dialog
+        ref={dialogRef}
+        aria-label="Menu"
+        className="menu-sheet"
+        onClick={(event) => {
+          // A click on the dialog box itself is a click on the backdrop.
+          if (event.target === event.currentTarget) dialogRef.current?.close()
+        }}
+      >
+        {/* Same .glass surface; the refraction filter is already defined by the pill's Glass. */}
+        <div className="glass flex flex-col gap-1 p-3 text-body text-ink-strong">
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => dialogRef.current?.close()}
+            className="self-end rounded-full px-3 py-1.5 text-meta"
+          >
+            Close
+          </button>
+          <nav aria-label="Sections" className="flex flex-col gap-1">
+            {items.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={(event) => pickLink(event, href)}
+                className="rounded-full px-4 py-2.5"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </dialog>
     </header>
   )
 }
