@@ -24,9 +24,13 @@ html {
   background: var(--bg-top);
   color: var(--ink-strong);
   transform: translateY(-200%);
+  /* iOS Safari draws page content under the status bar once scrolled, so
+     translating off the top alone leaves the link visible there. */
+  opacity: 0;
 }
 .skip-link:focus {
   transform: none;
+  opacity: 1;
 }
 
 /* Mobile menu sheet: the native <dialog> is a transparent frame around Glass. */
