@@ -6,7 +6,7 @@
 
 **Covers:** R7.2, R7.3, R7.4
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t10`)
 
 - [ ] R7.2's criterion holds: one `.md` and one `.txt` thought both render correctly with a working back link
 - [ ] R7.3's criterion holds: `/nope` and `/thoughts/nope` both show the 404 with a link home
