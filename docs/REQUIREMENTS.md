@@ -13,13 +13,13 @@ _Last updated: 2026-12-07_
 
 ## In-Scope
 
-### R1: Module boundaries `⬜`
+### R1: Module boundaries `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R1.1 | Code is split into layers (shared → features → app); ESLint blocks feature→feature, feature→app and shared→feature/app imports | A file with a cross-feature import fails `npm run lint` | `⬜` |
-| R1.2 | A new feature folder is covered by the boundary rules with no config edit | Adding `src/features/foo` with a bad import fails lint while `eslint.config.js` is unchanged | `⬜` |
-| R1.3 | Kebab-case file and folder names, `@/` alias for cross-folder imports, no barrel `index.ts` inside features | Lint fails on a PascalCase file name and on an `index.ts` inside a feature | `⬜` |
+| R1.1 | Code is split into layers (shared → features → app); ESLint blocks feature→feature, feature→app and shared→feature/app imports | A file with a cross-feature import fails `npm run lint` | `🟡` |
+| R1.2 | A new feature folder is covered by the boundary rules with no config edit | Adding `src/features/foo` with a bad import fails lint while `eslint.config.js` is unchanged | `🟡` |
+| R1.3 | Kebab-case file and folder names, `@/` alias for cross-folder imports, no barrel `index.ts` inside features | Lint fails on a PascalCase file name and on an `index.ts` inside a feature | `🟡` |
 
 ### R2: Section registry `⬜`
 
@@ -83,12 +83,12 @@ _Last updated: 2026-12-07_
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `⬜` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `⬜` |
 
-### R9: Build, CI and deploy `⬜`
+### R9: Build, CI and deploy `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `⬜` |
-| R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `⬜` |
+| R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `🟡` |
+| R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `🟡` |
 | R9.3 | Vercel deploys `main` to production on merge and gives every PR a preview URL | A merged PR is live without manual steps; an open PR shows a preview link | `⬜` |
 | R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
 | R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |

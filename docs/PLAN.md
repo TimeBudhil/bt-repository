@@ -8,7 +8,7 @@ _Last updated: 2026-12-07_
 
 | # | Phase | R-ids | N-ids checked here | Blocked by | Status |
 |---|---|---|---|---|---|
-| 01 | Local deployment | R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 | N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 | none | `⬜` |
+| 01 | Local deployment | R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 | N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 | none | `🟡` |
 | 02 | Domain and Vercel launch | R9.3, R9.4, R9.5 | N1.1, N4.1, N6.1 | 01 | `⬜` |
 
 **Parallel:** none; 02 needs a finished site from 01.

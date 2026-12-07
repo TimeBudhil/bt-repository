@@ -6,7 +6,7 @@
 
 **Covers:** R1.1, R1.2, R1.3, R9.1, R9.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t01`)
 
 - [ ] `npm run dev` serves an empty page and `npm run check` passes
 - [ ] R1.1's criterion holds: a cross-feature import, a feature→app import and a shared→feature import each fail `npm run lint`

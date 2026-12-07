@@ -1,6 +1,6 @@
 # Phase 01: Local deployment
 
-_Written 2026-12-07 · closes R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 · checks N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 · decisions D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15 · blocked by: none · status `⬜`_
+_Written 2026-12-07 · closes R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 · checks N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 · decisions D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15 · blocked by: none · status `🟡`_
 
 ## Problem Statement
 
