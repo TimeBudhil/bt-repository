@@ -34,9 +34,9 @@ _Last updated: 2026-12-07_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R3.1 | Each feature reads its content through one content loader: a pure `parseX(raw)` and a cached `getX()` | Vitest covers `parseX` for every feature | `⬜` |
+| R3.1 | Each feature reads its content through one content loader: a pure `parseX(raw)` and a cached `getX()` | Vitest covers `parseX` for every feature | `🟡` |
 | R3.2 | Invalid content fails dev and build, naming the file and every bad field | Vitest asserts the `parseContent` message format; a bad fixture fails `npm run build` | `✅` |
-| R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `⬜` |
+| R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `🟡` |
 | R3.4 | Site name, `<title>` and meta description come from the profile content | Changing the name in `profile.ts` updates the browser tab title and the header | `🟡` |
 
 ### R4: Design tokens `🔵`
@@ -63,7 +63,7 @@ _Last updated: 2026-12-07_
 | R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `🔵` |
 | R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `🟡` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `🟡` |
-| R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `⬜` |
+| R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `🟡` |
 | R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `🟡` |
 
 ### R7: Routing `⬜`
