@@ -6,7 +6,7 @@
 
 **Covers:** R8.1, R8.2, R8.3, N1.3
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t13`)
 
 - [ ] R8.1's criterion holds: Vitest shows `blobPosition` is deterministic, stays within its ranges, and reverses travel when scroll progress goes back; the React profiler shows 0 commits while scrolling
 - [ ] R8.2's criterion holds: with reduced motion on, blobs don't move on time or scroll and anchor jumps are instant
