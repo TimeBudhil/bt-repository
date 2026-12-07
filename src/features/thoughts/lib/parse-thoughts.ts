@@ -1,6 +1,10 @@
 import { SLUG_PATTERN } from '@/lib/content-schemas'
 import { invalidContentError, parseContent } from '@/lib/parse-content'
-import { thoughtSchema, type Thought, type ThoughtMeta } from '../types/thought'
+import {
+  thoughtSchema,
+  type Thought,
+  type ThoughtMeta,
+} from '@/features/thoughts/types/thought'
 
 /** Raw thought files: path (only the filename matters) -> file contents. */
 export type ThoughtFiles = Record<string, string>
@@ -26,29 +30,6 @@ function parseFrontmatter(raw: string) {
   return { title, content: raw.slice(match[0].length) }
 }
 
-const EXCERPT_LENGTH = 160
-
-/** Strips the common markdown syntax so the excerpt reads as plain text. */
-function markdownToText(markdown: string) {
-  return markdown
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/^\s{0,3}(?:#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
-    .replace(/(\*\*|__|\*|_|~~|`)(.+?)\1/g, '$2')
-}
-
-function toExcerpt(body: string, format: 'md' | 'txt') {
-  const text = (format === 'md' ? markdownToText(body) : body)
-    .replace(/\s+/g, ' ')
-    .trim()
-  if (text.length <= EXCERPT_LENGTH) return text
-  // Cut at the last word boundary within the limit.
-  const cut = text.slice(0, EXCERPT_LENGTH + 1)
-  const boundary = cut.lastIndexOf(' ')
-  return `${(boundary > 0 ? cut.slice(0, boundary) : cut.slice(0, EXCERPT_LENGTH)).trimEnd()}…`
-}
-
 export function parseThoughtFile(path: string, raw: string): Thought {
   const filename = path.split('/').pop() ?? path
   const file = `src/content/thoughts/${filename}`
@@ -59,7 +40,7 @@ export function parseThoughtFile(path: string, raw: string): Thought {
     ])
   }
   const [, date, slug] = name
-  const format = name[3] as 'md' | 'txt'
+  const format = thoughtSchema.shape.format.parse(name[3])
   // Frontmatter is a markdown feature; a .txt file is all content.
   const parsed =
     format === 'md' ? parseFrontmatter(raw) : { title: undefined, content: raw }
@@ -74,7 +55,7 @@ export function parseThoughtFile(path: string, raw: string): Thought {
 
   return parseContent(
     thoughtSchema,
-    { slug, date, title, body, format, excerpt: toExcerpt(body, format) },
+    { slug, date, title, body, format },
     { file },
   )
 }

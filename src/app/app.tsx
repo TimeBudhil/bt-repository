@@ -1,13 +1,20 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
-import { Background } from '@/features/background/background'
+import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
+import { profileMonogram } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
-import { sectionNavItems, sections } from './sections/sections'
+import { sectionNavItems, sections } from '@/app/sections/sections'
 
 // The thought page pulls in every thought body and the Markdown renderer, so
 // it gets its own chunk (R7.4).
@@ -18,12 +25,20 @@ const ThoughtPage = lazy(
 /** Skip link, header and `<main>`, shared by every route (D3). */
 function Layout() {
   useHashScroll()
+  const { pathname } = useLocation()
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader items={sectionNavItems} />
+      {/* Keyed by route: the active-section observer only finds the sections
+          on `/`, so arriving there client-side (Back to thoughts, Go home)
+          must set it up afresh (R5.2). */}
+      <SiteHeader
+        key={pathname}
+        items={sectionNavItems}
+        monogram={profileMonogram(getProfile())}
+      />
       <main id="main" tabIndex={-1} className="max-w-page px-gutter mx-auto">
         <Outlet />
         <Background />

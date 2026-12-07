@@ -1,4 +1,4 @@
-import { getEndorsements } from '../lib/load-endorsements'
+import { getEndorsements } from '@/features/endorsements/lib/load-endorsements'
 
 /** Body of "Kind words": each endorsement as a plain quote with its caption. */
 export function KindWordsSection() {
@@ -6,7 +6,7 @@ export function KindWordsSection() {
     <div className="grid gap-8">
       {getEndorsements().map(({ name, role, quote, linkedinUrl }) => (
         <figure key={linkedinUrl}>
-          <blockquote className="text-body text-ink leading-[1.6]">
+          <blockquote className="text-body text-ink leading-body">
             <p>{`“${quote}”`}</p>
           </blockquote>
           <figcaption className="text-meta text-ink-muted mt-2">

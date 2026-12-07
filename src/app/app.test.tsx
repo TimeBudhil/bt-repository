@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import { AppRoutes } from './app'
-import { sections } from './sections/sections'
+import { sections } from '@/app/sections/sections'
 
 describe('App', () => {
   const html = renderToStaticMarkup(

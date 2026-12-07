@@ -1,12 +1,12 @@
-import { buildContactSentence } from '../lib/contact-sentence'
-import { getContact } from '../lib/load-contact'
+import { buildContactSentence } from '@/features/contact/lib/contact-sentence'
+import { getContact } from '@/features/contact/lib/load-contact'
 
 /** Contact: one sentence with inline underlined links. */
 export function ContactSection() {
   const parts = buildContactSentence(getContact())
 
   return (
-    <p className="text-body text-ink leading-[1.6]">
+    <p className="text-body text-ink leading-body">
       {parts.map((part, index) =>
         typeof part === 'string' ? (
           part

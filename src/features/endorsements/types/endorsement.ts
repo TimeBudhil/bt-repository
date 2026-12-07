@@ -5,7 +5,7 @@ export const endorsementSchema = z.object({
   name: z.string().min(1),
   role: z.string().min(1).optional(),
   /** Profile photo, from `public/images/endorsers/`. */
-  pfp: imageSchema,
+  photo: imageSchema,
   linkedinUrl: z.url(),
   /** Short label, e.g. "Leadership". */
   endorsedFor: z.string().min(1),
