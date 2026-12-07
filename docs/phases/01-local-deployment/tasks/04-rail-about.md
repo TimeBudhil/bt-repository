@@ -6,7 +6,7 @@
 
 **Covers:** R5.3, R6.1
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t04`)
+**Status:** `🔵` built, not verified (branch `phase/01-local-deployment`)
 
 - [ ] R5.3's criterion holds: at 1280px the label is pinned while About scrolls; at 375px it stacks above the content and scrolls away
 - [x] R6.1's criterion holds: About shows the profile's bio paragraphs and three skill columns
