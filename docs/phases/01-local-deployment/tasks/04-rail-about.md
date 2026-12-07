@@ -9,5 +9,7 @@
 **Status:** `🟡` in progress (branch `phase/01-local-deployment-t04`)
 
 - [ ] R5.3's criterion holds: at 1280px the label is pinned while About scrolls; at 375px it stacks above the content and scrolls away
-- [ ] R6.1's criterion holds: About shows the profile's bio paragraphs and three skill columns
-- [ ] Every section block from the registry renders inside the rail with its label as the section heading
+- [x] R6.1's criterion holds: About shows the profile's bio paragraphs and three skill columns
+- [x] Every section block from the registry renders inside the rail with its label as the section heading
+
+_Unverified:_ R5.3 (pinned label at 1280px, stacked and scrolling away at 375px) needs a real browser; headless runs are off. Only the markup classes (`md:sticky`, `md:grid-cols-[var(--size-rail)_1fr]`, no unprefixed `sticky`) are tested.
