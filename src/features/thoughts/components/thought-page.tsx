@@ -3,13 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { NotFoundPage } from '@/components/not-found-page'
 import { getThoughts } from '../lib/load-thought-bodies'
 import { toParagraphs } from '../lib/paragraphs'
-
-const formatter = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-})
+import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
 
 /**
  * One thought at `/thoughts/:slug`. Imports the bodies, so it is only ever
@@ -35,7 +29,7 @@ export default function ThoughtPage() {
         dateTime={thought.date}
         className="text-meta text-ink-muted mt-1 block tabular-nums"
       >
-        {formatter.format(new Date(`${thought.date}T00:00:00Z`))}
+        {formatThoughtDate(thought.date, 'long')}
       </time>
       <div className="text-body text-ink mt-8 space-y-4 [&_a]:text-accent [&_a]:underline [&_code]:text-ink-strong">
         {thought.format === 'md' ? (
