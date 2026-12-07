@@ -6,7 +6,7 @@
 
 **Covers:** R5.5
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t12`)
 
 - [ ] R5.5's criterion holds: at 375px the links are reachable through the menu, and tapping one closes the sheet and scrolls to its section
 - [ ] Esc closes the sheet and focus returns to the menu button

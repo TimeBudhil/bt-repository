@@ -1,0 +1,87 @@
+/* Liquid glass, dark tone. Values come from the --glass-* tokens (D6). */
+.glass {
+  --glass-radius-now: var(--glass-radius);
+  position: relative;
+  border-radius: var(--glass-radius-now);
+  background: color-mix(
+    in srgb,
+    var(--glass-light) calc(var(--glass-tint-a) * 100%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur-fallback))
+    brightness(var(--glass-bright)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur-fallback))
+    brightness(var(--glass-bright)) saturate(var(--glass-sat));
+}
+@supports (corner-shape: squircle) {
+  .glass,
+  .glass::before,
+  .glass::after {
+    corner-shape: squircle;
+  }
+  .glass {
+    --glass-radius-now: var(--glass-radius-squircle);
+  }
+}
+html[data-refract='true'] .glass {
+  backdrop-filter: url(#liquid-glass) blur(var(--glass-blur))
+    brightness(var(--glass-bright)) saturate(var(--glass-sat));
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--glass-ring);
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    color-mix(
+        in srgb,
+        var(--glass-light) calc(var(--glass-rim) * 100%),
+        transparent
+      )
+      0%,
+    color-mix(
+        in srgb,
+        var(--glass-light) calc(var(--glass-rim) * 0.25 * 100%),
+        transparent
+      )
+      30%,
+    color-mix(
+        in srgb,
+        var(--glass-light) calc(var(--glass-rim) * 0.08 * 100%),
+        transparent
+      )
+      60%,
+    color-mix(
+        in srgb,
+        var(--glass-light) calc(var(--glass-rim) * 0.6 * 100%),
+        transparent
+      )
+      100%
+  );
+  -webkit-mask:
+    linear-gradient(var(--glass-mask) 0 0) content-box,
+    linear-gradient(var(--glass-mask) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--glass-mask) 0 0) content-box exclude,
+    linear-gradient(var(--glass-mask) 0 0);
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 70% at 0% 0%,
+    color-mix(
+      in srgb,
+      var(--glass-light) calc(var(--glass-rim) * 0.18 * 100%),
+      transparent
+    ),
+    transparent 55%
+  );
+}
