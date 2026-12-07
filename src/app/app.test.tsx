@@ -20,4 +20,16 @@ describe('App', () => {
     }
     expect(html).toContain('TypeScript')
   })
+
+  it('renders featured project rows in the rail, links with an arrow, period and tech', () => {
+    const projects = html.slice(html.indexOf('id="projects"'))
+    expect(projects).toContain('Lorem Dashboard')
+    expect(projects).toContain('Ipsum API')
+    expect(projects).not.toContain('Dolor CLI')
+    expect(projects).toContain('href="https://example.com/lorem-dashboard"')
+    expect(projects).toContain('href="https://github.com/example/ipsum-api"')
+    expect(projects).toContain('2025-02 – now')
+    expect(projects).toContain('Java · Spring Boot · PostgreSQL')
+    expect(projects).toContain('↗')
+  })
 })
