@@ -7,7 +7,7 @@ function supportsRefraction() {
   )
 }
 
-/** A displacement-map channel value (not a palette colour), as 0-255 sRGB. */
+/** A displacement-map channel value (not a palette colour), as 0-255 sRGB. Exempted by name in tests/tokens.test.ts. */
 const ch = (r: number, g: number, b: number) =>
   `color(srgb ${r / 255} ${g / 255} ${b / 255})`
 
