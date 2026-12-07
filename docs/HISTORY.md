@@ -22,3 +22,13 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D13:** Section entries hold their component directly. The main page is now the landing page, so lazy section bodies would only add a loading step and hurt LCP; thought pages stay lazy (R7.4). Rejected: keeping `../portfolio`'s lazy `loadComponent`.
 - **D14:** Native `<dialog>` for the mobile glass sheet. `showModal()` gives focus trap, Esc and inert background with no dependency. Rejected: Radix Dialog.
 - **D15:** System sans stack. No font download, which helps N1.1/N1.2, and it matches A8. Rejected: self-hosted Inter.
+
+## 2026-12-07: Amended D11 (D11)
+
+- **D11:** now: GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys. The check only runs on pull requests, so a required check blocks direct pushes; merging through PRs keeps main protected and runs the check on every phase.
+- **D11 old text:** GitHub Actions runs `npm run check` on every PR and blocks merging; Vercel only builds and deploys.
+
+## 2026-12-07: Amended N3.1 (N3.1)
+
+- **N3.1:** now: Works in the latest two versions of Chrome, Safari and Firefox, plus iOS Safari (Edge deferred) | criterion: Manual pass of the main page and a thought page in each; iOS Safari may be the Xcode simulator. Edge isn't installed here and isn't needed for now; it shares Chromium with Chrome, which passed. iOS Safari is covered by the Xcode simulator.
+- **N3.1 old text:** Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | criterion: Manual pass of the main page and a thought page in each
