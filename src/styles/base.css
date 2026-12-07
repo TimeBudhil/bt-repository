@@ -1,0 +1,49 @@
+/* Anchor scrolling and keyboard focus (D9, N2.3). */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: var(--bg-top);
+  color: var(--ink-strong);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Mobile menu sheet: the native <dialog> is a transparent frame around Glass. */
+.menu-sheet {
+  margin: 5rem auto auto;
+  width: min(20rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+.menu-sheet::backdrop {
+  background: transparent;
+}
+@media (min-width: 768px) {
+  .menu-sheet {
+    display: none;
+  }
+}

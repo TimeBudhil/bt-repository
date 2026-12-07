@@ -1,0 +1,111 @@
+/* Every visual value lives here (D6). Components use only the token-backed
+   utilities below. A theme is a [data-theme='name'] block overriding these. */
+:root {
+  /* Page background */
+  --bg-top: #f4ebdc;
+  --bg-mid: #efe1cb;
+  --bg-bottom: #ead6bb;
+
+  /* Blobs (decorative) */
+  --blob-terracotta: #e3b58f;
+  --blob-gold: #f2cf7e;
+  --blob-sunset: #e8956b;
+  --blob-sand: #f0cfa9;
+  --blob-blur: 80px;
+  --blob-opacity: 0.7;
+  --grain-opacity: 0.12;
+
+  /* Text */
+  --ink-strong: #3b2a1e;
+  --ink: #4a3a2c;
+  --ink-soft: #6b5442;
+  --ink-muted: #704f3a;
+  --accent: #87492a;
+  --accent-decor: #d9822b;
+  --rule: rgb(59 42 30 / 0.15);
+
+  /* Glass header (dark tone) */
+  --glass-light: #fff;
+  --glass-mask: #000;
+  --glass-blur: 5.5px;
+  --glass-blur-fallback: 14px;
+  --glass-sat: 1.2;
+  --glass-bright: 1.06;
+  --glass-rim: 0.85;
+  --glass-tint-a: 0.25;
+  --glass-radius: 28px;
+  --glass-radius-squircle: 44px;
+  --glass-ring: 1.5px;
+  --nav-active: rgb(0 0 0 / 0.1);
+  --nav-hover: rgb(0 0 0 / 0.05);
+  --focus-ring: var(--accent);
+
+  /* Type */
+  --font-sans-stack:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-name: 3.75rem;
+  --text-tagline: 1.25rem;
+  --text-label: 0.875rem;
+  --text-title: 1.125rem;
+  --text-body: 1.125rem;
+  --text-row: 1rem;
+  --text-meta: 0.875rem;
+
+  /* Spacing and layout */
+  --space-section: 3.5rem;
+  --space-hero: 8rem;
+  --space-gutter: 1.5rem;
+  --space-rail-gap: 3rem;
+  --size-rail: 180px;
+  --size-container: 56rem;
+}
+
+@theme inline {
+  --color-bg-top: var(--bg-top);
+  --color-bg-mid: var(--bg-mid);
+  --color-bg-bottom: var(--bg-bottom);
+  --color-blob-terracotta: var(--blob-terracotta);
+  --color-blob-gold: var(--blob-gold);
+  --color-blob-sunset: var(--blob-sunset);
+  --color-blob-sand: var(--blob-sand);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-decor: var(--accent-decor);
+  --color-rule: var(--rule);
+  --color-nav-active: var(--nav-active);
+  --color-nav-hover: var(--nav-hover);
+  --color-focus: var(--focus-ring);
+
+  --font-sans: var(--font-sans-stack);
+  --text-name: var(--text-name);
+  --text-tagline: var(--text-tagline);
+  --text-label: var(--text-label);
+  --text-title: var(--text-title);
+  --text-body: var(--text-body);
+  --text-row: var(--text-row);
+  --text-meta: var(--text-meta);
+
+  --spacing-section: var(--space-section);
+  --spacing-hero: var(--space-hero);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-rail-gap: var(--space-rail-gap);
+  --spacing-rail: var(--size-rail);
+  --container-page: var(--size-container);
+}
+
+/* Fixed sand gradient, system sans (D15). */
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans-stack);
+  color: var(--ink);
+  background: linear-gradient(
+      180deg,
+      var(--bg-top) 0%,
+      var(--bg-mid) 60%,
+      var(--bg-bottom) 100%
+    )
+    fixed;
+}

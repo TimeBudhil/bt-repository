@@ -1,0 +1,74 @@
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
+import { Rail } from '@/components/rail'
+import { getProfile } from '@/features/about/lib/load-profile'
+import { Background } from '@/features/background/background'
+import { SiteHeader } from '@/features/header/components/site-header'
+import { Hero } from '@/features/hero/components/hero'
+import { useHashScroll } from '@/hooks/use-hash-scroll'
+import { NotFoundPage } from '@/components/not-found-page'
+import { sectionNavItems, sections } from './sections/sections'
+
+// The thought page pulls in every thought body and the Markdown renderer, so
+// it gets its own chunk (R7.4).
+const ThoughtPage = lazy(
+  () => import('@/features/thoughts/components/thought-page'),
+)
+
+/** Skip link, header and `<main>`, shared by every route (D3). */
+function Layout() {
+  useHashScroll()
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <SiteHeader items={sectionNavItems} />
+      <main id="main" tabIndex={-1} className="max-w-page px-gutter mx-auto">
+        <Outlet />
+        <Background />
+      </main>
+    </>
+  )
+}
+
+function HomePage() {
+  return (
+    <>
+      <Hero {...getProfile()} />
+      {sections.map(({ id, label, Component }) => (
+        <Rail key={id} id={id} label={label}>
+          <Component />
+        </Rail>
+      ))}
+    </>
+  )
+}
+
+/** The route table (D3): the main page, a thought page and a 404. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route
+          path="thoughts/:slug"
+          element={
+            <Suspense fallback={null}>
+              <ThoughtPage />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  )
+}
