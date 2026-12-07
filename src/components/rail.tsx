@@ -1,0 +1,27 @@
+import type { ReactNode } from 'react'
+
+type RailProps = {
+  /** Anchor id, e.g. `about` -> `/#about`. */
+  id: string
+  /** Section label, rendered as the heading in the left column. */
+  label: string
+  children: ReactNode
+}
+
+/**
+ * One rail row: the label on the left (sticky from 768px), content on the
+ * right, a top rule above. Stacks, with the label scrolling away, below 768px.
+ */
+export function Rail({ id, label, children }: RailProps) {
+  return (
+    <section
+      id={id}
+      className="border-rule py-section grid scroll-mt-28 gap-4 border-t md:grid-cols-[var(--size-rail)_1fr] md:gap-x-[var(--space-rail-gap)]"
+    >
+      <h2 className="text-label text-ink-muted font-medium md:sticky md:top-28 md:self-start">
+        {label}
+      </h2>
+      <div>{children}</div>
+    </section>
+  )
+}
