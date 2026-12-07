@@ -1,5 +1,7 @@
 import { aboutSection } from './about'
+import { contactSection } from './contact'
 import { kindWordsSection } from './kind-words'
+import { projectsSection } from './projects'
 import type { SectionEntry } from './section-entry'
 import { selectNavItems, selectVisibleSections } from './select-sections'
 
@@ -7,7 +9,12 @@ import { selectNavItems, selectVisibleSections } from './select-sections'
  * The main page's sections, in page order. To add a section, create its entry
  * file in this folder and add it to this list at its place in the page.
  */
-export const allSections: SectionEntry[] = [aboutSection, kindWordsSection]
+export const allSections: SectionEntry[] = [
+  aboutSection,
+  projectsSection,
+  kindWordsSection,
+  contactSection,
+]
 
 export const sections = selectVisibleSections(allSections)
 
