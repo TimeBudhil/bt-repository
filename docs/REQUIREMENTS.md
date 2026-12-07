@@ -28,7 +28,7 @@ _Last updated: 2026-12-07_
 | R2.1 | One ordered list of section entries drives the page sections, header nav links and anchor ids | Vitest: reordering the list reorders rendered sections and nav items with no other edit | `✅` |
 | R2.2 | `hidden: true` on a section entry removes the section and its nav link | Vitest: a hidden entry yields no section and no nav item | `✅` |
 | R2.3 | A section whose content is empty hides itself | Vitest: empty endorsements yield no Kind words section and no nav item | `✅` |
-| R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `⬜` |
+| R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `🟡` |
 
 ### R3: Content and loaders `✅`
 
@@ -70,7 +70,7 @@ _Last updated: 2026-12-07_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `⬜` |
+| R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `🟡` |
 | R7.2 | `/thoughts/:slug` renders `.md` as Markdown and `.txt` as paragraphs, with a link back to `/#thoughts` | One `.md` and one `.txt` thought both render correctly | `✅` |
 | R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `✅` |
 | R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `✅` |
@@ -118,7 +118,7 @@ _Last updated: 2026-12-07_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
-| N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `⬜` |
+| N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `🟡` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `🔵` |
 
 ### N2: Accessibility `🟡`
@@ -126,15 +126,15 @@ _Last updated: 2026-12-07_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `🔵` |
-| N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `⬜` |
-| N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `⬜` |
+| N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `🟡` |
+| N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `🟡` |
 
 ### N3: Compatibility `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N3.1 | Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | Manual pass of the main page and a thought page in each | `⬜` |
-| N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `⬜` |
+| N3.1 | Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | Manual pass of the main page and a thought page in each | `🟡` |
+| N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `🟡` |
 | N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `🔵` |
 
 ### N4: SEO `⬜`
@@ -143,12 +143,12 @@ _Last updated: 2026-12-07_
 |----|-------------|----------------------|--------|
 | N4.1 | Every page has a title, meta description and Open Graph tags | Lighthouse SEO ≥ 95; tags present on the main page and a thought page | `⬜` |
 
-### N5: Maintainability `⬜`
+### N5: Maintainability `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `⬜` |
-| N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `⬜` |
+| N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `🟡` |
+| N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `🟡` |
 
 ### N6: Cost `⬜`
 
