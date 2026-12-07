@@ -20,4 +20,14 @@ describe('App', () => {
     }
     expect(html).toContain('TypeScript')
   })
+
+  it('renders Contact as one sentence of links', () => {
+    const match = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)
+    expect(match).not.toBeNull()
+    const section = match![0]
+    expect(section.match(/<p[\s>]/g)).toHaveLength(1)
+    expect(section).toContain('href="mailto:jane.doe@example.com"')
+    expect(section).toContain('href="https://github.com/example"')
+    expect(section).toContain('href="https://www.linkedin.com/in/example"')
+  })
 })

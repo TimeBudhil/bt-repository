@@ -8,6 +8,6 @@
 
 **Status:** `🟡` in progress (branch `phase/01-local-deployment-t08`)
 
-- [ ] R3.1's criterion holds for contact: Vitest covers the parse step
-- [ ] R6.5's criterion holds: Vitest shows a blank GitHub or LinkedIn value yields no link for it and a grammatical sentence
-- [ ] Contact renders in the rail as one sentence of links
+- [x] R3.1's criterion holds for contact: Vitest covers the parse step
+- [x] R6.5's criterion holds: Vitest shows a blank GitHub or LinkedIn value yields no link for it and a grammatical sentence
+- [x] Contact renders in the rail as one sentence of links
