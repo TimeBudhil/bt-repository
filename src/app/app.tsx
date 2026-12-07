@@ -6,6 +6,7 @@ import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
+import { profileMonogram } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
 import { sectionNavItems, sections } from './sections/sections'
 
@@ -23,7 +24,10 @@ function Layout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader items={sectionNavItems} />
+      <SiteHeader
+        items={sectionNavItems}
+        monogram={profileMonogram(getProfile())}
+      />
       <main id="main" tabIndex={-1} className="max-w-page px-gutter mx-auto">
         <Outlet />
         <Background />

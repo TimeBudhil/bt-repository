@@ -160,7 +160,7 @@ All content is in `src/content/`. Edit, then run `npm run dev` (or
 
 | File              | Shows up as                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `profile.ts`      | Hero (name, tagline, `currentFocus`), About (bio paragraphs, skill groups), the tab title and meta description. |
+| `profile.ts`      | Hero (name, tagline, `currentFocus`), About (bio paragraphs, skill groups), the header monogram (initials), the tab title and meta description. |
 | `projects.ts`     | Projects. Only `featured: true` entries, in file order. Title links to `links.demo`, else `links.repo`. Leave `endDate` out for ongoing work ("YYYY-MM – now"). |
 | `endorsements.ts` | Kind words. `role` is optional. Delete every entry to hide the section and its nav link.                  |
 | `contact.ts`      | Contact sentence. Leave `linkedin` or `github` blank to drop that link.                                   |

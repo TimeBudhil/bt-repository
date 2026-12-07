@@ -9,10 +9,17 @@ import { menuScrollBehavior } from '../lib/menu-scroll'
 export type NavItem = { id: string; href: string; label: string }
 
 /**
- * The sticky glass pill: BT plus one link per nav item from 768px up; below
- * that, BT plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
+ * The sticky glass pill: the monogram (BT) plus one link per nav item from 768px up; below
+ * that, the monogram plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
  */
-export function SiteHeader({ items }: { items: readonly NavItem[] }) {
+export function SiteHeader({
+  items,
+  monogram,
+}: {
+  items: readonly NavItem[]
+  /** The owner's initials, from the profile (R3.4). */
+  monogram: string
+}) {
   const active = useActiveSection(items.map((item) => item.id))
   const dialogRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -37,7 +44,7 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
     <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2rem)] justify-center">
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
         <a href="/#top" className="rounded-full px-3 py-1.5 font-semibold">
-          BT
+          {monogram}
         </a>
         <nav
           aria-label="Sections"
