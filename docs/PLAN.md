@@ -8,17 +8,10 @@ _Last updated: 2026-12-07_
 
 | # | Phase | R-ids | N-ids checked here | Blocked by | Status |
 |---|---|---|---|---|---|
-| 01 | Local deployment | R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 | N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 | none | `🔵` |
+| 01 | Local deployment | R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 | N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 | none | `✅` |
 | 02 | Domain and Vercel launch | R9.3, R9.4, R9.5 | N1.1, N4.1, N6.1 | 01 | `⬜` |
 
 **Parallel:** none; 02 needs a finished site from 01.
-
-## 01: Local deployment
-
-- **Closes:** R1 module boundaries; R2 section registry; R3 content and loaders; R4 design tokens; R5 layout and chrome (glass header pill, rail, hero, mobile menu); R6 sections (About, Projects, Kind words, Thoughts, Contact); R7 routing (deep links, thought pages, 404, lazy chunks); R8 background motion; R9.1 `npm run check`; R9.2 GitHub Actions check on PRs.
-- **Why here:** every feature and the architecture they share (D1, D2, D6) come first; nothing in 02 can be launched without them. Built on placeholder content; O1 (heading font) only touches R4.1 type tokens and can be settled during the phase.
-- **Done when:** `npm run check` passes, and `npm run build && npm run preview` serves the full site locally with every section, working `/#section` and `/thoughts/:slug` deep links, and Lighthouse Accessibility = 100.
-- **Phase doc:** [phases/01-local-deployment/phase.md](phases/01-local-deployment/phase.md) · [14 tasks](phases/01-local-deployment/tasks/)
 
 ## 02: Domain and Vercel launch
 

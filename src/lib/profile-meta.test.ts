@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { profileDescription, profileTitle } from './profile-meta'
+import {
+  profileDescription,
+  profileMonogram,
+  profileTitle,
+} from './profile-meta'
 
 const profile = { name: 'Ada Lovelace', tagline: 'Writes the first programs.' }
 
@@ -11,5 +15,20 @@ describe('profile metadata', () => {
     expect(profileDescription(profile)).toBe(
       'Ada Lovelace: Writes the first programs.',
     )
+  })
+})
+
+describe('profileMonogram', () => {
+  it("is the first and last name's initials, for the header pill (R3.4)", () => {
+    expect(profileMonogram({ name: 'Jane Doe' })).toBe('JD')
+    expect(profileMonogram({ name: 'Budhil Thijm' })).toBe('BT')
+  })
+
+  it('skips middle names and uppercases', () => {
+    expect(profileMonogram({ name: 'ada  king lovelace' })).toBe('AL')
+  })
+
+  it('is one letter for a single name', () => {
+    expect(profileMonogram({ name: ' Cher ' })).toBe('C')
   })
 })

@@ -22,3 +22,25 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D13:** Section entries hold their component directly. The main page is now the landing page, so lazy section bodies would only add a loading step and hurt LCP; thought pages stay lazy (R7.4). Rejected: keeping `../portfolio`'s lazy `loadComponent`.
 - **D14:** Native `<dialog>` for the mobile glass sheet. `showModal()` gives focus trap, Esc and inert background with no dependency. Rejected: Radix Dialog.
 - **D15:** System sans stack. No font download, which helps N1.1/N1.2, and it matches A8. Rejected: self-hosted Inter.
+
+## 2026-12-07: Amended D11 (D11)
+
+- **D11:** now: GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys. The check only runs on pull requests, so a required check blocks direct pushes; merging through PRs keeps main protected and runs the check on every phase.
+- **D11 old text:** GitHub Actions runs `npm run check` on every PR and blocks merging; Vercel only builds and deploys.
+
+## 2026-12-07: Amended N3.1 (N3.1)
+
+- **N3.1:** now: Works in the latest two versions of Chrome, Safari and Firefox, plus iOS Safari (Edge deferred) | criterion: Manual pass of the main page and a thought page in each; iOS Safari may be the Xcode simulator. Edge isn't installed here and isn't needed for now; it shares Chromium with Chrome, which passed. iOS Safari is covered by the Xcode simulator.
+- **N3.1 old text:** Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | criterion: Manual pass of the main page and a thought page in each
+
+## 2026-12-07: Amended D12 (D12)
+
+- **D12:** now: Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build. The render tests pass and catch regressions cheaply, so they stay.
+- **D12 old text:** Phase 01 tests run at pure-function seams only; rendered behaviour is checked by a manual end-to-end pass after the build.
+
+## 2026-12-07: Phase 01 Local deployment archived (R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2)
+
+- **R-ids closed:** R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2
+- **Decisions:** D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15
+- **Notable choices:** About section is labelled "Who I am" (user decision); docs updated to match; Header monogram derives from the profile name's initials (profileMonogram), not a hard-coded BT; Every :root token is mapped into @theme and a tokens test enforces it; Tailwind's numeric spacing scale is token-backed via --spacing: var(--space-unit); Colour and raw-length scans guard the tokens; glass-filter displacement-map values are an explained exemption (an SVG data URL can't read CSS variables); ESLint rejects any ../ or ./sub/ relative import; cross-folder imports use @/; Active-section observer re-runs after client navigation by keying SiteHeader on the pathname; Skip link is hidden with opacity until focused, because iOS Safari draws page content under the status bar once scrolled; Left open after review (judgement smells): two header-clearing tokens (--space-header-clear 7rem, --space-scroll-offset 6rem) with no stated difference; calc(100% - 2 * --space-edge) repeated in base.css and site-header; getFeaturedProjects breaks the parseX/getX pairing; ProfileSummary retypes profile fields; blob names matched to paths by index; check-content getters called by string name; lint-rules test recomputes root
+- **Branch:** phase/01-local-deployment

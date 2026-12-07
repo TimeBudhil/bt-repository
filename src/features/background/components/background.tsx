@@ -1,11 +1,35 @@
 import { useEffect, useRef } from 'react'
-import { BLOB_COUNT, blobPosition } from './blob-position'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
+import {
+  BLOB_COUNT,
+  blobPosition,
+} from '@/features/background/lib/blob-position'
 
+/**
+ * Blob tokens: `--blob-<name>` colour, `-x`/`-y` start position, `-size`,
+ * as utilities. Written out in full so Tailwind sees every class.
+ */
 const BLOBS = [
-  { color: 'var(--blob-terracotta)', x: '-8vw', y: '-12vh', size: '45vw' },
-  { color: 'var(--blob-gold)', x: '62vw', y: '-5vh', size: '38vw' },
-  { color: 'var(--blob-sunset)', x: '55vw', y: '60vh', size: '40vw' },
-  { color: 'var(--blob-sand)', x: '5vw', y: '65vh', size: '30vw' },
+  {
+    name: 'terracotta',
+    className:
+      'bg-blob-terracotta left-blob-terracotta-x top-blob-terracotta-y size-blob-terracotta-size',
+  },
+  {
+    name: 'gold',
+    className:
+      'bg-blob-gold left-blob-gold-x top-blob-gold-y size-blob-gold-size',
+  },
+  {
+    name: 'sunset',
+    className:
+      'bg-blob-sunset left-blob-sunset-x top-blob-sunset-y size-blob-sunset-size',
+  },
+  {
+    name: 'sand',
+    className:
+      'bg-blob-sand left-blob-sand-x top-blob-sand-y size-blob-sand-size',
+  },
 ]
 
 const SMOOTHING = 0.08
@@ -15,7 +39,7 @@ export function Background() {
   const refs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = prefersReducedMotion()
     document.documentElement.style.scrollBehavior = reduce ? 'auto' : 'smooth'
     // D9: reduced motion freezes the blobs at their start positions.
     if (reduce) return
@@ -42,28 +66,16 @@ export function Background() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
     >
-      {BLOBS.map((b, i) => (
+      {BLOBS.map(({ name, className }, i) => (
         <div
-          key={i}
+          key={name}
           ref={(el) => {
             refs.current[i] = el
           }}
-          className="absolute rounded-full will-change-transform"
-          style={{
-            width: b.size,
-            height: b.size,
-            left: b.x,
-            top: b.y,
-            background: b.color,
-            filter: 'blur(var(--blob-blur))',
-            opacity: 'var(--blob-opacity)',
-          }}
+          className={`absolute rounded-pill opacity-blob blur-blob will-change-transform ${className}`}
         />
       ))}
-      <svg
-        className="absolute inset-0 h-full w-full mix-blend-overlay"
-        style={{ opacity: 'var(--grain-opacity)' }}
-      >
+      <svg className="absolute inset-0 h-full w-full opacity-grain mix-blend-overlay">
         <filter id="grain">
           <feTurbulence
             type="fractalNoise"
