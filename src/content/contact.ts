@@ -4,7 +4,7 @@
  * Validated by the contact feature's schema.
  */
 export const contact = {
-  email: 'jane.doe@example.com',
-  linkedin: 'https://www.linkedin.com/in/example',
-  github: 'https://github.com/example',
+  email: 'thijmbud@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/budhilthijm',
+  github: 'https://github.com/TimeBudhil',
 }

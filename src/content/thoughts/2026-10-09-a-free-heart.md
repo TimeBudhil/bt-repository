@@ -1,0 +1,9 @@
+---
+title: 'A free heart'
+---
+
+It's their hurt being reflected onto me, and then I carry it forward. But I don't have to carry that pain. I think of Luke's famous line in Return of the Jedi: "You've failed, Your Highness. I am a Jedi, like my father before me." To me, it represents the choice to acknowledge pain without surrendering to it. I can feel anger, frustration, fear, and hurt without feeding them or allowing them to define me. I can recognize their existence without giving them power over my heart. It is a choice to give in to these feelings, but it is also a choice to free myself from their grasp.
+
+I can choose to love: to love others, to love myself, and to love the world. I realize this may be the key I unconsciously held during my first years of college. Perhaps the tarot is right that I am trying to bring something back from the past, but I don't think I want to return to the past itself. Rather, I want to transform that state of being into something more dynamic, more intentional, and more lasting. I want that love to become ever-present.
+
+Love, passion, gezelligheid, hygge, connectedness: these are not simply feelings to experience, but ways of being to embody. It means actively refusing to let negativity take root in my soul while still acknowledging that it exists. From that place, I can face others openly and allow myself to become excited about the things I want to learn, rather than suppressing those curiosities. Instead of absorbing the fear of the millions of people worried about losing their jobs, I can choose to be excited by the opportunities to learn, adapt, and grow. And when someone shows me their chained heart, I can acknowledge their pain without chaining my own. I can remain free in my heart and, through that freedom, show them that another way is possible.
