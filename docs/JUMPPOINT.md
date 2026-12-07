@@ -6,13 +6,13 @@ _Last updated: 2026-12-07_
 
 ## Next
 
-- **Phase 01: Local deployment:** `⬜`, blocked by nothing. Closes R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2. See [PLAN.md § 01](PLAN.md#01-local-deployment).
-- **Next action:** frontier task [01-scaffold-check-pipeline](phases/01-local-deployment/tasks/01-scaffold-check-pipeline.md); then run `implement-phase` on phase 01. Context: [phases/01-local-deployment/phase.md](phases/01-local-deployment/phase.md).
-- **After that:** phase 02 Domain and Vercel launch (blocked by 01). No phases run in parallel.
+- **Phase 02: Domain and Vercel launch:** `⬜`, blocked by nothing (01 is `✅`). Closes R9.3, R9.4, R9.5. See [PLAN.md § 02](PLAN.md#02-domain-and-vercel-launch).
+- **Next action:** run `to-phase-doc` on phase 02; it has no phase folder yet.
+- **After that:** nothing else is planned; S-items get a new phase when promoted with `/amend`.
 
 ## Open questions
 
-- [O1](REQUIREMENTS.md#open-questions): headings in sans (A2) or serif (A7)? Touches R4.1 type tokens only; can be settled during the phase.
+- [O2](REQUIREMENTS.md#open-questions): real content to replace the placeholders; blocks launch (R9.4).
 
 ## Read rules
 
@@ -44,4 +44,4 @@ Bump `_Last updated_` in each doc you change.
 | [PLAN.md](PLAN.md) | Ordered phases of R-ids with dependencies and status (≤ 150 lines) |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terms |
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Now: 01-local-deployment (phase doc + 14 tasks, all `⬜`) |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 is archived to HISTORY, 02 has no folder yet. |
