@@ -3,7 +3,6 @@ import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '../hooks/use-active-section'
-import { shouldRestoreMenuFocus } from '../lib/menu-focus'
 import { menuScrollBehavior } from '../lib/menu-scroll'
 
 export type NavItem = { href: string; label: string }
@@ -78,9 +77,9 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
         aria-label="Menu"
         className="menu-sheet"
         onClose={() => {
-          // Esc, Close and backdrop clicks all end up here.
-          if (shouldRestoreMenuFocus(closedByLinkPick.current))
-            menuButtonRef.current?.focus()
+          // Esc, Close and backdrop clicks return focus to the Menu button;
+          // a picked link leaves it, since the page scrolls to the section.
+          if (!closedByLinkPick.current) menuButtonRef.current?.focus()
         }}
         onClick={(event) => {
           // A click on the dialog box itself is a click on the backdrop.
