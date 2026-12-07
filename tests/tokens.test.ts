@@ -1,16 +1,15 @@
 // R4.1, R4.2, N2.1: seam is pure functions over the tokens file and source text.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
+import { root } from '../scripts/import-from-src.ts'
 import { contrastRatio } from '../src/lib/contrast.ts'
 
 import { findColourLiterals } from './colour-scan.ts'
 import { findLengthLiterals } from './length-scan.ts'
 
-const root = fileURLToPath(new URL('..', import.meta.url))
 const tokensRel = 'src/styles/tokens.css'
 const tokensCss = readFileSync(join(root, tokensRel), 'utf8')
 
