@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { runnerImport } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const THOUGHTS_LOADER = 'src/features/thoughts/lib/load-thoughts.ts'
+const THOUGHTS_LOADER = 'src/features/thoughts/lib/load-thought-bodies.ts'
 const CONTACT_LOADER = 'src/features/contact/lib/load-contact.ts'
 const PROFILE_LOADER = 'src/features/about/lib/load-profile.ts'
 

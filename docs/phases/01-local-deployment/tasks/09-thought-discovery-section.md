@@ -8,7 +8,7 @@
 
 **Status:** `🟡` in progress (branch `phase/01-local-deployment-t09`)
 
-- [ ] R3.1's criterion holds for thoughts: Vitest covers the parse step for `.md` with frontmatter, `.md` with a `#` title and `.txt`
-- [ ] R3.3's criterion holds: a misnamed file and a thought with no title each fail `npm run build` naming the file
-- [ ] R6.4's criterion holds: Vitest shows thoughts come out newest first, and each title links to `/thoughts/<slug>`
-- [ ] `npm run check` runs the thought check as its content check
+- [x] R3.1's criterion holds for thoughts: Vitest covers the parse step for `.md` with frontmatter, `.md` with a `#` title and `.txt`
+- [x] R3.3's criterion holds: a misnamed file and a thought with no title each fail `npm run build` naming the file
+- [x] R6.4's criterion holds: Vitest shows thoughts come out newest first, and each title links to `/thoughts/<slug>`
+- [x] `npm run check` runs the thought check as its content check

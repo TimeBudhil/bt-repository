@@ -2,6 +2,7 @@ import { aboutSection } from './about'
 import { contactSection } from './contact'
 import { kindWordsSection } from './kind-words'
 import { projectsSection } from './projects'
+import { thoughtsSection } from './thoughts'
 import type { SectionEntry } from './section-entry'
 import { selectNavItems, selectVisibleSections } from './select-sections'
 
@@ -13,6 +14,7 @@ export const allSections: SectionEntry[] = [
   aboutSection,
   projectsSection,
   kindWordsSection,
+  thoughtsSection,
   contactSection,
 ]
 
