@@ -1,0 +1,24 @@
+# bt-portfolio: History
+
+Append-only, newest at bottom. Not read by default; grep by ID.
+
+## 2026-12-07: Requirements gathered, architecture decided (D1–D11)
+
+- **D1:** Fresh repo porting `../portfolio`'s architecture and content. Its layers, section registry and loaders already deliver the modularity wanted, and a fresh repo drops the routes and cards A8 removes. Rejected: copy the repo and restyle in place; a fresh architecture.
+- **D2:** React 19 + Vite + TS + Tailwind v4. Matches `../portfolio` and the A8 prototype, so the glass header and blob loop port directly. Rejected: Astro + React islands; Next.js static export.
+- **D3:** One main page + `/thoughts/:slug` + 404. VISUAL-IDENTITY is a single-page design, but thought titles need somewhere to link. Rejected: one page only; keeping the old Overview/explore/archive route set.
+- **D4:** In-repo TS + Markdown/txt, zod-validated. Content errors surface at dev/build time, with no service to run. Rejected: MDX; headless CMS.
+- **D5:** Vitest only. Keep it lean for a solo static site; check accessibility and visuals by hand with Lighthouse. Rejected: Vitest + Playwright/axe; lint + typecheck only.
+- **D6:** Design tokens for every visual value, with dark mode as Stretch. Makes a palette swap a token-only change and turns a future dusk theme into one token block. Rejected: tokens with dark mode in scope; no token layer.
+- **D7:** Vercel hosting, Route 53 domain, canonical https://www.budhilthijm.com. Vercel gives free preview deploys and SPA rewrites; the domain is already in Route 53. Rejected: Cloudflare Pages; Netlify; GitHub Pages.
+- **D8:** Main page shows featured projects only. A8 has no archive, and the flag keeps the other projects in the data for later. Rejected: show all projects.
+- **D9:** Reduced motion freezes the blobs completely. Safest for vestibular sensitivity. Rejected: keep scroll-follow as in the M4 prototype.
+- **D10:** Mobile header collapses to BT + a menu button opening a glass sheet. Five links don't fit the pill at 375px. Rejected: links scrolling sideways inside the pill.
+- **D11:** GitHub Actions runs `npm run check` on PRs and blocks merges. Makes updates go live more easily: a green PR merges and Vercel deploys it. Rejected: no CI, relying on Vercel's build.
+
+## 2026-12-07: Decisions for phase 01 (D12, D13, D14, D15)
+
+- **D12:** Pure-function test seams only (parseX, parseContent, registry selectors, blobPosition, link helpers, contrast, colour-literal scan). Budhil will run an end-to-end pass by hand once everything is built; keeps the tests fast and simple. Rejected: pure functions + jsdom renders; jsdom renders for everything.
+- **D13:** Section entries hold their component directly. The main page is now the landing page, so lazy section bodies would only add a loading step and hurt LCP; thought pages stay lazy (R7.4). Rejected: keeping `../portfolio`'s lazy `loadComponent`.
+- **D14:** Native `<dialog>` for the mobile glass sheet. `showModal()` gives focus trap, Esc and inert background with no dependency. Rejected: Radix Dialog.
+- **D15:** System sans stack. No font download, which helps N1.1/N1.2, and it matches A8. Rejected: self-hosted Inter.

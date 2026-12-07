@@ -1,0 +1,182 @@
+# bt-portfolio: Requirements
+
+_Last updated: 2026-12-07_
+
+## Summary
+
+**Problem:** The first portfolio (`../portfolio`) doesn't show who Budhil is or what they've built quickly enough. bt-portfolio rebuilds it in the A8 Sand rail visual identity (`docs/VISUAL-IDENTITY.md`) on an architecture that stays modular, so new sections, content and themes are cheap to add.
+**Users:** Recruiters and hiring managers who skim it in under a minute, often on a phone.
+**Success looks like:** Live at https://www.budhilthijm.com, scoring Lighthouse 95+ on every category, where adding a section, editing content or swapping the palette each touch one folder or file.
+**Constraints:** Solo developer, no launch date. React 19 + Vite + TypeScript + Tailwind v4 (D2). Hosted on Vercel, with the domain registered in AWS Route 53 (D7). $0/month apart from the domain fee.
+
+**Status tags:** `⬜` new · `🟡` partial · `🔵` built, not verified · `✅` verified.
+
+## In-Scope
+
+### R1: Module boundaries `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R1.1 | Code is split into layers (shared → features → app); ESLint blocks feature→feature, feature→app and shared→feature/app imports | A file with a cross-feature import fails `npm run lint` | `⬜` |
+| R1.2 | A new feature folder is covered by the boundary rules with no config edit | Adding `src/features/foo` with a bad import fails lint while `eslint.config.js` is unchanged | `⬜` |
+| R1.3 | Kebab-case file and folder names, `@/` alias for cross-folder imports, no barrel `index.ts` inside features | Lint fails on a PascalCase file name and on an `index.ts` inside a feature | `⬜` |
+
+### R2: Section registry `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R2.1 | One ordered list of section entries drives the page sections, header nav links and anchor ids | Vitest: reordering the list reorders rendered sections and nav items with no other edit | `⬜` |
+| R2.2 | `hidden: true` on a section entry removes the section and its nav link | Vitest: a hidden entry yields no section and no nav item | `⬜` |
+| R2.3 | A section whose content is empty hides itself | Vitest: empty endorsements yield no Kind words section and no nav item | `⬜` |
+| R2.4 | README documents adding a section: one feature folder, one entry file, one line in the list | Following the README adds a stub section that renders and appears in the nav | `⬜` |
+
+### R3: Content and loaders `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R3.1 | Each feature reads its content through one content loader: a pure `parseX(raw)` and a cached `getX()` | Vitest covers `parseX` for every feature | `⬜` |
+| R3.2 | Invalid content fails dev and build, naming the file and every bad field | Vitest asserts the `parseContent` message format; a bad fixture fails `npm run build` | `⬜` |
+| R3.3 | Thoughts are discovered from `YYYY-MM-DD-slug.md`/`.txt` files; a bad filename or missing title fails the build | `npm run build` fails and names the offending file | `⬜` |
+| R3.4 | Site name, `<title>` and meta description come from the profile content | Changing the name in `profile.ts` updates the browser tab title and the header | `⬜` |
+
+### R4: Design tokens `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `⬜` |
+| R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `⬜` |
+
+### R5: Layout and chrome `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R5.1 | Sticky glass header pill, ported from the prototypes as a shared component, links to each section | Clicking a nav link scrolls to that section | `⬜` |
+| R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `⬜` |
+| R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `⬜` |
+| R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `⬜` |
+| R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `⬜` |
+
+### R6: Sections `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `⬜` |
+| R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `⬜` |
+| R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `⬜` |
+| R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `⬜` |
+| R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `⬜` |
+
+### R7: Routing `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `⬜` |
+| R7.2 | `/thoughts/:slug` renders `.md` as Markdown and `.txt` as paragraphs, with a link back to `/#thoughts` | One `.md` and one `.txt` thought both render correctly | `⬜` |
+| R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `⬜` |
+| R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `⬜` |
+
+### R8: Background motion `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R8.1 | Four blobs float and travel with scroll (M4), driven by one `requestAnimationFrame` loop writing `transform`, with no React render per frame | Vitest covers the pure `blobPosition(t, p)`; React profiler shows 0 commits while scrolling | `⬜` |
+| R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `⬜` |
+| R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `⬜` |
+
+### R9: Build, CI and deploy `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `⬜` |
+| R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `⬜` |
+| R9.3 | Vercel deploys `main` to production on merge and gives every PR a preview URL | A merged PR is live without manual steps; an open PR shows a preview link | `⬜` |
+| R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
+| R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |
+
+## Stretch
+
+- **S1: Dusk theme**: a dark palette following C3's sky (`#4e3f7a` → `#d9877f`), added as one token block per R4.2. _Why stretch:_ not designed yet; the light theme is enough to launch.
+- **S2: Audience variants**: a URL or build that shows a different subset/order of projects for a specific job application. _Why stretch:_ resume tailoring covers per-job targeting for now.
+- **S3: GitHub contribution heatmap**: the stub feature carried over from `../portfolio`, placed between About and Projects. _Why stretch:_ needs a network fetch; not needed to show who Budhil is.
+- **S4: Background warm-up on scroll**: the page colour shifts from morning sand to golden hour as you scroll (C3). _Why stretch:_ the M4 blobs already give the experiential touch.
+- **S5: RSS feed for thoughts**: _Why stretch:_ few readers would subscribe at launch.
+- **S6: Vercel Web Analytics**: free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
+
+## Out-of-Scope
+
+- **X1: Browser tests (Playwright/axe)**: Vitest only (D5); accessibility and visuals are checked by hand with Lighthouse.
+- **X2: Headless CMS**: content lives in the repo (D4).
+- **X3: Overview/splash page and project archive route**: the site is one main page plus thought pages (D3).
+- **X4: Project images or cards**: the visual identity is plain text only; glass is reserved for the header.
+- **X5: Contact form**: contact is links only, so there is no backend or spam handling.
+- **X6: Multiple languages**: English only; the audience reads English.
+
+## Non-functional
+
+### N1: Performance `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
+| N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `⬜` |
+| N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `⬜` |
+
+### N2: Accessibility `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `⬜` |
+| N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `⬜` |
+| N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `⬜` |
+
+### N3: Compatibility `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N3.1 | Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | Manual pass of the main page and a thought page in each | `⬜` |
+| N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `⬜` |
+| N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `⬜` |
+
+### N4: SEO `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N4.1 | Every page has a title, meta description and Open Graph tags | Lighthouse SEO ≥ 95; tags present on the main page and a thought page | `⬜` |
+
+### N5: Maintainability `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `⬜` |
+| N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `⬜` |
+
+### N6: Cost `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N6.1 | No running costs apart from the domain | Vercel on the free Hobby plan; only the Route 53 domain is billed | `⬜` |
+
+_Skipped areas:_ Reliability: a static host, with no failure modes of its own to design for. Scalability: static files from Vercel's CDN. Security & privacy, Data: no user data, auth or forms (HTTPS is covered by R9.4). Usability: covered by the layout and accessibility rows.
+
+## Decisions
+
+- **D1:** Fresh repo that ports `../portfolio`'s architecture (layers, section registry, content loaders, ESLint boundaries) and content, with the A8 UI built on top.
+- **D2:** Stack is React 19 + Vite + TypeScript + Tailwind v4, built as a static SPA.
+- **D3:** Pages are one main page, `/thoughts/:slug` and a 404.
+- **D4:** Content lives in the repo as TS files and Markdown/txt thoughts, validated with zod.
+- **D5:** Tests are Vitest only; no browser tests.
+- **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); dark mode is Stretch (S1).
+- **D7:** Hosted on Vercel; domain registered in AWS Route 53; canonical URL https://www.budhilthijm.com.
+- **D8:** The main page shows only featured projects, in content order.
+- **D9:** Under reduced motion the blobs freeze completely.
+- **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
+- **D11:** GitHub Actions runs `npm run check` on every PR and blocks merging; Vercel only builds and deploys.
+- **D12:** Phase 01 tests run at pure-function seams only; rendered behaviour is checked by a manual end-to-end pass after the build.
+- **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
+- **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
+- **D15:** Typography uses the system sans stack; no webfont.
+
+## Open Questions
+
+- **O1:** Headings in sans (A2) or serif (A7)? Default is sans: Budhil decides after seeing the built page; affects R4.1 type tokens only.
+- **O2:** Real bio, projects, endorsements and thoughts to replace the placeholder content from `../portfolio`: Budhil provides; blocks launch (R9.4), not the build.
