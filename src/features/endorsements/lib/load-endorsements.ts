@@ -1,6 +1,9 @@
 import { endorsements as rawEndorsements } from '@/content/endorsements'
 import { parseContent } from '@/lib/parse-content'
-import { endorsementListSchema, type Endorsement } from '../types/endorsement'
+import {
+  endorsementListSchema,
+  type Endorsement,
+} from '@/features/endorsements/types/endorsement'
 
 /**
  * Validates raw endorsement content. Throws naming every invalid field, e.g.

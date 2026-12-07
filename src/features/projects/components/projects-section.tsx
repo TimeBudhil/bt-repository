@@ -1,5 +1,8 @@
-import { getFeaturedProjects } from '../lib/load-projects'
-import { projectLink, projectPeriod } from '../lib/project-format'
+import { getFeaturedProjects } from '@/features/projects/lib/load-projects'
+import {
+  projectLink,
+  projectPeriod,
+} from '@/features/projects/lib/project-format'
 
 /** "Projects": featured projects as rows, in content order. */
 export function ProjectsSection() {

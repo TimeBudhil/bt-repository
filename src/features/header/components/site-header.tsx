@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
-import { useActiveSection } from '../hooks/use-active-section'
-import { menuScrollBehavior } from '../lib/menu-scroll'
+import { useActiveSection } from '@/features/header/hooks/use-active-section'
+import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }

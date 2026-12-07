@@ -1,4 +1,4 @@
-import { getEndorsements } from '../lib/load-endorsements'
+import { getEndorsements } from '@/features/endorsements/lib/load-endorsements'
 
 /** Body of "Kind words": each endorsement as a plain quote with its caption. */
 export function KindWordsSection() {

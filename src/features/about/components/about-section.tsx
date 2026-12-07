@@ -1,4 +1,4 @@
-import { getProfile } from '../lib/load-profile'
+import { getProfile } from '@/features/about/lib/load-profile'
 
 /** "Who I am": bio paragraphs and skills grouped by category. */
 export function AboutSection() {

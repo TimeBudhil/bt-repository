@@ -1,6 +1,9 @@
 import { projects as rawProjects } from '@/content/projects'
 import { parseContent } from '@/lib/parse-content'
-import { projectListSchema, type Project } from '../types/project'
+import {
+  projectListSchema,
+  type Project,
+} from '@/features/projects/types/project'
 
 /**
  * Validates raw project content, in content order. Throws naming every

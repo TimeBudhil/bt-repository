@@ -1,8 +1,8 @@
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
 import { NotFoundPage } from '@/components/not-found-page'
-import { getThoughts } from '../lib/load-thought-bodies'
-import { toParagraphs } from '../lib/paragraphs'
+import { getThoughts } from '@/features/thoughts/lib/load-thought-bodies'
+import { toParagraphs } from '@/features/thoughts/lib/paragraphs'
 import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
 
 /**

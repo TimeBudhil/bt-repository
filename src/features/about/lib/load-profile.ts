@@ -1,6 +1,6 @@
 import { profile as rawProfile } from '@/content/profile'
 import { parseContent } from '@/lib/parse-content'
-import { profileSchema, type Profile } from '../types/profile'
+import { profileSchema, type Profile } from '@/features/about/types/profile'
 
 /** Validates raw profile content. Throws naming every invalid field. */
 export function parseProfile(raw: unknown): Profile {
