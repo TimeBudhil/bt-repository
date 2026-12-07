@@ -1,0 +1,33 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { SiteHeader } from './site-header'
+
+const items = [
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+]
+const html = renderToStaticMarkup(<SiteHeader items={items} />)
+const dialog = html.match(/<dialog[\s\S]*?<\/dialog>/)?.[0] ?? ''
+
+describe('SiteHeader menu', () => {
+  it('shows a menu button only below 768px', () => {
+    const button = html.match(/<button[^>]*aria-haspopup="dialog"[^>]*>/)?.[0]
+    expect(button).toBeDefined()
+    expect(button).toContain('md:hidden')
+  })
+
+  it('shows the link row in the pill only from 768px up', () => {
+    expect(html).toMatch(/<nav[^>]*class="[^"]*\bhidden\b[^"]*\bmd:flex\b/)
+  })
+
+  it('holds every nav link in a closed dialog sheet', () => {
+    expect(dialog).not.toBe('')
+    expect(dialog).not.toContain(' open')
+    expect(dialog).toContain('href="/#about"')
+    expect(dialog).toContain('href="/#contact"')
+  })
+
+  it('gives the sheet a labelled close button', () => {
+    expect(dialog).toMatch(/<button[^>]*aria-label="Close menu"/)
+  })
+})
