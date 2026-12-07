@@ -6,7 +6,7 @@
 
 **Covers:** R5.1, R5.2, R7.1 [main page], N2.3 [skip link, focus], N3.3
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t11`)
+**Status:** `🔵` built, not verified (branch `phase/01-local-deployment`)
 
 - [ ] R5.1's criterion holds: clicking each nav link scrolls to its section
 - [ ] R5.2's criterion holds: scrolling to Projects marks Projects active
