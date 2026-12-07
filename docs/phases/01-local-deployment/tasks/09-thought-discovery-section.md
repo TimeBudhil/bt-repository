@@ -6,7 +6,7 @@
 
 **Covers:** R3.1 [thoughts], R3.3, R6.4
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t09`)
+**Status:** `✅` verified (branch `phase/01-local-deployment`)
 
 - [x] R3.1's criterion holds for thoughts: Vitest covers the parse step for `.md` with frontmatter, `.md` with a `#` title and `.txt`
 - [x] R3.3's criterion holds: a misnamed file and a thought with no title each fail `npm run build` naming the file
