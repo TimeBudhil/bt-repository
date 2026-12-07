@@ -1,4 +1,4 @@
-import { getProfile } from '../lib/load-profile'
+import { getProfile } from '@/features/about/lib/load-profile'
 
 /** "Who I am": bio paragraphs and skills grouped by category. */
 export function AboutSection() {
@@ -7,7 +7,7 @@ export function AboutSection() {
   return (
     <div>
       {bio.map((paragraph) => (
-        <p key={paragraph} className="text-body text-ink mb-4 leading-[1.6]">
+        <p key={paragraph} className="text-body text-ink mb-4 leading-body">
           {paragraph}
         </p>
       ))}

@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom'
-import { getThoughtList } from '../lib/load-thoughts'
-import { thoughtHref } from '../lib/parse-thoughts'
-
-const formatter = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-})
+import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
+import { thoughtHref } from '@/features/thoughts/lib/parse-thoughts'
+import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
 
 /** "Thoughts": every thought newest first, title left, date right. */
 export function ThoughtsSection() {
@@ -28,7 +22,7 @@ export function ThoughtsSection() {
             dateTime={date}
             className="text-meta text-ink-muted shrink-0 tabular-nums"
           >
-            {formatter.format(new Date(`${date}T00:00:00Z`))}
+            {formatThoughtDate(date, 'short')}
           </time>
         </li>
       ))}

@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { SiteHeader } from './site-header'
 
 const items = [
-  { href: '/#about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
+  { id: 'about', href: '/#about', label: 'About' },
+  { id: 'contact', href: '/#contact', label: 'Contact' },
 ]
-const html = renderToStaticMarkup(<SiteHeader items={items} />)
+const html = renderToStaticMarkup(<SiteHeader items={items} monogram="JD" />)
 const dialog = html.match(/<dialog[\s\S]*?<\/dialog>/)?.[0] ?? ''
 
 describe('SiteHeader menu', () => {

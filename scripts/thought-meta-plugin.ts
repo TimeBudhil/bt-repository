@@ -3,10 +3,9 @@
 // parser. A misnamed file or a thought with no title throws the parser's error,
 // naming the file, which fails `vite build` (and shows in the dev overlay).
 import { readFile } from 'node:fs/promises'
-import { fileURLToPath } from 'node:url'
-import { runnerImport, type Plugin } from 'vite'
+import type { Plugin } from 'vite'
+import { importFromSrc } from './import-from-src.ts'
 
-const root = fileURLToPath(new URL('..', import.meta.url))
 const QUERY = '?thought-meta'
 
 /** The part of `parse-thoughts.ts` used here. */
@@ -17,15 +16,9 @@ type Parser = {
 
 let parser: Promise<Parser> | undefined
 function loadParser() {
-  parser ??= runnerImport<Parser>(
-    '/src/features/thoughts/lib/parse-thoughts.ts',
-    {
-      root,
-      configFile: false,
-      logLevel: 'error',
-      resolve: { alias: { '@': `${root}src` } },
-    },
-  ).then(({ module }) => module)
+  parser ??= importFromSrc<Parser>(
+    'src/features/thoughts/lib/parse-thoughts.ts',
+  )
   return parser
 }
 

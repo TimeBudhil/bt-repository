@@ -27,7 +27,7 @@ describe('section selectors', () => {
   it('leaves a hidden entry out of sections and nav items', () => {
     const list = [entry('a'), entry('b', { hidden: true })]
     expect(ids(selectVisibleSections(list))).toEqual(['a'])
-    expect(selectNavItems(list)).toEqual([{ href: '/#a', label: 'A' }])
+    expect(selectNavItems(list)).toEqual([{ id: 'a', href: '/#a', label: 'A' }])
   })
 
   it('leaves an empty-content entry out of both', () => {

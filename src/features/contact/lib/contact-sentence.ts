@@ -1,4 +1,4 @@
-import type { Contact } from '../types/contact'
+import type { Contact } from '@/features/contact/types/contact'
 
 export type ContactLink = { label: string; href: string; external: boolean }
 

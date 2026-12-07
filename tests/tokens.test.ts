@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { contrastRatio } from '../src/lib/contrast.ts'
 
 import { findColourLiterals } from './colour-scan.ts'
+import { findLengthLiterals } from './length-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const tokensRel = 'src/styles/tokens.css'
@@ -30,15 +31,26 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
+/**
+ * Hits that are not palette colours, by file. Keep this list short and say
+ * why: anything here bypasses the token rule.
+ */
+const NOT_PALETTE: Record<string, { hit: string; why: string }> = {
+  'src/components/glass/glass-filter.tsx': {
+    hit: 'color(',
+    why: 'displacement-map channel values (red = x shift, green = y shift) inside an SVG data URL, where CSS variables cannot reach',
+  },
+}
+
 describe('colour literal scan (R4.1)', () => {
   it('finds none in src outside the tokens file', () => {
     const hits = [...sourceFiles(join(root, 'src')), join(root, 'index.html')]
       .map((f) => relative(root, f))
       .filter((rel) => rel !== tokensRel)
       .flatMap((rel) =>
-        findColourLiterals(readFileSync(join(root, rel), 'utf8')).map(
-          (hit) => `${rel}: ${hit}`,
-        ),
+        findColourLiterals(readFileSync(join(root, rel), 'utf8'))
+          .filter((hit) => NOT_PALETTE[rel]?.hit !== hit)
+          .map((hit) => `${rel}: ${hit}`),
       )
     expect(hits).toEqual([])
   })
@@ -54,9 +66,53 @@ describe('colour literal scan (R4.1)', () => {
     expect(findColourLiterals(css)).toHaveLength(3)
   })
 
+  it('flags CSS color() functions', () => {
+    expect(findColourLiterals('stop-color="color(srgb 1 0 0)"')).toEqual([
+      'color(',
+    ])
+  })
+
   it('ignores var() uses, anchors and non-colour text', () => {
     expect(
       findColourLiterals('<a href="/#contact" className="text-ink">x</a>'),
+    ).toEqual([])
+  })
+})
+
+describe('length literal scan (R4.1, D6)', () => {
+  it('finds no raw lengths or arbitrary numbers in src outside the tokens file', () => {
+    const hits = sourceFiles(join(root, 'src'))
+      .map((f) => relative(root, f))
+      .filter((rel) => rel !== tokensRel && !rel.includes('.test.'))
+      .flatMap((rel) =>
+        findLengthLiterals(readFileSync(join(root, rel), 'utf8')).map(
+          (hit) => `${rel}: ${hit}`,
+        ),
+      )
+    expect(hits).toEqual([])
+  })
+
+  it('flags rem/px/vw lengths and bare arbitrary values', () => {
+    expect(
+      findLengthLiterals(
+        'a{margin:5rem auto}b{top:-8vw;width:80px} <p className="leading-[1.6]">',
+      ),
+    ).toEqual(['5rem', '8vw', '80px', '-[1.6]'])
+  })
+
+  it('ignores comments, zero lengths and array indexes', () => {
+    expect(
+      findLengthLiterals(
+        "/* from 768px */ // 2rem\nconst m = '-45% 0px'; const a = list[1]",
+      ),
+    ).toEqual([])
+  })
+
+  it('ignores token utilities, var() and unitless numbers', () => {
+    expect(
+      findLengthLiterals(
+        '<p className="mt-4 py-section top-header-clear md:grid-cols-[var(--size-rail)_1fr]" style={{ opacity: 0.7 }}>',
+      ),
     ).toEqual([])
   })
 })
@@ -71,6 +127,12 @@ describe('token file', () => {
     expect(tokens['--ink-strong']).toBe('#3b2a1e')
     expect(tokens['--accent']).toBe('#87492a')
     expect(tokens['--blob-gold']).toBe('#f2cf7e')
+  })
+
+  it('backs the numeric spacing scale (mt-4, gap-1, ...) with a token', () => {
+    const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
+    expect(theme).toContain('--spacing: var(--space-unit)')
+    expect(tokens['--space-unit']).toBe('0.25rem')
   })
 
   it('maps every token into @theme via var() so theme blocks recolour it (R4.2)', () => {

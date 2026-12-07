@@ -76,6 +76,19 @@ export default defineConfig([
     },
     rules: {
       'import-x/no-restricted-paths': ['error', { zones: importZones }],
+      // Relative imports only within one folder; anything else uses `@/`.
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^\\.\\.?/.*/|^\\.\\.$',
+              message:
+                "Cross-folder imports use the '@/' alias (e.g. '@/features/x/lib/y').",
+            },
+          ],
+        },
+      ],
       'check-file/filename-naming-convention': [
         'error',
         { 'src/**/*.{ts,tsx}': 'KEBAB_CASE' },

@@ -1,6 +1,6 @@
 import { contact as rawContact } from '@/content/contact'
 import { parseContent } from '@/lib/parse-content'
-import { contactSchema, type Contact } from '../types/contact'
+import { contactSchema, type Contact } from '@/features/contact/types/contact'
 
 /** Validates raw contact content. Throws naming every invalid field. */
 export function parseContact(raw: unknown): Contact {
