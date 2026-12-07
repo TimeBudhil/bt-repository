@@ -20,4 +20,11 @@ describe('App', () => {
     }
     expect(html).toContain('TypeScript')
   })
+
+  it('renders Kind words quotes with caption, omitting the role when absent', () => {
+    expect(html).toMatch(/<blockquote[^>]*>[\s\S]*Lorem ipsum/)
+    expect(html).toContain('— Alex Rivera, Engineering Manager, Example Corp')
+    expect(html).toMatch(/— Morgan Lee<\/(figcaption|p|cite)>/)
+    expect(html).not.toContain('— Morgan Lee,')
+  })
 })
