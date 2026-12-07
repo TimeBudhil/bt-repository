@@ -6,7 +6,7 @@
 
 **Covers:** R4.1, R4.2, N2.1
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t02`)
 
 - [ ] The page shows the fixed sand gradient and system sans text, styled only through token-backed utilities
 - [ ] R4.1's criterion holds: the colour-literal scan passes, and fails when a hex colour is added to a component
