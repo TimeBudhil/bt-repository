@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { BLOB_COUNT, blobPosition } from '@/features/background/lib/blob-position'
+import {
+  BLOB_COUNT,
+  blobPosition,
+} from '@/features/background/lib/blob-position'
 
 const BLOBS = [
   { color: 'var(--blob-terracotta)', x: '-8vw', y: '-12vh', size: '45vw' },
