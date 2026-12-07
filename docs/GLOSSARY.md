@@ -27,7 +27,7 @@ _Last updated: 2026-12-07_
 | Rail | The two-column section layout: sticky section label left, content right | |
 | Scroll travel | A blob's path across the page driven by scroll progress | |
 | Section | One labelled block of the main page (About, Projects, Kind words, Thoughts, Contact) | |
-| Section entry | A `SectionEntry` file: id, label, `loadComponent`, optional `hidden` | |
+| Section entry | A `SectionEntry` file: id, label, `Component`, optional `hidden` and `hasContent` | |
 | Section label | The sticky left-column heading of a section | |
 | Section registry | The ordered list in `src/app/sections/sections.ts` that drives sections, nav and anchors | |
 | Shared layer | `src/components/`, `hooks/`, `lib/`, `config/`, `types/`, `utils/`; never imports features or app | |
