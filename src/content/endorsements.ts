@@ -10,7 +10,7 @@ export const endorsements = [
   {
     name: 'Alex Rivera',
     role: 'Engineering Manager, Example Corp',
-    pfp: {
+    photo: {
       src: '/images/endorsers/alex-rivera.svg',
       alt: 'Portrait of Alex Rivera',
     },
@@ -22,7 +22,7 @@ export const endorsements = [
   {
     name: 'Sam Patel',
     role: 'Senior Designer, Placeholder Studio',
-    pfp: {
+    photo: {
       src: '/images/endorsers/sam-patel.svg',
       alt: 'Portrait of Sam Patel',
     },
@@ -33,7 +33,7 @@ export const endorsements = [
   },
   {
     name: 'Morgan Lee',
-    pfp: {
+    photo: {
       src: '/images/endorsers/morgan-lee.svg',
       alt: 'Portrait of Morgan Lee',
     },
