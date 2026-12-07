@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { hashTargetId } from '@/lib/hash-target'
 
 function scrollToHash() {
@@ -12,9 +13,11 @@ function scrollToHash() {
  * CSS `scroll-behavior`, which is switched off under reduced motion (D9).
  */
 export function useHashScroll() {
+  // Re-run on every client-side navigation, so `Link to="/#thoughts"` scrolls.
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     scrollToHash()
     window.addEventListener('hashchange', scrollToHash)
     return () => window.removeEventListener('hashchange', scrollToHash)
-  }, [])
+  }, [pathname, hash])
 }

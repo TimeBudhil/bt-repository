@@ -1,0 +1,56 @@
+import { renderToReadableStream } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
+import { describe, expect, it } from 'vitest'
+import { AppRoutes } from './app'
+
+async function render(path: string) {
+  const stream = await renderToReadableStream(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  )
+  await stream.allReady // waits for the lazy thought chunk
+  return new Response(stream).text()
+}
+
+describe('routes', () => {
+  it('renders a .md thought as Markdown with title, date and back link', async () => {
+    const html = await render('/thoughts/first-note')
+    expect(html).toContain('<h1')
+    expect(html).toContain('A first note')
+    expect(html).toContain('2026-03-14')
+    expect(html).toMatch(/<a href="\/#thoughts"/)
+    expect(html).toContain('<a href="https://example.com">the example site</a>')
+    expect(html).toContain('<code>src/content/thoughts/</code>')
+  })
+
+  it('renders a .txt thought as paragraphs', async () => {
+    const html = await render('/thoughts/reading-list')
+    expect(html).toContain('A short reading list')
+    expect(html.match(/<p[ >]/g)!.length).toBeGreaterThanOrEqual(3)
+    expect(html).toContain('Maecenas faucibus mollis interdum.')
+    expect(html).toMatch(/<a href="\/#thoughts"/)
+  })
+
+  it.each(['/nope', '/thoughts/nope', '/thoughts'])(
+    '%s shows the 404 with a link home',
+    async (path) => {
+      const html = await render(path)
+      expect(html).toContain('404')
+      expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Go home<\/a>/)
+    },
+  )
+
+  it('keeps the shared header on every route', async () => {
+    for (const path of ['/', '/thoughts/first-note', '/nope']) {
+      const html = await render(path)
+      expect(html).toMatch(/<nav aria-label="Sections"[\s\S]*href="\/#about"/)
+      expect(html).toContain('<main id="main"')
+    }
+  })
+
+  it('renders the main page at /', async () => {
+    const html = await render('/')
+    expect(html).toContain('id="about"')
+  })
+})
