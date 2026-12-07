@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { getThoughtList } from '../lib/load-thoughts'
 import { thoughtHref } from '../lib/parse-thoughts'
 
@@ -17,12 +18,12 @@ export function ThoughtsSection() {
           key={slug}
           className="flex items-baseline justify-between gap-4 py-2"
         >
-          <a
-            href={thoughtHref(slug)}
+          <Link
+            to={thoughtHref(slug)}
             className="text-row text-ink hover:text-accent underline-offset-4 hover:underline"
           >
             {title}
-          </a>
+          </Link>
           <time
             dateTime={date}
             className="text-meta text-ink-muted shrink-0 tabular-nums"

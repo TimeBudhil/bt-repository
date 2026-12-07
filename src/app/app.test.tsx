@@ -1,10 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { App } from './app'
+import { MemoryRouter } from 'react-router-dom'
+import { AppRoutes } from './app'
 import { sections } from './sections/sections'
 
 describe('App', () => {
-  const html = renderToStaticMarkup(<App />)
+  const html = renderToStaticMarkup(
+    <MemoryRouter>
+      <AppRoutes />
+    </MemoryRouter>,
+  )
 
   it('renders every registry section in the rail with its label as heading', () => {
     for (const { id, label } of sections) {
