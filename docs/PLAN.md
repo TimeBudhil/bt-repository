@@ -13,13 +13,6 @@ _Last updated: 2026-12-07_
 
 **Parallel:** none; 02 needs a finished site from 01.
 
-## 01: Local deployment
-
-- **Closes:** R1 module boundaries; R2 section registry; R3 content and loaders; R4 design tokens; R5 layout and chrome (glass header pill, rail, hero, mobile menu); R6 sections (About, Projects, Kind words, Thoughts, Contact); R7 routing (deep links, thought pages, 404, lazy chunks); R8 background motion; R9.1 `npm run check`; R9.2 GitHub Actions check on PRs.
-- **Why here:** every feature and the architecture they share (D1, D2, D6) come first; nothing in 02 can be launched without them. Built on placeholder content; O1 (heading font) only touches R4.1 type tokens and can be settled during the phase.
-- **Done when:** `npm run check` passes, and `npm run build && npm run preview` serves the full site locally with every section, working `/#section` and `/thoughts/:slug` deep links, and Lighthouse Accessibility = 100.
-- **Phase doc:** [phases/01-local-deployment/phase.md](phases/01-local-deployment/phase.md) · [14 tasks](phases/01-local-deployment/tasks/)
-
 ## 02: Domain and Vercel launch
 
 - **Closes:** R9.3 Vercel production and preview deploys; R9.4 www.budhilthijm.com via Route 53 with apex and http redirects; R9.5 SPA rewrite for deep links on refresh.
