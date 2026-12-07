@@ -32,3 +32,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 
 - **N3.1:** now: Works in the latest two versions of Chrome, Safari and Firefox, plus iOS Safari (Edge deferred) | criterion: Manual pass of the main page and a thought page in each; iOS Safari may be the Xcode simulator. Edge isn't installed here and isn't needed for now; it shares Chromium with Chrome, which passed. iOS Safari is covered by the Xcode simulator.
 - **N3.1 old text:** Works in the latest two versions of Chrome, Safari, Firefox and Edge, plus iOS Safari | criterion: Manual pass of the main page and a thought page in each
+
+## 2026-12-07: Amended D12 (D12)
+
+- **D12:** now: Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build. The render tests pass and catch regressions cheaply, so they stay.
+- **D12 old text:** Phase 01 tests run at pure-function seams only; rendered behaviour is checked by a manual end-to-end pass after the build.

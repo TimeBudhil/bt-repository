@@ -171,7 +171,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D9:** Under reduced motion the blobs freeze completely.
 - **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
 - **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys.
-- **D12:** Phase 01 tests run at pure-function seams only; rendered behaviour is checked by a manual end-to-end pass after the build.
+- **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
 - **D15:** Typography uses the system sans stack; no webfont.
