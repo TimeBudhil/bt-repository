@@ -13,6 +13,6 @@
 - [x] R1.2's criterion holds: a new feature folder with a bad import fails lint with the ESLint config unchanged
 - [x] R1.3's criterion holds: a PascalCase file name and an `index.ts` inside a feature each fail lint
 - [x] R9.1's criterion holds: a deliberately failing Vitest test makes `npm run check` exit non-zero
-- [x] R9.2's criterion holds: a pull request with a failing test shows a failed check on GitHub (branch protection noted for Budhil to enable)
+- [x] R9.2's criterion holds: a pull request with a failing test shows a failed check on GitHub (and the `main` ruleset requires `check`, D11)
 
 _Verified 2026-12-07:_ R9.2: a canary PR from `ci/failing-test-canary` (one deliberately failing Vitest test; lint, typecheck and Prettier clean) showed a failed `check` job, and the `main: require check` branch ruleset (required status check `check`, no bypass) blocks its merge.

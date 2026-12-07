@@ -1,6 +1,6 @@
 # Phase 01: Local deployment
 
-_Written 2026-12-07 · closes R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 · checks N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 · decisions D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15 · blocked by: none · status `🔵`_
+_Written 2026-12-07 · closes R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 · checks N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 · decisions D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15 · blocked by: none · status `✅`_
 
 ## Problem Statement
 
@@ -61,7 +61,7 @@ A fresh React 19 + Vite + TypeScript + Tailwind v4 repo (D2) that ports `../port
 - **Tokens:** all VISUAL-IDENTITY values (background gradient stops, blob colours, ink tones, accent, rule, type scale, section spacing, rail width) are CSS custom properties in one tokens file, mapped into Tailwind `@theme`; components use only token-backed utilities (D6). The default theme sits on `:root`; an alternate theme is a `[data-theme=…]` block overriding the same tokens (R4.2). Headings use the system sans stack (D15); O1 (serif headings) would change only the font token.
 - **Glass header pill:** the prototypes' glass component in its dark tone, as a shared component. The active link is set by an IntersectionObserver over the section ids (R5.2). Below 768px it shows BT and a menu button that opens a native `<dialog>` via `showModal()`, styled as glass (D10, D14); picking a link closes the dialog, then scrolls.
 - **Background motion:** one `requestAnimationFrame` loop writes `transform` on four absolutely positioned blob elements; no React state changes per frame (R8.1). Each blob's position is a pure function of time and eased, smoothed scroll progress, taken from the M4 prototype. Under `prefers-reduced-motion: reduce` the loop doesn't start, blobs sit at their start positions, and smooth scroll is off (D9). The grain overlay sits above the blobs with `pointer-events: none`.
-- **Checks:** `npm run check` runs ESLint, `tsc -b`, Prettier check, Vitest and the content check, and exits non-zero on any failure (R9.1). A GitHub Actions workflow runs it on every pull request (D11); making it required for merge is a branch-protection setting Budhil turns on once the repo is on GitHub.
+- **Checks:** `npm run check` runs ESLint, `tsc -b`, Prettier check, Vitest and the content check, and exits non-zero on any failure (R9.1). A GitHub Actions workflow runs it on every pull request (D11); a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR.
 
 ## Testing Decisions
 
