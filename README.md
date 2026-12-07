@@ -43,7 +43,8 @@ Imports flow one way: **shared → features → app**. ESLint enforces it
 - Every folder in `src/features/` is picked up by the lint rules automatically; a
   new feature needs no config edit.
 - File and folder names are kebab-case. Features have no barrel `index.ts`; import
-  the file you need. Cross-folder imports use the `@/` alias (`@/` is `src/`).
+  the file you need. Cross-folder imports use the `@/` alias (`@/` is `src/`);
+  ESLint rejects a relative import that leaves the file's own folder.
 - Inside a feature: `components/`, `lib/` (pure logic and loaders), `types/`
   (zod schemas and their types), `hooks/` as needed.
 

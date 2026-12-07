@@ -1,4 +1,4 @@
-import type { Project } from '../types/project'
+import type { Project } from '@/features/projects/types/project'
 
 /** `2025-02 – now` for ongoing work, else `2024-06 – 2024-12`. */
 export function projectPeriod({

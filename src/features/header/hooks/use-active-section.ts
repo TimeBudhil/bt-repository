@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { nextActiveSection } from '../lib/next-active-section'
+import { nextActiveSection } from '@/features/header/lib/next-active-section'
 
 /** The id of the section crossing the middle of the viewport, '' if none. */
 export function useActiveSection(ids: readonly string[]): string {

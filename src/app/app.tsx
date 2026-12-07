@@ -14,7 +14,7 @@ import { Hero } from '@/features/hero/components/hero'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { profileMonogram } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
-import { sectionNavItems, sections } from './sections/sections'
+import { sectionNavItems, sections } from '@/app/sections/sections'
 
 // The thought page pulls in every thought body and the Markdown renderer, so
 // it gets its own chunk (R7.4).

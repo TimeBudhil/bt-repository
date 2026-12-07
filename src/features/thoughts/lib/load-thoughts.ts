@@ -1,5 +1,5 @@
 import { sortNewestFirst } from './parse-thoughts'
-import type { ThoughtMeta } from '../types/thought'
+import type { ThoughtMeta } from '@/features/thoughts/types/thought'
 
 let cached: ThoughtMeta[] | undefined
 

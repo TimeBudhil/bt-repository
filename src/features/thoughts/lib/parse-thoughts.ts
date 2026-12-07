@@ -1,6 +1,10 @@
 import { SLUG_PATTERN } from '@/lib/content-schemas'
 import { invalidContentError, parseContent } from '@/lib/parse-content'
-import { thoughtSchema, type Thought, type ThoughtMeta } from '../types/thought'
+import {
+  thoughtSchema,
+  type Thought,
+  type ThoughtMeta,
+} from '@/features/thoughts/types/thought'
 
 /** Raw thought files: path (only the filename matters) -> file contents. */
 export type ThoughtFiles = Record<string, string>

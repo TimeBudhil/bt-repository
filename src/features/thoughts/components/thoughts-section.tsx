@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { getThoughtList } from '../lib/load-thoughts'
-import { thoughtHref } from '../lib/parse-thoughts'
+import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
+import { thoughtHref } from '@/features/thoughts/lib/parse-thoughts'
 import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
 
 /** "Thoughts": every thought newest first, title left, date right. */

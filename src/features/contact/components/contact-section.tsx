@@ -1,5 +1,5 @@
-import { buildContactSentence } from '../lib/contact-sentence'
-import { getContact } from '../lib/load-contact'
+import { buildContactSentence } from '@/features/contact/lib/contact-sentence'
+import { getContact } from '@/features/contact/lib/load-contact'
 
 /** Contact: one sentence with inline underlined links. */
 export function ContactSection() {
