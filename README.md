@@ -105,8 +105,9 @@ Every colour, type size and spacing value is a CSS custom property in
 Tailwind's numeric spacing scale (`mt-4` is `calc(var(--space-unit) * 4)`), so
 those utilities are token-backed too. Components use only these token-backed
 utilities. A test (`tests/tokens.test.ts`) fails on any colour literal or raw
-length (`6rem`, `leading-[1.6]`) outside the tokens file and checks every text
-colour reaches 4.5:1 contrast on all three background tones.
+length (`6rem`, `leading-[1.6]`) outside the tokens file, fails on a `:root`
+token that no `@theme` line reads, and checks every text colour reaches 4.5:1
+contrast on all three background tones.
 
 ## Adding a section
 
