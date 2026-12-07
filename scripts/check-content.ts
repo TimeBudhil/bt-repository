@@ -8,6 +8,7 @@ import { runnerImport } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const THOUGHTS_LOADER = 'src/features/thoughts/lib/load-thought-bodies.ts'
+const CONTACT_LOADER = 'src/features/contact/lib/load-contact.ts'
 const PROFILE_LOADER = 'src/features/about/lib/load-profile.ts'
 
 async function load<T>(loader: string): Promise<T | undefined> {
@@ -25,6 +26,8 @@ async function load<T>(loader: string): Promise<T | undefined> {
 export async function checkContent(): Promise<void> {
   const profile = await load<{ getProfile: () => unknown }>(PROFILE_LOADER)
   profile?.getProfile()
+  const contact = await load<{ getContact: () => unknown }>(CONTACT_LOADER)
+  contact?.getContact()
   const thoughts = await load<{ getThoughts: () => unknown }>(THOUGHTS_LOADER)
   thoughts?.getThoughts()
 }
