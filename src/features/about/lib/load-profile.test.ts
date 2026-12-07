@@ -15,7 +15,8 @@ describe('parseProfile', () => {
   })
 
   it('rejects a missing field naming file and field', () => {
-    const { name: _name, ...raw } = valid
+    const raw: Partial<typeof valid> = { ...valid }
+    delete raw.name
     expect(() => parseProfile(raw)).toThrow(
       /src\/content\/profile\.ts[\s\S]*name/,
     )
