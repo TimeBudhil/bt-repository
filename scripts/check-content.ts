@@ -7,20 +7,26 @@ import { fileURLToPath } from 'node:url'
 import { runnerImport } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const LOADER = 'src/features/thoughts/lib/load-thoughts.ts'
+const THOUGHTS_LOADER = 'src/features/thoughts/lib/load-thoughts.ts'
+const PROFILE_LOADER = 'src/features/about/lib/load-profile.ts'
 
-type LoadThoughtsModule = { getThoughts: () => { list: unknown[] } }
-
-/** Loads and validates every thought; returns how many (0 with no loader yet). */
-export async function checkContent(): Promise<number> {
-  if (!existsSync(`${root}${LOADER}`)) return 0
-  const { module } = await runnerImport<LoadThoughtsModule>(`/${LOADER}`, {
+async function load<T>(loader: string): Promise<T | undefined> {
+  if (!existsSync(`${root}${loader}`)) return undefined
+  const { module } = await runnerImport<T>(`/${loader}`, {
     root,
     configFile: false,
     logLevel: 'error',
     resolve: { alias: { '@': `${root}src` } },
   })
-  return module.getThoughts().list.length
+  return module
+}
+
+/** Loads and validates all content; throws naming file and bad fields. */
+export async function checkContent(): Promise<void> {
+  const profile = await load<{ getProfile: () => unknown }>(PROFILE_LOADER)
+  profile?.getProfile()
+  const thoughts = await load<{ getThoughts: () => unknown }>(THOUGHTS_LOADER)
+  thoughts?.getThoughts()
 }
 
 if (import.meta.main) {
