@@ -1,3 +1,4 @@
+import { Background } from '@/features/background/background'
 import { sections } from './sections/sections'
 
 export function App() {
@@ -9,6 +10,7 @@ export function App() {
           <Component />
         </section>
       ))}
+      <Background />
     </main>
   )
 }
