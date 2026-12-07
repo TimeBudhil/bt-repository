@@ -66,14 +66,14 @@ _Last updated: 2026-12-07_
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `✅` |
 
-### R7: Routing `⬜`
+### R7: Routing `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R7.1 | `/#<section>` deep links scroll to that section on load | Opening `/#contact` lands on Contact | `⬜` |
-| R7.2 | `/thoughts/:slug` renders `.md` as Markdown and `.txt` as paragraphs, with a link back to `/#thoughts` | One `.md` and one `.txt` thought both render correctly | `⬜` |
-| R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `⬜` |
-| R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `⬜` |
+| R7.2 | `/thoughts/:slug` renders `.md` as Markdown and `.txt` as paragraphs, with a link back to `/#thoughts` | One `.md` and one `.txt` thought both render correctly | `🟡` |
+| R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `🟡` |
+| R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `🟡` |
 
 ### R8: Background motion `🔵`
 
