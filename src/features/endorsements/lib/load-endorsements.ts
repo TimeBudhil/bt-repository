@@ -1,0 +1,22 @@
+import { endorsements as rawEndorsements } from '@/content/endorsements'
+import { parseContent } from '@/lib/parse-content'
+import { endorsementListSchema, type Endorsement } from '../types/endorsement'
+
+/**
+ * Validates raw endorsement content. Throws naming every invalid field, e.g.
+ * `endorsements[1].linkedinUrl: Invalid URL`.
+ */
+export function parseEndorsements(raw: unknown): Endorsement[] {
+  return parseContent(endorsementListSchema, raw, {
+    file: 'src/content/endorsements.ts',
+    root: 'endorsements',
+  })
+}
+
+let cached: Endorsement[] | undefined
+
+/** The endorsements (`@/content/endorsements`) in display order, validated once. */
+export function getEndorsements(): Endorsement[] {
+  cached ??= parseEndorsements(rawEndorsements)
+  return cached
+}
