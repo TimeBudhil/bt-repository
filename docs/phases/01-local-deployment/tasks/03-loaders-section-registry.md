@@ -6,7 +6,7 @@
 
 **Covers:** R2.1, R2.2, R3.1 [profile], R3.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/01-local-deployment-t03`)
 
 - [ ] The main page renders the registry's visible sections in order as plain blocks with their anchor ids
 - [ ] R2.1's criterion holds: Vitest shows reordering the list reorders both selector outputs identically
