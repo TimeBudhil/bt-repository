@@ -6,13 +6,13 @@ _Last updated: 2026-12-07_
 
 ## Next
 
-- **Phase 02: Domain and Vercel launch:** `⬜`, blocked by nothing (01 is `✅`). Closes R9.3, R9.4, R9.5. See [PLAN.md § 02](PLAN.md#02-domain-and-vercel-launch).
-- **Next action:** run `to-phase-doc` on phase 02; it has no phase folder yet.
-- **After that:** nothing else is planned; S-items get a new phase when promoted with `/amend`.
+- **Phase 02: Domain and Vercel launch:** `⬜`, blocked by nothing in PLAN (01 is `✅`), but held: refinement comes before deployment (Budhil, 2026-12-07). Closes R9.3, R9.4, R9.5. See [PLAN.md § 02](PLAN.md#02-domain-and-vercel-launch).
+- **Next action:** add a refinement phase ahead of 02. List what to refine on the personalized site (content merged in PR #3), record it as R/S changes with `/amend`, then re-run `to-plan` so the refinement phase comes before 02, then `to-phase-doc` on it. Use the same `/amend` pass for the hosting move from Vercel to AWS (D7, D11, R9.3, N6.1, plus N4.1: thought pages get a title and `noindex`) and to close O2. No phase folder exists yet.
+- **After that:** phase 02 (renamed for AWS), once refinement is `✅`. Nothing runs in parallel.
 
 ## Open questions
 
-- [O2](REQUIREMENTS.md#open-questions): real content to replace the placeholders; blocks launch (R9.4).
+- [O2](REQUIREMENTS.md#open-questions): real content replacing the placeholders. It blocks launch (R9.4), but PR #3 delivered it, so close it with `/amend`.
 
 ## Read rules
 
@@ -44,4 +44,4 @@ Bump `_Last updated_` in each doc you change.
 | [PLAN.md](PLAN.md) | Ordered phases of R-ids with dependencies and status (≤ 150 lines) |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terms |
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 is archived to HISTORY, 02 has no folder yet. |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 is archived to HISTORY; neither refinement nor 02 has a folder yet. |
