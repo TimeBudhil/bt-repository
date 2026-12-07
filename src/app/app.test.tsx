@@ -13,6 +13,11 @@ describe('App', () => {
     }
   })
 
+  it('renders the hero above the first section', () => {
+    expect(html.indexOf('<h1')).toBeGreaterThan(-1)
+    expect(html.indexOf('<h1')).toBeLessThan(html.indexOf('id="about"'))
+  })
+
   it('renders About with the profile bio and three skill columns', () => {
     expect(html).toContain('Jane builds web apps')
     for (const label of ['Languages', 'Frameworks', 'Tools']) {
