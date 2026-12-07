@@ -6,7 +6,7 @@
 
 **Covers:** R2.4, R7.1 [from thought pages], N1.2, N2.2, N2.3, N3.1, N3.2, N5.1, N5.2
 
-**Status:** `🟡` in progress (branch `phase/01-local-deployment-t14`)
+**Status:** `🔵` built, not verified (branch `phase/01-local-deployment`)
 
 - [x] R2.4's criterion holds: following the README adds a stub section that renders and shows in the nav (then removed)
 - [x] N5.2's criterion holds: the README has sections for adding a section, editing content and changing the theme
