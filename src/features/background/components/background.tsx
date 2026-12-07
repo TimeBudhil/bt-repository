@@ -5,8 +5,32 @@ import {
   blobPosition,
 } from '@/features/background/lib/blob-position'
 
-/** Blob tokens: `--blob-<name>` colour, `-x`/`-y` start position, `-size`. */
-const BLOBS = ['terracotta', 'gold', 'sunset', 'sand']
+/**
+ * Blob tokens: `--blob-<name>` colour, `-x`/`-y` start position, `-size`,
+ * as utilities. Written out in full so Tailwind sees every class.
+ */
+const BLOBS = [
+  {
+    name: 'terracotta',
+    className:
+      'bg-blob-terracotta left-blob-terracotta-x top-blob-terracotta-y size-blob-terracotta-size',
+  },
+  {
+    name: 'gold',
+    className:
+      'bg-blob-gold left-blob-gold-x top-blob-gold-y size-blob-gold-size',
+  },
+  {
+    name: 'sunset',
+    className:
+      'bg-blob-sunset left-blob-sunset-x top-blob-sunset-y size-blob-sunset-size',
+  },
+  {
+    name: 'sand',
+    className:
+      'bg-blob-sand left-blob-sand-x top-blob-sand-y size-blob-sand-size',
+  },
+]
 
 const SMOOTHING = 0.08
 
@@ -42,28 +66,16 @@ export function Background() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
     >
-      {BLOBS.map((name, i) => (
+      {BLOBS.map(({ name, className }, i) => (
         <div
           key={name}
           ref={(el) => {
             refs.current[i] = el
           }}
-          className="absolute rounded-full will-change-transform"
-          style={{
-            width: `var(--blob-${name}-size)`,
-            height: `var(--blob-${name}-size)`,
-            left: `var(--blob-${name}-x)`,
-            top: `var(--blob-${name}-y)`,
-            background: `var(--blob-${name})`,
-            filter: 'blur(var(--blob-blur))',
-            opacity: 'var(--blob-opacity)',
-          }}
+          className={`absolute rounded-pill opacity-blob blur-blob will-change-transform ${className}`}
         />
       ))}
-      <svg
-        className="absolute inset-0 h-full w-full mix-blend-overlay"
-        style={{ opacity: 'var(--grain-opacity)' }}
-      >
+      <svg className="absolute inset-0 h-full w-full opacity-grain mix-blend-overlay">
         <filter id="grain">
           <feTurbulence
             type="fractalNoise"

@@ -43,7 +43,7 @@ export function SiteHeader({
   return (
     <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center">
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
-        <a href="/#top" className="rounded-full px-3 py-1.5 font-semibold">
+        <a href="/#top" className="rounded-pill px-3 py-1.5 font-semibold">
           {monogram}
         </a>
         <nav
@@ -55,7 +55,7 @@ export function SiteHeader({
               key={id}
               href={href}
               aria-current={active === id ? 'location' : undefined}
-              className={`rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-150 ${
+              className={`rounded-pill px-3 py-1.5 whitespace-nowrap transition-colors duration-150 ${
                 active === id ? 'bg-nav-active' : 'hover:bg-nav-hover'
               }`}
             >
@@ -71,7 +71,7 @@ export function SiteHeader({
             closedByLinkPick.current = false
             dialogRef.current?.showModal()
           }}
-          className="rounded-full px-3 py-1.5 md:hidden"
+          className="rounded-pill px-3 py-1.5 md:hidden"
         >
           Menu
         </button>
@@ -96,7 +96,7 @@ export function SiteHeader({
             type="button"
             aria-label="Close menu"
             onClick={() => dialogRef.current?.close()}
-            className="self-end rounded-full px-3 py-1.5 text-meta"
+            className="self-end rounded-pill px-3 py-1.5 text-meta"
           >
             Close
           </button>
@@ -106,7 +106,7 @@ export function SiteHeader({
                 key={id}
                 href={href}
                 onClick={(event) => pickLink(event, id)}
-                className="rounded-full px-4 py-2.5"
+                className="rounded-pill px-4 py-2.5"
               >
                 {label}
               </a>
