@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { useActiveSection } from '../hooks/use-active-section'
+import { shouldRestoreMenuFocus } from '../lib/menu-focus'
 import { menuScrollBehavior } from '../lib/menu-scroll'
 
 export type NavItem = { href: string; label: string }
@@ -16,9 +17,12 @@ const idOf = (href: string) => href.slice(href.indexOf('#') + 1)
 export function SiteHeader({ items }: { items: readonly NavItem[] }) {
   const active = useActiveSection(items.map((item) => idOf(item.href)))
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const closedByLinkPick = useRef(false)
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
   const pickLink = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    closedByLinkPick.current = true
     dialogRef.current?.close()
     // Off the main page there is nothing to scroll to: let the link navigate
     // to `/#id`, and the main page scrolls to it on load.
@@ -57,8 +61,12 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
         </nav>
         <button
           type="button"
+          ref={menuButtonRef}
           aria-haspopup="dialog"
-          onClick={() => dialogRef.current?.showModal()}
+          onClick={() => {
+            closedByLinkPick.current = false
+            dialogRef.current?.showModal()
+          }}
           className="rounded-full px-3 py-1.5 md:hidden"
         >
           Menu
@@ -68,6 +76,11 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
         ref={dialogRef}
         aria-label="Menu"
         className="menu-sheet"
+        onClose={() => {
+          // Esc, Close and backdrop clicks all end up here.
+          if (shouldRestoreMenuFocus(closedByLinkPick.current))
+            menuButtonRef.current?.focus()
+        }}
         onClick={(event) => {
           // A click on the dialog box itself is a click on the backdrop.
           if (event.target === event.currentTarget) dialogRef.current?.close()
