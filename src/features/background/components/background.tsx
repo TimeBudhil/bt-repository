@@ -5,12 +5,8 @@ import {
   blobPosition,
 } from '@/features/background/lib/blob-position'
 
-const BLOBS = [
-  { color: 'var(--blob-terracotta)', x: '-8vw', y: '-12vh', size: '45vw' },
-  { color: 'var(--blob-gold)', x: '62vw', y: '-5vh', size: '38vw' },
-  { color: 'var(--blob-sunset)', x: '55vw', y: '60vh', size: '40vw' },
-  { color: 'var(--blob-sand)', x: '5vw', y: '65vh', size: '30vw' },
-]
+/** Blob tokens: `--blob-<name>` colour, `-x`/`-y` start position, `-size`. */
+const BLOBS = ['terracotta', 'gold', 'sunset', 'sand']
 
 const SMOOTHING = 0.08
 
@@ -46,19 +42,19 @@ export function Background() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
     >
-      {BLOBS.map((b, i) => (
+      {BLOBS.map((name, i) => (
         <div
-          key={i}
+          key={name}
           ref={(el) => {
             refs.current[i] = el
           }}
           className="absolute rounded-full will-change-transform"
           style={{
-            width: b.size,
-            height: b.size,
-            left: b.x,
-            top: b.y,
-            background: b.color,
+            width: `var(--blob-${name}-size)`,
+            height: `var(--blob-${name}-size)`,
+            left: `var(--blob-${name}-x)`,
+            top: `var(--blob-${name}-y)`,
+            background: `var(--blob-${name})`,
             filter: 'blur(var(--blob-blur))',
             opacity: 'var(--blob-opacity)',
           }}

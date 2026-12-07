@@ -6,7 +6,7 @@ export function ContactSection() {
   const parts = buildContactSentence(getContact())
 
   return (
-    <p className="text-body text-ink leading-[1.6]">
+    <p className="text-body text-ink leading-body">
       {parts.map((part, index) =>
         typeof part === 'string' ? (
           part

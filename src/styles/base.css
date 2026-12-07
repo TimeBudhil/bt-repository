@@ -1,7 +1,7 @@
 /* Anchor scrolling and keyboard focus (D9, N2.3). */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: var(--space-scroll-offset);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -10,17 +10,17 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .skip-link {
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
+  top: calc(var(--space-unit) * 2);
+  left: calc(var(--space-unit) * 2);
   z-index: 60;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
+  padding: calc(var(--space-unit) * 2) calc(var(--space-unit) * 4);
+  border-radius: var(--radius-pill);
   background: var(--bg-top);
   color: var(--ink-strong);
   transform: translateY(-200%);
@@ -35,8 +35,8 @@ html {
 
 /* Mobile menu sheet: the native <dialog> is a transparent frame around Glass. */
 .menu-sheet {
-  margin: 5rem auto auto;
-  width: min(20rem, calc(100% - 2rem));
+  margin: var(--space-menu-top) auto auto;
+  width: min(var(--size-menu), calc(100% - 2 * var(--space-edge)));
   padding: 0;
   border: 0;
   background: transparent;
@@ -46,7 +46,8 @@ html {
 .menu-sheet::backdrop {
   background: transparent;
 }
-@media (min-width: 768px) {
+/* Tailwind's md breakpoint, as in the header's md: utilities. */
+@variant md {
   .menu-sheet {
     display: none;
   }

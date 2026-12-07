@@ -101,10 +101,12 @@ page. `scripts/check-content.ts` runs the loaders before every build and in
 
 Every colour, type size and spacing value is a CSS custom property in
 `src/styles/tokens.css`, on `:root`, and mapped into Tailwind's `@theme` (e.g.
-`--ink` → `text-ink`, `--space-section` → `py-section`). Components use only these
-token-backed utilities. A test (`tests/tokens.test.ts`) fails on any colour
-literal outside the tokens file and checks every text colour reaches 4.5:1
-contrast on all three background tones.
+`--ink` → `text-ink`, `--space-section` → `py-section`). `--space-unit` backs
+Tailwind's numeric spacing scale (`mt-4` is `calc(var(--space-unit) * 4)`), so
+those utilities are token-backed too. Components use only these token-backed
+utilities. A test (`tests/tokens.test.ts`) fails on any colour literal or raw
+length (`6rem`, `leading-[1.6]`) outside the tokens file and checks every text
+colour reaches 4.5:1 contrast on all three background tones.
 
 ## Adding a section
 

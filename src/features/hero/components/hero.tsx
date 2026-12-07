@@ -7,7 +7,7 @@ export function Hero({ name, tagline, currentFocus }: ProfileSummary) {
       <h1 className="text-name font-semibold tracking-tight text-ink-strong">
         {name}
       </h1>
-      <p className="mt-4 max-w-xl text-tagline text-ink-soft">{tagline}</p>
+      <p className="mt-4 max-w-tagline text-tagline text-ink-soft">{tagline}</p>
       {currentFocus ? (
         <p className="mt-8 inline-flex items-center gap-2 text-meta text-ink-soft">
           <span className="size-2 shrink-0 rounded-full bg-accent-decor" />

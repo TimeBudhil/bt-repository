@@ -15,7 +15,7 @@ export default function ThoughtPage() {
   if (!thought) return <NotFoundPage />
 
   return (
-    <article className="max-w-prose pt-hero pb-section">
+    <article className="max-w-reading pt-hero pb-section">
       <Link
         to="/#thoughts"
         className="text-meta text-accent underline-offset-4 hover:underline"
