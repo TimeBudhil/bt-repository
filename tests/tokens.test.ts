@@ -1,16 +1,15 @@
 // R4.1, R4.2, N2.1: seam is pure functions over the tokens file and source text.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
+import { root } from '../scripts/import-from-src.ts'
 import { contrastRatio } from '../src/lib/contrast.ts'
 
 import { findColourLiterals } from './colour-scan.ts'
 import { findLengthLiterals } from './length-scan.ts'
 
-const root = fileURLToPath(new URL('..', import.meta.url))
 const tokensRel = 'src/styles/tokens.css'
 const tokensCss = readFileSync(join(root, tokensRel), 'utf8')
 
@@ -143,6 +142,19 @@ describe('token file', () => {
       .split('\n')
       .filter((l) => l.includes('--color-') && !l.includes('var(--'))
     expect(literals).toEqual([])
+  })
+
+  // :root holds the primitives under their own names (--ink, --space-*);
+  // @theme maps each into a Tailwind namespace by reading it with var()
+  // (--color-ink: var(--ink)). A primitive no @theme line reads is a token
+  // only raw CSS can use.
+  it('reads every :root token from @theme (GLOSSARY: Token)', () => {
+    const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
+    const read = new Set(
+      [...theme.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]),
+    )
+    const unmapped = Object.keys(tokens).filter((name) => !read.has(name))
+    expect(unmapped).toEqual([])
   })
 })
 

@@ -21,6 +21,11 @@ export function selectFeatured(projects: readonly Project[]): Project[] {
   return projects.filter((project) => project.featured)
 }
 
+/** Whether any project is featured, i.e. Projects has something to show (R2.3). */
+export function hasFeatured(projects: readonly Project[]): boolean {
+  return projects.some((project) => project.featured)
+}
+
 let cached: Project[] | undefined
 
 /** The featured projects (`@/content/projects`), validated once. */

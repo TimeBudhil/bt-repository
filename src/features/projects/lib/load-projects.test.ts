@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseProjects, selectFeatured } from './load-projects'
+import { hasFeatured, parseProjects, selectFeatured } from './load-projects'
 
 const project = (slug: string, extra: Record<string, unknown> = {}) => ({
   slug,
@@ -50,5 +50,22 @@ describe('parseProjects', () => {
     expect(() =>
       parseProjects([project('a', { startDate: '2024-13' })]),
     ).toThrow(/projects\[0\]\.startDate/)
+  })
+})
+
+// R2.3: the Projects entry's hasContent reads this.
+describe('hasFeatured', () => {
+  it('is false when no project is featured, so Projects and its nav link drop', () => {
+    const raw = [
+      project('x', { featured: false }),
+      project('y', { featured: false }),
+    ]
+    expect(hasFeatured(parseProjects(raw))).toBe(false)
+    expect(hasFeatured([])).toBe(false)
+  })
+
+  it('is true once one project is featured', () => {
+    const raw = [project('x', { featured: false }), project('a')]
+    expect(hasFeatured(parseProjects(raw))).toBe(true)
   })
 })
