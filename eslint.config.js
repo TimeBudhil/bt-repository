@@ -76,13 +76,14 @@ export default defineConfig([
     },
     rules: {
       'import-x/no-restricted-paths': ['error', { zones: importZones }],
-      // Relative imports only within one folder; anything else uses `@/`.
+      // Relative imports only within one folder (`./sibling`); any `..` or
+      // `./sub/x` uses `@/`.
       'no-restricted-imports': [
         'error',
         {
           patterns: [
             {
-              regex: '^\\.\\.?/.*/|^\\.\\.$',
+              regex: '^\\.\\.(/|$)|^\\./.*/',
               message:
                 "Cross-folder imports use the '@/' alias (e.g. '@/features/x/lib/y').",
             },
