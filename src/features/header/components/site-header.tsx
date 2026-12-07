@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '../hooks/use-active-section'
 import { shouldRestoreMenuFocus } from '../lib/menu-focus'
 import { menuScrollBehavior } from '../lib/menu-scroll'
@@ -29,7 +30,7 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
     if (window.location.pathname !== '/') return
     event.preventDefault()
     const id = idOf(href)
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = prefersReducedMotion()
     document
       .getElementById(id)
       ?.scrollIntoView({ behavior: menuScrollBehavior(reduce) })
