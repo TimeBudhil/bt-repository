@@ -5,14 +5,14 @@ const valid = [
   {
     name: 'Alex Rivera',
     role: 'Engineering Manager',
-    pfp: { src: '/a.svg', alt: 'Alex' },
+    photo: { src: '/a.svg', alt: 'Alex' },
     linkedinUrl: 'https://www.linkedin.com/in/alex',
     endorsedFor: 'Leadership',
     quote: 'Great.',
   },
   {
     name: 'Morgan Lee',
-    pfp: { src: '/m.svg', alt: 'Morgan' },
+    photo: { src: '/m.svg', alt: 'Morgan' },
     linkedinUrl: 'https://www.linkedin.com/in/morgan',
     endorsedFor: 'Problem solving',
     quote: 'Sharp.',
