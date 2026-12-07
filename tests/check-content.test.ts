@@ -2,13 +2,11 @@
 // file anywhere in src/content fails `npm run check` and `npm run build`.
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import { describe, expect, it } from 'vitest'
 
 import { CONTENT_LOADERS } from '../scripts/check-content.ts'
-
-const root = fileURLToPath(new URL('..', import.meta.url))
+import { root } from '../scripts/import-from-src.ts'
 
 describe('content check (R3.2)', () => {
   it('has a loader for every file and folder in src/content', () => {

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { getEndorsements, parseEndorsements } from './load-endorsements'
+import {
+  getEndorsements,
+  hasEndorsements,
+  parseEndorsements,
+} from './load-endorsements'
 
 const valid = [
   {
@@ -41,5 +45,16 @@ describe('parseEndorsements', () => {
 describe('getEndorsements', () => {
   it('returns the placeholder endorsements, validated', () => {
     expect(getEndorsements().length).toBeGreaterThan(0)
+  })
+})
+
+// R2.3: the Kind words entry's hasContent reads this.
+describe('hasEndorsements', () => {
+  it('is false for an empty list, so Kind words and its nav link drop', () => {
+    expect(hasEndorsements(parseEndorsements([]))).toBe(false)
+  })
+
+  it('is true once there is an endorsement', () => {
+    expect(hasEndorsements(parseEndorsements(valid.slice(0, 1)))).toBe(true)
   })
 })

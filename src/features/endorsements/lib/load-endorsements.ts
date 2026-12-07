@@ -16,6 +16,11 @@ export function parseEndorsements(raw: unknown): Endorsement[] {
   })
 }
 
+/** Whether there is anything for Kind words to show (R2.3). */
+export function hasEndorsements(list: readonly Endorsement[]): boolean {
+  return list.length > 0
+}
+
 let cached: Endorsement[] | undefined
 
 /** The endorsements (`@/content/endorsements`) in display order, validated once. */
