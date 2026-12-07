@@ -1,5 +1,6 @@
 import { getProfile } from '@/features/about/lib/load-profile'
 import { Hero } from '@/features/hero/components/hero'
+import { Background } from '@/features/background/background'
 import { sections } from './sections/sections'
 
 export function App() {
@@ -12,6 +13,7 @@ export function App() {
           <Component />
         </section>
       ))}
+      <Background />
     </main>
   )
 }
