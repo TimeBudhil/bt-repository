@@ -1,3 +1,5 @@
+import { Rail } from '@/components/rail'
+import { Background } from '@/features/background/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { sectionNavItems, sections } from './sections/sections'
@@ -10,13 +12,13 @@ export function App() {
         Skip to content
       </a>
       <SiteHeader items={sectionNavItems} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="max-w-page px-gutter mx-auto">
         {sections.map(({ id, label, Component }) => (
-          <section key={id} id={id}>
-            <h2>{label}</h2>
+          <Rail key={id} id={id} label={label}>
             <Component />
-          </section>
+          </Rail>
         ))}
+        <Background />
       </main>
     </>
   )
