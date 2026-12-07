@@ -1,5 +1,11 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
 import { Background } from '@/features/background/components/background'
@@ -19,12 +25,17 @@ const ThoughtPage = lazy(
 /** Skip link, header and `<main>`, shared by every route (D3). */
 function Layout() {
   useHashScroll()
+  const { pathname } = useLocation()
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      {/* Keyed by route: the active-section observer only finds the sections
+          on `/`, so arriving there client-side (Back to thoughts, Go home)
+          must set it up afresh (R5.2). */}
       <SiteHeader
+        key={pathname}
         items={sectionNavItems}
         monogram={profileMonogram(getProfile())}
       />
