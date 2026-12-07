@@ -19,8 +19,11 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
   const pickLink = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    event.preventDefault()
     dialogRef.current?.close()
+    // Off the main page there is nothing to scroll to: let the link navigate
+    // to `/#id`, and the main page scrolls to it on load.
+    if (window.location.pathname !== '/') return
+    event.preventDefault()
     const id = idOf(href)
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     document

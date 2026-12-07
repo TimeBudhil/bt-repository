@@ -8,6 +8,6 @@
 
 **Status:** `🟡` in progress (branch `phase/01-local-deployment-t10`)
 
-- [ ] R7.2's criterion holds: one `.md` and one `.txt` thought both render correctly with a working back link
-- [ ] R7.3's criterion holds: `/nope` and `/thoughts/nope` both show the 404 with a link home
-- [ ] R7.4's criterion holds: the build output puts thought bodies in a chunk separate from the main page
+- [x] R7.2's criterion holds: one `.md` and one `.txt` thought both render correctly with a working back link
+- [x] R7.3's criterion holds: `/nope` and `/thoughts/nope` both show the 404 with a link home
+- [x] R7.4's criterion holds: the build output puts thought bodies in a chunk separate from the main page
