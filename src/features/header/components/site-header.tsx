@@ -5,30 +5,27 @@ import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '../hooks/use-active-section'
 import { menuScrollBehavior } from '../lib/menu-scroll'
 
-export type NavItem = { href: string; label: string }
-
-/** `/#id` -> `id`, for matching a nav item to its section. */
-const idOf = (href: string) => href.slice(href.indexOf('#') + 1)
+/** One header link: the section's anchor id, its `/#id` href and label. */
+export type NavItem = { id: string; href: string; label: string }
 
 /**
  * The sticky glass pill: BT plus one link per nav item from 768px up; below
  * that, BT plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
  */
 export function SiteHeader({ items }: { items: readonly NavItem[] }) {
-  const active = useActiveSection(items.map((item) => idOf(item.href)))
+  const active = useActiveSection(items.map((item) => item.id))
   const dialogRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closedByLinkPick = useRef(false)
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
-  const pickLink = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const pickLink = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     closedByLinkPick.current = true
     dialogRef.current?.close()
     // Off the main page there is nothing to scroll to: let the link navigate
     // to `/#id`, and the main page scrolls to it on load.
     if (window.location.pathname !== '/') return
     event.preventDefault()
-    const id = idOf(href)
     const reduce = prefersReducedMotion()
     document
       .getElementById(id)
@@ -46,13 +43,13 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
           aria-label="Sections"
           className="hidden items-center gap-1 md:flex"
         >
-          {items.map(({ href, label }) => (
+          {items.map(({ id, href, label }) => (
             <a
-              key={href}
+              key={id}
               href={href}
-              aria-current={active === idOf(href) ? 'location' : undefined}
+              aria-current={active === id ? 'location' : undefined}
               className={`rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-150 ${
-                active === idOf(href) ? 'bg-nav-active' : 'hover:bg-nav-hover'
+                active === id ? 'bg-nav-active' : 'hover:bg-nav-hover'
               }`}
             >
               {label}
@@ -97,11 +94,11 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
             Close
           </button>
           <nav aria-label="Sections" className="flex flex-col gap-1">
-            {items.map(({ href, label }) => (
+            {items.map(({ id, href, label }) => (
               <a
-                key={href}
+                key={id}
                 href={href}
-                onClick={(event) => pickLink(event, href)}
+                onClick={(event) => pickLink(event, id)}
                 className="rounded-full px-4 py-2.5"
               >
                 {label}
