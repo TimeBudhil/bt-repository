@@ -11,9 +11,9 @@ export function selectVisibleSections(
 
 /** Nav items for the visible sections, in the same order. */
 export function selectNavItems(entries: readonly SectionEntry[]) {
-  return selectVisibleSections(entries).map(({ id, label }) => ({
+  return selectVisibleSections(entries).map(({ id, label, navLabel }) => ({
     id,
     href: `/#${id}`,
-    label,
+    label: navLabel ?? label,
   }))
 }
