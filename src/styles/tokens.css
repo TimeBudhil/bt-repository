@@ -29,6 +29,16 @@
   --blob-sand-y: 65vh;
   --blob-sand-size: 30vw;
 
+  /* Band (D18): opacity, how far it runs past the container, edge fades */
+  --band-opacity: 0.5;
+  --band-overhang: 8rem;
+  --band-overhang-phone: 0.75rem;
+  --band-fade-x: 4rem;
+  --band-fade-x-phone: 0.75rem;
+  --band-fade-y: 5rem;
+  --band-top: 1.5rem;
+  --band-bottom: 6rem;
+
   /* Text */
   --ink-strong: #3b2a1e;
   --ink: #4a3a2c;
@@ -126,6 +136,15 @@
   --spacing-blob-sand-x: var(--blob-sand-x);
   --spacing-blob-sand-y: var(--blob-sand-y);
   --spacing-blob-sand-size: var(--blob-sand-size);
+
+  --opacity-band: var(--band-opacity);
+  --spacing-band-overhang: var(--band-overhang);
+  --spacing-band-overhang-phone: var(--band-overhang-phone);
+  --spacing-band-fade-x: var(--band-fade-x);
+  --spacing-band-fade-x-phone: var(--band-fade-x-phone);
+  --spacing-band-fade-y: var(--band-fade-y);
+  --spacing-band-top: var(--band-top);
+  --spacing-band-bottom: var(--band-bottom);
 
   --color-contact-hover: var(--contact-hover-tint);
   --blur-contact-hover: var(--contact-hover-blur);

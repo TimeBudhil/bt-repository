@@ -6,6 +6,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom'
+import { Band } from '@/components/band'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
 import { Background } from '@/features/background/components/background'
@@ -51,14 +52,14 @@ function Layout() {
 
 function HomePage() {
   return (
-    <>
+    <Band>
       <Hero {...getProfile()} />
       {sections.map(({ id, label, Component }) => (
         <Rail key={id} id={id} label={label}>
           <Component />
         </Rail>
       ))}
-    </>
+    </Band>
   )
 }
 
