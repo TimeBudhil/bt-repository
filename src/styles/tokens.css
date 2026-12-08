@@ -162,6 +162,8 @@
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
+  --translate-header-hide: var(--header-hide-offset);
+  --duration-header-slide-time: var(--duration-header-slide);
 }
 
 /* Fixed sand gradient, system sans (D15). */
