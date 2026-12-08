@@ -6,12 +6,12 @@
 
 **Covers:** R12.2
 
-**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
+**Status:** `✅` verified (branch `phase/02-refinement`)
 
 - [x] Vitest: the bend map is zero at the centre and peaks inside the 22px bezel, for a pill-sized and a sheet-sized element
-- [ ] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim
+- [x] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim
 - [x] At 375px the Glass sheet opens in the same liquid glass and its links still work (R5.5)
 - [x] Resizing the window animates the pill's size and its glass follows, with no stretched or misaligned bend; under reduced motion the size snaps
 - [x] Glass settings live as tokens or one settings object, not literals scattered in components (D6); `npm run check` passes
 
-_Unverified:_ R12.2: the user's browser pass (2026-12-08) found the Chrome rim too faint; rimWidth 1.25 and specular 0.7 now, awaiting the next pass. Resize animation passed.
+_Note:_ R12.2 passed the user's browser pass (2026-12-08) after rim tuning; the user set the final rim to width 0.3px, strength 0.6.

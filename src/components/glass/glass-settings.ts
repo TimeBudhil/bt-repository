@@ -17,8 +17,8 @@ export const GLASS = {
   /** Superellipse exponent for the corners (2 is a circular arc). */
   smoothing: 2.75,
   /** Rim highlight strength, width and falloff exponent (top and bottom edges only). */
-  specular: 0.7,
-  rimWidth: 1.25,
+  specular: 0.6,
+  rimWidth: 0.3,
   spread: 16,
   /** Share of the blurred, boosted backdrop mixed in as the glass's own colour. */
   body: 1,
