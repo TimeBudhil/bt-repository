@@ -124,13 +124,13 @@ _Last updated: 2026-12-08_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R13.1 | Hover on a thought or contact link slides in a `→` (opacity 0→1, −6px→0); the project `↗` nudges | Hovering each shows the arrow move in within 300ms | `⬜` |
-| R13.2 | Pressing a link or button starts a ripple from the press point, clipped to the element | Pressing a nav link and the Contact me button shows a ripple from the pointer that stays inside the element | `⬜` |
+| R13.1 | Hover on a thought or contact link slides in a `→` (opacity 0→1, −6px→0); the project `↗` nudges | Hovering each shows the arrow move in within 300ms | `🟡` |
+| R13.2 | Pressing a link or button starts a ripple from the press point, clipped to the element | Pressing a nav link and the Contact me button shows a ripple from the pointer that stays inside the element | `🟡` |
 | R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `🔵` |
-| R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `⬜` |
+| R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `🟡` |
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `🔵` |
 | R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `🔵` |
-| R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `⬜` |
+| R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `🟡` |
 
 ## Stretch
 
@@ -168,7 +168,7 @@ _Last updated: 2026-12-08_
 | N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `✅` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 | N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `✅` |
-| N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `⬜` |
+| N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `🟡` |
 
 ### N2: Accessibility `🔵`
 
