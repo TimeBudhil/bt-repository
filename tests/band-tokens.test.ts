@@ -13,7 +13,7 @@ describe('Band tokens (D6)', () => {
     const tokens = read('src/styles/tokens.css')
     for (const decl of [
       '--band-opacity: 0.5',
-      '--band-overhang: 8rem',
+      '--band-overhang: 6rem',
       '--band-overhang-phone: 0.75rem',
       '--band-fade-x: 4rem',
       '--band-fade-x-phone: 0.75rem',
