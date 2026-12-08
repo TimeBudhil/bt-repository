@@ -16,7 +16,7 @@ export function ProjectsSection() {
             className="border-rule/70 py-6 first:pt-0 last:pb-0 [&:not(:first-child)]:border-t"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-title text-ink-strong font-semibold">
+              <h3 className="text-project-title text-ink-strong font-display tracking-display">
                 {href ? (
                   <a
                     href={href}
