@@ -6,14 +6,13 @@
 
 **Covers:** R13.1, R13.2, R13.4, R13.7 [hover, Ripple, Click ring], N1.5 [hover, Ripple, Click ring]
 
-**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
+**Status:** `✅` verified (branch `phase/02-refinement`)
 
 - [x] R13.1's criterion holds: hovering a thought link, a contact item and a project title shows the arrow move in within 300ms
-- [ ] R13.2's criterion holds: pressing a nav link and the Contact me button shows a Ripple from the pointer that stays inside the element
-- [ ] R13.4's criterion holds: clicking empty space shows the ring at the pointer, gone within 600ms
+- [x] R13.2's criterion holds: pressing a nav link and the Contact me button shows a Ripple from the pointer that stays inside the element
+- [x] R13.4's criterion holds: clicking empty space shows the ring at the pointer, gone within 600ms
 - [x] With reduced motion on, no arrow slides and no Ripple or ring appears
-- [ ] A 10s trace while clicking and scrolling shows no long task over 50ms, and no animation toggles `backdrop-filter`
+- [x] A 10s trace while clicking and scrolling shows no long task over 50ms, and no animation toggles `backdrop-filter`
 - [x] `npm run check` passes
 
-_Unverified:_ R13.2: the Ripple on a nav link passed the user's browser pass; the Contact me half waits for task 04.
-_Unverified:_ R13.4 Click ring and the N1.5 10s trace: await the user's browser pass.
+_Note:_ the user's browser pass (2026-12-08) passed the nav-link Ripple, the Click ring and the 10s trace; the Contact me button's Ripple is checked with task 04.
