@@ -77,7 +77,7 @@
   --space-edge: 1rem;
   --space-menu-top: 5rem;
   --header-hide-offset: calc(-100% - 2rem);
-  --duration-header-slide: 250ms;
+  --duration-header-slide: 300ms;
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;

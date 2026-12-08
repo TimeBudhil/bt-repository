@@ -51,7 +51,7 @@ export function SiteHeader({
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const { shown, instant } = useHeaderVisibility(headerRef, menuOpen)
+  useHeaderVisibility(headerRef, menuOpen)
   const closedByLinkPick = useRef(false)
   const navRef = useRef<HTMLElement>(null)
   const dotRef = useRef<HTMLSpanElement>(null)
@@ -92,8 +92,6 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      data-hidden={shown ? undefined : ''}
-      data-instant={instant ? '' : undefined}
       className="site-header sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center"
     >
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
