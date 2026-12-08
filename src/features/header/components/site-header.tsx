@@ -109,9 +109,7 @@ export function SiteHeader({
               key={id}
               href={href}
               aria-current={active === id ? 'location' : undefined}
-              className={`rounded-pill px-3 py-1.5 whitespace-nowrap transition-colors duration-150 ${
-                active === id ? 'bg-nav-active' : 'hover:bg-nav-hover'
-              }`}
+              className="rounded-pill relative z-10 px-3 py-1.5 whitespace-nowrap transition-colors duration-150 hover:bg-nav-hover"
             >
               {label}
             </a>

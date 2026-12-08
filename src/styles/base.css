@@ -97,11 +97,13 @@ body {
   overflow-x: clip;
 }
 
-/* Nav dot (D19, R13.3): one dot under the active nav link; transform and opacity only. */
+/* Nav dot (D19, R13.3, ported from AN5's slidedot): one dot under the active nav link, which
+   has no pill of its own; links sit above it (z-10). Translate and opacity only. */
 .nav-dot {
   position: absolute;
   left: 0;
   top: 0;
+  z-index: 0;
   width: var(--size-nav-dot);
   height: var(--size-nav-dot);
   border-radius: 50%;
