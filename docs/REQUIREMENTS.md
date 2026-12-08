@@ -149,6 +149,14 @@ _Last updated: 2026-12-08_
 - **S13: Click animation toggle**: The visitor can switch between click-anywhere animations (ring, sparkle, confetti, splash, stars, off). _Why stretch:_ Budhil added it after the O5 round; the site ships with ring (D19).
 - **S14: Hidden achievements and easter eggs**: Hidden achievements and easter eggs a visitor can discover on the site. _Why stretch:_ Budhil added it after the O5 round as a later extra; not needed to launch.
 
+## Ideas to consider / tasks for me to do
+
+Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R row only through `/amend`.
+
+- Links to Budhil's Discord server.
+- "Connect with me" embedded into the profile.
+- Whole pages for the SPA (dive deeper, deep links), for example photos with descriptions of what each image means to Budhil, for the About ("who I am") or "where I'm from" section.
+
 ## Out-of-Scope
 
 - **X1: Browser tests (Playwright/axe)**: Vitest only (D5); accessibility and visuals are checked by hand with Lighthouse.
