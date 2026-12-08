@@ -6,7 +6,7 @@
 
 **Covers:** R6.5, R12.4
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t05`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] R6.5's criterion holds: Vitest renders three items from the contact content, and a blank GitHub value renders no GitHub item
 - [x] External items open in a new tab and keep their screen-reader "opens in a new tab" text
