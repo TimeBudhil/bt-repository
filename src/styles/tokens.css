@@ -142,7 +142,6 @@
   --spacing-blob-sand-y: var(--blob-sand-y);
   --spacing-blob-sand-size: var(--blob-sand-size);
 
-<<<<<<< HEAD
   --opacity-band: var(--band-opacity);
   --spacing-band-overhang: var(--band-overhang);
   --spacing-band-overhang-phone: var(--band-overhang-phone);
@@ -151,12 +150,11 @@
   --spacing-band-fade-y: var(--band-fade-y);
   --spacing-band-top: var(--band-top);
   --spacing-band-bottom: var(--band-bottom);
-=======
+
   --color-contact-hover: var(--contact-hover-tint);
   --blur-contact-hover: var(--contact-hover-blur);
   --saturate-contact-hover: var(--contact-hover-sat);
   --brightness-contact-hover: var(--contact-hover-bright);
->>>>>>> phase/02-refinement
 
   --blur-glass: var(--glass-blur);
   --blur-glass-fallback: var(--glass-blur-fallback);

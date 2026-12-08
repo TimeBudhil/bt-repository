@@ -53,7 +53,6 @@ html {
   }
 }
 
-<<<<<<< HEAD
 /* Band (D18): a solid --bg-top layer behind the Hero and sections. Its edges
    sit past the text: the overhang is measured from the page container, which
    is one gutter wider than the Band's own box. Faded sides and top/bottom. */
@@ -94,7 +93,7 @@ html {
 body {
   overflow-x: clip;
 }
-=======
+
 /* Newsreader, self-hosted (D15, D24): variable roman and italic, opsz and wght. */
 @font-face {
   font-family: 'Newsreader';
@@ -123,4 +122,3 @@ body {
     transition: none;
   }
 }
->>>>>>> phase/02-refinement
