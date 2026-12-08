@@ -10,14 +10,14 @@ _Last updated: 2026-12-08_
 |---|---|---|---|---|---|
 | 01 | Local deployment | R1, R2, R3, R4, R5, R6, R7, R8, R9.1, R9.2 | N1.2, N1.3, N2.1, N2.2, N2.3, N3.1, N3.2, N3.3, N5.1, N5.2 | none | `✅` |
 | 02 | Refinement | R5.6, R8.4, R11, R12, R13 | N1.4, N1.5, N2.5 | 01 | `✅` |
-| 03 | Domain and Vercel launch | R9.3, R9.4, R9.5 | N1.1, N4.1, N6.1 | 02 | `⬜` |
+| 03 | Domain and AWS launch | R9.3, R9.4, R9.5 | N1.1, N4.1, N6.1 | 02 | `⬜` |
 
 **Parallel:** none; 02 refines the finished site from 01, and 03 launches only after refinement (Budhil, 2026-12-07).
 
-## 03: Domain and Vercel launch
+## 03: Domain and AWS launch
 
-- **Closes:** R9.3 Vercel production and preview deploys; R9.4 www.budhilthijm.com via Route 53 with apex and http redirects; R9.5 SPA rewrite for deep links on refresh.
-- **Why here:** launches only after refinement (02); needs the finished site (D7). Mostly steps Budhil runs by hand in the Vercel and AWS consoles; the phase doc lists them as action steps.
+- **Closes:** R9.3 GitHub Actions deploys `main` to S3 + CloudFront (no PR previews); R9.4 www.budhilthijm.com via Route 53 with apex and http redirects; R9.5 SPA rewrite for deep links on refresh.
+- **Why here:** launches only after refinement (02); needs the finished site (D7). Mostly steps Budhil runs by hand in the AWS console (S3, CloudFront, ACM, Route 53, Budgets); the phase doc lists them as action steps.
 - **Done when:** https://www.budhilthijm.com serves the site, `http://budhilthijm.com` redirects to it, refreshing a thought URL returns 200, and Lighthouse mobile Performance is ≥ 95 on production.
 - **Phase doc:** not written yet
 
@@ -25,5 +25,5 @@ _Last updated: 2026-12-08_
 
 - **S8–S12** dark mode (token block, light by default, theme toggle, remembered theme, dark contrast): put off from 02; joins a new phase when promoted with `/amend`.
 - **S4** background warm-up, **S7** interaction sounds: wait until refinement (02) is done; either joins a new phase when promoted with `/amend`.
-- **S2** audience variants, **S3** GitHub heatmap, **S5** RSS, **S6** Vercel Analytics: wait until after launch (phase 03); any of them gets a new phase when promoted with `/amend`.
+- **S2** audience variants, **S3** GitHub heatmap, **S5** RSS, **S6** visit analytics: wait until after launch (phase 03); any of them gets a new phase when promoted with `/amend`.
 - **S13** click animation toggle, **S14** hidden achievements and easter eggs: wait until refinement (02) ships the ring; either joins a new phase when promoted with `/amend`.
