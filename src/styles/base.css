@@ -52,3 +52,16 @@ html {
     display: none;
   }
 }
+
+/* Header pill slides away on scrolling down past the Hero (R5.6); instant under reduced motion. */
+.site-header {
+  transition: transform var(--duration-header-slide) ease-out;
+}
+.site-header[data-hidden] {
+  transform: translateY(var(--header-hide-offset));
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}

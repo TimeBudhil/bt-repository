@@ -40,6 +40,11 @@
   /* Liquid glass: colours only; numeric settings live in components/glass/glass-settings.ts (D25) */
   --glass-light: #fff;
   --glass-mask: #000;
+  /* Contact item hover pill: the glass's colour, no refraction */
+  --contact-hover-tint: rgb(255 255 255 / 0.2);
+  --contact-hover-blur: 22px;
+  --contact-hover-sat: 2.3;
+  --contact-hover-bright: 0.87;
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
@@ -68,6 +73,8 @@
   --space-scroll-offset: 6rem;
   --space-edge: 1rem;
   --space-menu-top: 5rem;
+  --header-hide-offset: calc(-100% - 2rem);
+  --duration-header-slide: 250ms;
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
@@ -113,6 +120,10 @@
   --spacing-blob-sand-y: var(--blob-sand-y);
   --spacing-blob-sand-size: var(--blob-sand-size);
 
+  --color-contact-hover: var(--contact-hover-tint);
+  --blur-contact-hover: var(--contact-hover-blur);
+  --saturate-contact-hover: var(--contact-hover-sat);
+  --brightness-contact-hover: var(--contact-hover-bright);
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
@@ -141,6 +152,8 @@
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
+  --translate-header-hide: var(--header-hide-offset);
+  --duration-header-slide-time: var(--duration-header-slide);
 }
 
 /* Fixed sand gradient, system sans (D15). */
