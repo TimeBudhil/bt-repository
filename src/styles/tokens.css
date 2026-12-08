@@ -49,6 +49,11 @@
   --glass-radius: 28px;
   --glass-radius-squircle: 44px;
   --glass-ring: 1.5px;
+  /* Contact item hover pill: the glass's colour, no refraction */
+  --contact-hover-tint: rgb(255 255 255 / 0.2);
+  --contact-hover-blur: 22px;
+  --contact-hover-sat: 2.3;
+  --contact-hover-bright: 0.87;
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
@@ -123,6 +128,11 @@
   --spacing-blob-sand-x: var(--blob-sand-x);
   --spacing-blob-sand-y: var(--blob-sand-y);
   --spacing-blob-sand-size: var(--blob-sand-size);
+
+  --color-contact-hover: var(--contact-hover-tint);
+  --blur-contact-hover: var(--contact-hover-blur);
+  --saturate-contact-hover: var(--contact-hover-sat);
+  --brightness-contact-hover: var(--contact-hover-bright);
 
   --blur-glass: var(--glass-blur);
   --blur-glass-fallback: var(--glass-blur-fallback);
