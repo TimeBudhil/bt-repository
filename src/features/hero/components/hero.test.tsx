@@ -19,10 +19,11 @@ describe('Hero', () => {
     expect(b).toContain('COBOL')
     expect(b).not.toContain('Ada Lovelace')
   })
-  it('draws the status dot in the decorative accent and text in soft ink', () => {
+  it('draws the status line in soft ink with no dot', () => {
     const html = renderToStaticMarkup(<Hero {...base} currentFocus="Engines" />)
-    expect(html).toMatch(/<span[^>]*class="[^"]*bg-accent-decor[^"]*"/)
-    expect(html).toMatch(/<p[^>]*class="[^"]*text-ink-soft[^"]*"[^>]*><span/)
+    expect(html).toMatch(/<p[^>]*class="[^"]*text-ink-soft[^"]*"[^>]*>Engines/)
+    expect(html).not.toContain('bg-accent-decor')
+    expect(html).not.toContain('<span')
   })
   it('omits the status line without a current focus', () => {
     const html = renderToStaticMarkup(<Hero {...base} currentFocus="" />)

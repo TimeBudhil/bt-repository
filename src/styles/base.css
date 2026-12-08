@@ -52,3 +52,44 @@ html {
     display: none;
   }
 }
+
+/* Band (D18): a solid --bg-top layer behind the Hero and sections. Its edges
+   sit past the text: the overhang is measured from the page container, which
+   is one gutter wider than the Band's own box. Faded sides and top/bottom. */
+.band-layer {
+  --band-fade: var(--band-fade-x-phone);
+  --band-inset: calc(-1 * (var(--space-gutter) + var(--band-overhang-phone)));
+  position: absolute;
+  z-index: -10;
+  inset: var(--band-top) var(--band-inset) calc(-1 * var(--band-bottom));
+  pointer-events: none;
+  background: var(--bg-top);
+  opacity: var(--band-opacity);
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--glass-mask) var(--band-fade),
+      var(--glass-mask) calc(100% - var(--band-fade)),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      transparent,
+      var(--glass-mask) var(--band-fade-y),
+      var(--glass-mask) calc(100% - var(--band-fade-y)),
+      transparent
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+@variant md {
+  .band-layer {
+    --band-fade: var(--band-fade-x);
+    --band-inset: calc(-1 * (var(--space-gutter) + var(--band-overhang)));
+  }
+}
+/* The phone Band runs a little past the screen edge; clip it, never scroll. */
+body {
+  overflow-x: clip;
+}
