@@ -10,12 +10,16 @@ export type GlassImages = {
   clip: string
 }
 
-/** Draw the maps at screen resolution (1x or 2x) so the rim stays sharp. Browser only. */
+/**
+ * Draw the maps at screen resolution (1x or 2x) so the rim stays sharp. `maxScale` 1 draws
+ * them at 1x for a cheaper frame mid-resize. Browser only.
+ */
 export function drawGlassImages(
   shape: Shape,
   glass: GlassSettings,
+  maxScale = 2,
 ): GlassImages | null {
-  const k = Math.min(2, Math.max(1, Math.round(devicePixelRatio || 1)))
+  const k = Math.min(maxScale, Math.max(1, Math.round(devicePixelRatio || 1)))
   const canvas = document.createElement('canvas')
   canvas.width = shape.w * k
   canvas.height = shape.h * k

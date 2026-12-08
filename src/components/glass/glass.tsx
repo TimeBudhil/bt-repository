@@ -8,6 +8,8 @@ import {
   type CSSProperties,
 } from 'react'
 import { drawGlassImages, type GlassImages } from './glass-canvas'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
+import { parseDuration, sizeAt, type Size } from './glass-resize'
 import { GLASS } from './glass-settings'
 
 const fallbackBlur = `blur(${GLASS.blur}px) saturate(${GLASS.saturate}) brightness(${GLASS.brightness})`
@@ -118,36 +120,82 @@ function GlassFilter({
 /**
  * Liquid glass (D25): the one shared surface for the header pill, the mobile sheet and the
  * Contact me button. It measures itself, draws its bend map for that size and redraws on resize.
- * Pass `radius` for a sheet; otherwise it is a capsule.
+ * Pass `radius` for a sheet; otherwise it is a capsule. With `animateResize` the box eases to
+ * each new content size (R12.2) and its clip, bend map and rim are redrawn every frame at that
+ * size (at 1x while moving); reduced motion snaps.
  */
 export function Glass({
   className = '',
   children,
   radius,
+  animateResize = false,
   style,
   ...rest
-}: ComponentPropsWithoutRef<'div'> & { radius?: number }) {
+}: ComponentPropsWithoutRef<'div'> & {
+  radius?: number
+  animateResize?: boolean
+}) {
   const id = `glass-${useId().replace(/:/g, '')}`
   const ref = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState<{ w: number; h: number } | null>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState<Size | null>(null)
+  const [moving, setMoving] = useState(false)
+  const sizeRef = useRef<Size | null>(null)
+  const frame = useRef(0)
 
   useEffect(() => {
-    const el = ref.current
+    // Animated glass follows its content (natural size); plain glass follows its own box.
+    const el = animateResize ? innerRef.current : ref.current
     if (!el || typeof ResizeObserver === 'undefined') return
+    const commit = (next: Size) => {
+      sizeRef.current = next
+      setSize((s) => (s && s.w === next.w && s.h === next.h ? s : next))
+    }
     const observer = new ResizeObserver(() => {
-      const w = Math.round(el.offsetWidth)
-      const h = Math.round(el.offsetHeight)
-      setSize((s) => (s && s.w === w && s.h === h ? s : { w, h }))
+      const to = {
+        w: Math.round(el.offsetWidth),
+        h: Math.round(el.offsetHeight),
+      }
+      const from = sizeRef.current
+      cancelAnimationFrame(frame.current)
+      const duration =
+        animateResize && from && !prefersReducedMotion()
+          ? parseDuration(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                '--duration-glass-resize',
+              ),
+            )
+          : 0
+      if (!from || duration <= 0) {
+        setMoving(false)
+        commit(to)
+        return
+      }
+      const start = performance.now()
+      setMoving(true)
+      const step = (now: number) => {
+        commit(sizeAt(from, to, now - start, duration))
+        if (now - start < duration) frame.current = requestAnimationFrame(step)
+        else setMoving(false)
+      }
+      frame.current = requestAnimationFrame(step)
     })
     observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame.current)
+    }
+  }, [animateResize])
 
   const images: GlassImages | null = useMemo(() => {
     if (!size || size.w === 0 || size.h === 0) return null
     const r = Math.min(radius ?? size.h / 2, size.h / 2, size.w / 2)
-    return drawGlassImages({ w: size.w, h: size.h, r }, GLASS)
-  }, [size, radius])
+    return drawGlassImages(
+      { w: size.w, h: size.h, r },
+      GLASS,
+      moving ? 1 : undefined,
+    )
+  }, [size, radius, moving])
 
   const refract = images !== null && supportsRefraction()
   const glassStyle: CSSProperties = {
@@ -156,6 +204,8 @@ export function Glass({
     backdropFilter: refract ? `url(#${id})` : fallbackBlur,
     WebkitBackdropFilter: fallbackBlur,
     background: mixWhite(GLASS.tint),
+    // The box eases through explicit sizes; the content keeps its natural size inside.
+    ...(animateResize && size ? { width: size.w, height: size.h } : {}),
     ...style,
   }
 
@@ -171,10 +221,12 @@ export function Glass({
       )}
       <div
         ref={ref}
-        className={`relative isolate ${className}`}
+        className="relative isolate min-w-0"
         style={glassStyle}
         {...rest}
       >
+        {/* The layers sit on the clipped, backdrop-filtered box itself, never inside the
+            content's scroll container, so Chrome can't clip or scroll the rim away. */}
         {images && (
           <>
             <div
@@ -194,7 +246,20 @@ export function Glass({
             />
           </>
         )}
-        {children}
+        <div
+          ref={innerRef}
+          className={`relative ${animateResize ? '' : 'max-w-full'} ${className}`}
+          style={
+            animateResize
+              ? {
+                  width: 'max-content',
+                  maxWidth: 'var(--size-glass-max)',
+                }
+              : undefined
+          }
+        >
+          {children}
+        </div>
       </div>
     </>
   )
