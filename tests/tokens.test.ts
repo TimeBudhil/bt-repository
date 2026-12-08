@@ -34,12 +34,7 @@ function sourceFiles(dir: string): string[] {
  * Hits that are not palette colours, by file. Keep this list short and say
  * why: anything here bypasses the token rule.
  */
-const NOT_PALETTE: Record<string, { hit: string; why: string }> = {
-  'src/components/glass/glass-filter.tsx': {
-    hit: 'color(',
-    why: 'displacement-map channel values (red = x shift, green = y shift) inside an SVG data URL, where CSS variables cannot reach',
-  },
-}
+const NOT_PALETTE: Record<string, { hit: string; why: string }> = {}
 
 describe('colour literal scan (R4.1)', () => {
   it('finds none in src outside the tokens file', () => {
@@ -142,7 +137,7 @@ describe('token file', () => {
   it('maps every token into @theme via var() so theme blocks recolour it (R4.2)', () => {
     const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
     expect(theme).toContain('--color-ink-strong: var(--ink-strong)')
-    expect(theme).toContain('--font-sans: var(--font-sans-stack)')
+    expect(theme).toContain('--font-sans: var(--font-body)')
     const literals = theme
       .split('\n')
       .filter((l) => l.includes('--color-') && !l.includes('var(--'))

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { NotFoundPage } from '@/components/not-found-page'
 import { getThoughts } from '@/features/thoughts/lib/load-thought-bodies'
 import { toParagraphs } from '@/features/thoughts/lib/paragraphs'
+import { THOUGHT_HEADING_ID } from '@/lib/focus-ids'
 import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
 
 /**
@@ -15,14 +16,18 @@ export default function ThoughtPage() {
   if (!thought) return <NotFoundPage />
 
   return (
-    <article className="max-w-reading pt-hero pb-section">
+    <article data-page className="max-w-reading pt-hero pb-section">
       <Link
         to="/#thoughts"
         className="text-meta text-accent underline-offset-4 hover:underline"
       >
         ← Back to thoughts
       </Link>
-      <h1 className="text-title text-ink-strong mt-6 font-semibold">
+      <h1
+        id={THOUGHT_HEADING_ID}
+        tabIndex={-1}
+        className="text-title text-ink-strong mt-6 font-semibold outline-none"
+      >
         {thought.title}
       </h1>
       <time

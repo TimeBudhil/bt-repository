@@ -6,10 +6,12 @@
 
 **Covers:** R5.6
 
-**Status:** `⬜` ready
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
-- [ ] Vitest: above the Hero's bottom it stays shown; scrolling down past it hides; a 1px scroll up shows; with the menu open or focus inside it stays shown
+- [x] Vitest: above the Hero's bottom it stays shown; scrolling down past it hides; a 1px scroll up shows; with the menu open or focus inside it stays shown
 - [ ] R5.6's criterion holds in the browser on desktop and at 375px
 - [ ] Tabbing into the hidden pill brings it back before focus lands
 - [ ] Under reduced motion it shows and hides with no slide
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
+
+_Unverified:_ the three browser items (R5.6 on desktop and at 375px; Tab into the hidden pill; reduced-motion no slide) need a real browser; no browser tooling is installed in the project and none was run. The code shows on Tab keydown, before focus moves, and the CSS drops the transition under `prefers-reduced-motion`.

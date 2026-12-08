@@ -6,11 +6,14 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom'
+import { Band } from '@/components/band'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
 import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
+import { useRouteTransitions } from '@/features/transitions/hooks/use-route-transitions'
+import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { profileMonogram } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
@@ -49,21 +52,29 @@ function Layout() {
 
 function HomePage() {
   return (
-    <>
+    <Band>
       <Hero {...getProfile()} />
       {sections.map(({ id, label, Component }) => (
         <Rail key={id} id={id} label={label}>
           <Component />
         </Rail>
       ))}
-    </>
+    </Band>
   )
+}
+
+/** Pages that play page transitions (D27): the main page and a known thought. */
+function isTransitionPath(pathname: string) {
+  if (pathname === '/') return true
+  const slug = /^\/thoughts\/([^/]+)$/.exec(pathname)?.[1]
+  return slug !== undefined && getThoughtList().some((t) => t.slug === slug)
 }
 
 /** The route table (D3): the main page, a thought page and a 404. */
 export function AppRoutes() {
+  const location = useRouteTransitions(useLocation(), isTransitionPath)
   return (
-    <Routes>
+    <Routes location={location}>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route

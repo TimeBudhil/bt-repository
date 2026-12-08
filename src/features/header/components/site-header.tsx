@@ -1,9 +1,12 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
+import { GLASS } from '@/components/glass/glass-settings'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '@/features/header/hooks/use-active-section'
+import { useHeaderVisibility } from '@/features/header/hooks/use-header-visibility'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
+import { navDotPlacement } from '@/features/header/lib/nav-dot'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }
@@ -23,7 +26,45 @@ export function SiteHeader({
   const active = useActiveSection(items.map((item) => item.id))
   const dialogRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const shown = useHeaderVisibility(headerRef, menuOpen)
   const closedByLinkPick = useRef(false)
+  const navRef = useRef<HTMLElement>(null)
+  const dotRef = useRef<HTMLSpanElement>(null)
+
+  // Nav dot (D19): sits under the active link and glides there; the first
+  // placement is instant. Reduced motion removes the glide in CSS.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const dot = dotRef.current
+    if (!nav || !dot) return
+    const place = (instant: boolean) => {
+      const link = nav.querySelector<HTMLElement>('a[aria-current]')
+      if (!link) {
+        dot.style.opacity = '0'
+        return
+      }
+      const { x, y } = navDotPlacement({
+        left: link.offsetLeft,
+        top: link.offsetTop,
+        width: link.offsetWidth,
+        height: link.offsetHeight,
+      })
+      const jump = instant || dot.style.opacity !== '1'
+      if (jump) dot.style.transition = 'none'
+      dot.style.translate = `${x}px ${y}px`
+      if (jump) {
+        void dot.offsetWidth
+        dot.style.transition = ''
+      }
+      dot.style.opacity = '1'
+    }
+    place(false)
+    const observer = new ResizeObserver(() => place(true))
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [active])
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
   const pickLink = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -41,15 +82,21 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center">
+    <header
+      ref={headerRef}
+      data-hidden={shown ? undefined : ''}
+      className="site-header sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center"
+    >
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
         <a href="/#top" className="rounded-pill px-3 py-1.5 font-semibold">
           {monogram}
         </a>
         <nav
+          ref={navRef}
           aria-label="Sections"
-          className="hidden items-center gap-1 md:flex"
+          className="relative hidden items-center gap-1 md:flex"
         >
+          <span ref={dotRef} aria-hidden="true" className="nav-dot" />
           {items.map(({ id, href, label }) => (
             <a
               key={id}
@@ -70,6 +117,7 @@ export function SiteHeader({
           onClick={() => {
             closedByLinkPick.current = false
             dialogRef.current?.showModal()
+            setMenuOpen(true)
           }}
           className="rounded-pill px-3 py-1.5 md:hidden"
         >
@@ -81,6 +129,7 @@ export function SiteHeader({
         aria-label="Menu"
         className="menu-sheet"
         onClose={() => {
+          setMenuOpen(false)
           // Esc, Close and backdrop clicks return focus to the Menu button;
           // a picked link leaves it, since the page scrolls to the section.
           if (!closedByLinkPick.current) menuButtonRef.current?.focus()
@@ -90,8 +139,10 @@ export function SiteHeader({
           if (event.target === event.currentTarget) dialogRef.current?.close()
         }}
       >
-        {/* Same .glass surface; the refraction filter is already defined by the pill's Glass. */}
-        <div className="glass flex flex-col gap-1 p-3 text-body text-ink-strong">
+        <Glass
+          radius={GLASS.sheetRadius}
+          className="flex flex-col gap-1 p-3 text-body text-ink-strong"
+        >
           <button
             type="button"
             aria-label="Close menu"
@@ -112,7 +163,7 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
-        </div>
+        </Glass>
       </dialog>
     </header>
   )

@@ -15,7 +15,18 @@
   --blob-opacity: 0.6;
   --blob-hue: -5deg;
   --blob-saturate: 1.5;
+  --spill: #f07533;
   --grain-opacity: 0.12;
+
+  /* Band (D18): opacity, how far it runs past the container, edge fades */
+  --band-opacity: 0.5;
+  --band-overhang: 8rem;
+  --band-overhang-phone: 0.75rem;
+  --band-fade-x: 4rem;
+  --band-fade-x-phone: 0.75rem;
+  --band-fade-y: 5rem;
+  --band-top: 1.5rem;
+  --band-bottom: 6rem;
 
   /* Text */
   --ink-strong: #3b2a1e;
@@ -26,18 +37,14 @@
   --accent-decor: #d9822b;
   --rule: rgb(59 42 30 / 0.15);
 
-  /* Glass header (dark tone) */
+  /* Liquid glass: colours only; numeric settings live in components/glass/glass-settings.ts (D25) */
   --glass-light: #fff;
   --glass-mask: #000;
-  --glass-blur: 5.5px;
-  --glass-blur-fallback: 14px;
-  --glass-sat: 1.2;
-  --glass-bright: 1.06;
-  --glass-rim: 0.85;
-  --glass-tint-a: 0.25;
-  --glass-radius: 28px;
-  --glass-radius-squircle: 44px;
-  --glass-ring: 1.5px;
+  /* Contact item hover pill: the glass's colour, no refraction */
+  --contact-hover-tint: rgb(255 255 255 / 0.2);
+  --contact-hover-blur: 22px;
+  --contact-hover-sat: 2.3;
+  --contact-hover-bright: 0.87;
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
@@ -45,12 +52,15 @@
   --focus-ring-offset: 2px;
 
   /* Type */
-  --font-sans-stack:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --text-name: 3.75rem;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-weight-display: 500;
+  --tracking-display: -0.015em;
+  /* Name and project titles are set 1.1x their scale size (R11.2). */
+  --text-name: 4.125rem;
   --text-tagline: 1.25rem;
   --text-label: 0.875rem;
   --text-title: 1.125rem;
+  --text-project-title: 1.2375rem;
   --text-body: 1.125rem;
   --text-row: 1rem;
   --text-meta: 0.875rem;
@@ -66,15 +76,20 @@
   --space-scroll-offset: 6rem;
   --space-edge: 1rem;
   --space-menu-top: 5rem;
+  --header-hide-offset: calc(-100% - 2rem);
+  --duration-header-slide: 250ms;
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
   --size-reading: 65ch;
   --size-menu: 20rem;
+  --size-nav-dot: 4px;
+  --space-thought-sink: 4px;
   --radius-pill: 9999px;
 }
 
 @theme inline {
+  --color-spill: var(--spill);
   --color-bg-top: var(--bg-top);
   --color-bg-mid: var(--bg-mid);
   --color-bg-bottom: var(--bg-bottom);
@@ -101,25 +116,31 @@
   --saturate-blob: var(--blob-saturate);
   --opacity-grain: var(--grain-opacity);
 
-  --blur-glass: var(--glass-blur);
-  --blur-glass-fallback: var(--glass-blur-fallback);
-  --saturate-glass: var(--glass-sat);
-  --brightness-glass: var(--glass-bright);
-  --opacity-glass-rim: var(--glass-rim);
-  --opacity-glass-tint: var(--glass-tint-a);
-  --radius-glass: var(--glass-radius);
-  --radius-glass-squircle: var(--glass-radius-squircle);
-  --spacing-glass-ring: var(--glass-ring);
+  --opacity-band: var(--band-opacity);
+  --spacing-band-overhang: var(--band-overhang);
+  --spacing-band-overhang-phone: var(--band-overhang-phone);
+  --spacing-band-fade-x: var(--band-fade-x);
+  --spacing-band-fade-x-phone: var(--band-fade-x-phone);
+  --spacing-band-fade-y: var(--band-fade-y);
+  --spacing-band-top: var(--band-top);
+  --spacing-band-bottom: var(--band-bottom);
 
+  --color-contact-hover: var(--contact-hover-tint);
+  --blur-contact-hover: var(--contact-hover-blur);
+  --saturate-contact-hover: var(--contact-hover-sat);
+  --brightness-contact-hover: var(--contact-hover-bright);
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
 
-  --font-sans: var(--font-sans-stack);
+  --font-sans: var(--font-body);
+  --font-weight-display: var(--font-weight-display);
+  --tracking-display: var(--tracking-display);
   --text-name: var(--text-name);
   --text-tagline: var(--text-tagline);
   --text-label: var(--text-label);
   --text-title: var(--text-title);
+  --text-project-title: var(--text-project-title);
   --text-body: var(--text-body);
   --text-row: var(--text-row);
   --text-meta: var(--text-meta);
@@ -136,15 +157,19 @@
   --spacing-scroll-offset: var(--space-scroll-offset);
   --spacing-menu-top: var(--space-menu-top);
   --container-menu: var(--size-menu);
+  --spacing-nav-dot: var(--size-nav-dot);
+  --spacing-thought-sink: var(--space-thought-sink);
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
+  --translate-header-hide: var(--header-hide-offset);
+  --duration-header-slide-time: var(--duration-header-slide);
 }
 
-/* Fixed sand gradient, system sans (D15). */
+/* Fixed sand gradient, Newsreader (D15). */
 body {
   min-height: 100vh;
-  font-family: var(--font-sans-stack);
+  font-family: var(--font-body);
   color: var(--ink);
   background: linear-gradient(
       180deg,
