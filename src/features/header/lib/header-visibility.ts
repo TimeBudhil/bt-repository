@@ -22,3 +22,17 @@ export function headerShown({
 }: HeaderVisibilityInput): boolean {
   return menuOpen || focusInside || scrollY <= heroBottom || scrollY < prevY
 }
+
+/**
+ * Whether the pill appears with no slide: focus (or a Tab press on the way to
+ * it) must land on an on-screen element; scroll-driven shows keep the slide (R5.6).
+ */
+export function headerRevealInstant({
+  forced,
+  focusInside,
+}: {
+  forced: boolean
+  focusInside: boolean
+}): boolean {
+  return forced || focusInside
+}

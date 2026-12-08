@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { headerShown } from './header-visibility'
+import { headerRevealInstant, headerShown } from './header-visibility'
 
 const base = {
   scrollY: 100,
@@ -32,5 +32,18 @@ describe('headerShown', () => {
     expect(
       headerShown({ ...base, scrollY: 700, prevY: 650, focusInside: true }),
     ).toBe(true)
+  })
+})
+
+describe('headerRevealInstant', () => {
+  it('shows without a slide when focus or a Tab press brings the pill back', () => {
+    expect(headerRevealInstant({ forced: true, focusInside: false })).toBe(true)
+    expect(headerRevealInstant({ forced: false, focusInside: true })).toBe(true)
+  })
+
+  it('keeps the slide for scroll-driven shows', () => {
+    expect(headerRevealInstant({ forced: false, focusInside: false })).toBe(
+      false,
+    )
   })
 })

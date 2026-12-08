@@ -9,9 +9,9 @@
 **Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [ ] R13.3's criterion holds: scrolling from Projects to Thoughts slides the dot across instead of jumping
-- [ ] R13.5's criterion holds: a mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring
-- [ ] With reduced motion on, the dot moves without sliding and the row doesn't sink
+- [x] R13.5's criterion holds: a mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring
+- [x] With reduced motion on, the dot moves without sliding and the row doesn't sink
 - [x] The site header smoke test still passes, with `aria-current` on the active link
 - [x] `npm run check` passes
 
-_Unverified:_ the first three items (dot slides across, mouse press sink with no outline and Tab ring, reduced-motion behaviour) are visual and need a real browser; only the pure placement maths and render smoke tests ran, and no headless run was made.
+_Unverified:_ R13.3: headless check found the dot jumping (a new ResizeObserver per change placed it instantly); fixed in review fixes, needs the user's browser pass.

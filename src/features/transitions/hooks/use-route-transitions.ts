@@ -3,11 +3,15 @@ import { flushSync } from 'react-dom'
 import type { Location } from 'react-router-dom'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { focusAfter } from '@/features/transitions/lib/focus-after'
+import { whenPresent } from '@/features/transitions/lib/when-present'
 import { runReveal, runSpill } from '@/features/transitions/lib/run-transition'
 import {
   transitionKind,
   type TransitionKind,
 } from '@/features/transitions/lib/transition-kind'
+
+/** How long a cold thought page may take to mount before the reveal gives up. */
+const PAGE_WAIT_MS = 10_000
 
 /**
  * Returns the location to render. It follows `location`, except that going
@@ -22,7 +26,7 @@ export function useRouteTransitions(
 ): Location {
   const [shown, setShown] = useState(location)
   const busy = useRef(false)
-  const pendingOpen = useRef(false)
+  const pendingOpen = useRef<'reveal' | 'focus' | null>(null)
 
   useLayoutEffect(() => {
     if (shown.key === location.key) return
@@ -40,7 +44,7 @@ export function useRouteTransitions(
         })
       return
     }
-    pendingOpen.current = kind === 'open'
+    pendingOpen.current = kind === 'open' ? 'reveal' : null
     // Instant swap; the reduced-motion and 404 cases still move focus.
     setShown(location)
     if (kind === null) {
@@ -49,22 +53,42 @@ export function useRouteTransitions(
         location.pathname,
         isTransitionPath,
       )
-      if (instant) queueMicrotask(() => focusAfter(instant, document))
+      if (instant === 'open') pendingOpen.current = 'focus'
+      else if (instant) queueMicrotask(() => focusAfter(instant, document))
     }
   }, [location, shown, isTransitionPath])
 
   useEffect(() => {
-    if (!pendingOpen.current) return
-    pendingOpen.current = false
-    const page = document.querySelector<HTMLElement>('[data-page]')
-    if (!page) return
-    busy.current = true
-    void runReveal(page)
-      .catch(() => undefined)
-      .finally(() => {
+    const pending = pendingOpen.current
+    if (!pending) return
+    pendingOpen.current = null
+    // A cold first open lazy-loads the thought page, so it mounts after this
+    // effect: wait for it before revealing or focusing (R13.6, N2.5).
+    const waiting = whenPresent(
+      () => document.querySelector<HTMLElement>('[data-page]'),
+      (notify) => {
+        const observer = new MutationObserver(notify)
+        observer.observe(document.body, { childList: true, subtree: true })
+        return () => observer.disconnect()
+      },
+      PAGE_WAIT_MS,
+    )
+    void waiting.result.then(async (page) => {
+      if (!page) return
+      if (pending === 'focus') {
+        focusAfter('open', document)
+        return
+      }
+      busy.current = true
+      try {
+        await runReveal(page)
+      } catch {
+        // The page stays visible; only the effect is lost.
+      } finally {
         busy.current = false
         focusAfter('open', document)
-      })
+      }
+    })
   }, [shown])
 
   return shown

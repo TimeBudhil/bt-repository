@@ -81,6 +81,17 @@ export function bendMap(shape: Shape, glass: GlassSettings) {
   return {
     depthAt: (x: number, y: number) => at(x, y).f.depth,
     magnitude: (x: number, y: number) => at(x, y).m,
+    /**
+     * Where the bent backdrop shows: 1 over the strongest part of the bezel, easing to 0 at its
+     * inner edge, so the centre stays undistorted (R12.2).
+     */
+    edgeMask: (x: number, y: number) => {
+      const t = Math.min(
+        1,
+        Math.max(0, (at(x, y).f.depth / glass.bezel - 0.4) / 0.6),
+      )
+      return 1 - t * t * (3 - 2 * t)
+    },
     displacement: (x: number, y: number) => {
       const { f, m } = at(x, y)
       return { dx: -f.nx * m + 0, dy: -f.ny * m + 0 }

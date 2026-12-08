@@ -11,6 +11,29 @@ import { navDotPlacement } from '@/features/header/lib/nav-dot'
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }
 
+/** Moves the Nav dot under the active link; `instant` skips the glide. */
+function placeNavDot(nav: HTMLElement, dot: HTMLElement, instant: boolean) {
+  const link = nav.querySelector<HTMLElement>('a[aria-current]')
+  if (!link) {
+    dot.style.opacity = '0'
+    return
+  }
+  const { x, y } = navDotPlacement({
+    left: link.offsetLeft,
+    top: link.offsetTop,
+    width: link.offsetWidth,
+    height: link.offsetHeight,
+  })
+  const jump = instant || dot.style.opacity !== '1'
+  if (jump) dot.style.transition = 'none'
+  dot.style.translate = `${x}px ${y}px`
+  if (jump) {
+    void dot.offsetWidth
+    dot.style.transition = ''
+  }
+  dot.style.opacity = '1'
+}
+
 /**
  * The sticky glass pill: the monogram (BT) plus one link per nav item from 768px up; below
  * that, the monogram plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
@@ -28,43 +51,28 @@ export function SiteHeader({
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const shown = useHeaderVisibility(headerRef, menuOpen)
+  const { shown, instant } = useHeaderVisibility(headerRef, menuOpen)
   const closedByLinkPick = useRef(false)
   const navRef = useRef<HTMLElement>(null)
   const dotRef = useRef<HTMLSpanElement>(null)
 
   // Nav dot (D19): sits under the active link and glides there; the first
-  // placement is instant. Reduced motion removes the glide in CSS.
+  // placement and real resizes are instant. Reduced motion removes the glide in CSS.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const dot = dotRef.current
+    if (nav && dot) placeNavDot(nav, dot, false)
+  }, [active])
+  // One observer for the header's life: a new one per `active` would fire on
+  // observe() and cancel the glide with an instant placement.
   useLayoutEffect(() => {
     const nav = navRef.current
     const dot = dotRef.current
     if (!nav || !dot) return
-    const place = (instant: boolean) => {
-      const link = nav.querySelector<HTMLElement>('a[aria-current]')
-      if (!link) {
-        dot.style.opacity = '0'
-        return
-      }
-      const { x, y } = navDotPlacement({
-        left: link.offsetLeft,
-        top: link.offsetTop,
-        width: link.offsetWidth,
-        height: link.offsetHeight,
-      })
-      const jump = instant || dot.style.opacity !== '1'
-      if (jump) dot.style.transition = 'none'
-      dot.style.translate = `${x}px ${y}px`
-      if (jump) {
-        void dot.offsetWidth
-        dot.style.transition = ''
-      }
-      dot.style.opacity = '1'
-    }
-    place(false)
-    const observer = new ResizeObserver(() => place(true))
+    const observer = new ResizeObserver(() => placeNavDot(nav, dot, true))
     observer.observe(nav)
     return () => observer.disconnect()
-  }, [active])
+  }, [])
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
   const pickLink = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -85,6 +93,7 @@ export function SiteHeader({
     <header
       ref={headerRef}
       data-hidden={shown ? undefined : ''}
+      data-instant={instant ? '' : undefined}
       className="site-header sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center"
     >
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
