@@ -6,7 +6,7 @@
 
 **Covers:** R8.1, R8.4
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t06`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] Vitest: a blob's position loops (past the top it re-enters below), and sways and breathes within ±8%
 - [x] Vitest: the speed step rises to at most 9× on scrolling down, goes negative on scrolling up, and eases back to 1× with no scroll
