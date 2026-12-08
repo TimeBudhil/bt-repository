@@ -12,6 +12,7 @@
   --blob-sunset: #e8956b;
   --blob-sand: #f0cfa9;
   --blob-blur: 80px;
+  --spill: #f07533;
   --blob-opacity: 0.7;
   --grain-opacity: 0.12;
   /* Blob start positions (left, top) and sizes */
@@ -47,18 +48,9 @@
   --accent-decor: #d9822b;
   --rule: rgb(59 42 30 / 0.15);
 
-  /* Glass header (dark tone) */
+  /* Liquid glass: colours only; numeric settings live in components/glass/glass-settings.ts (D25) */
   --glass-light: #fff;
   --glass-mask: #000;
-  --glass-blur: 5.5px;
-  --glass-blur-fallback: 14px;
-  --glass-sat: 1.2;
-  --glass-bright: 1.06;
-  --glass-rim: 0.85;
-  --glass-tint-a: 0.25;
-  --glass-radius: 28px;
-  --glass-radius-squircle: 44px;
-  --glass-ring: 1.5px;
   /* Contact item hover pill: the glass's colour, no refraction */
   --contact-hover-tint: rgb(255 255 255 / 0.2);
   --contact-hover-blur: 22px;
@@ -102,10 +94,13 @@
   --size-tagline: 36rem;
   --size-reading: 65ch;
   --size-menu: 20rem;
+  --size-nav-dot: 4px;
+  --space-thought-sink: 4px;
   --radius-pill: 9999px;
 }
 
 @theme inline {
+  --color-spill: var(--spill);
   --color-bg-top: var(--bg-top);
   --color-bg-mid: var(--bg-mid);
   --color-bg-bottom: var(--bg-bottom);
@@ -155,17 +150,6 @@
   --blur-contact-hover: var(--contact-hover-blur);
   --saturate-contact-hover: var(--contact-hover-sat);
   --brightness-contact-hover: var(--contact-hover-bright);
-
-  --blur-glass: var(--glass-blur);
-  --blur-glass-fallback: var(--glass-blur-fallback);
-  --saturate-glass: var(--glass-sat);
-  --brightness-glass: var(--glass-bright);
-  --opacity-glass-rim: var(--glass-rim);
-  --opacity-glass-tint: var(--glass-tint-a);
-  --radius-glass: var(--glass-radius);
-  --radius-glass-squircle: var(--glass-radius-squircle);
-  --spacing-glass-ring: var(--glass-ring);
-
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
@@ -194,6 +178,8 @@
   --spacing-scroll-offset: var(--space-scroll-offset);
   --spacing-menu-top: var(--space-menu-top);
   --container-menu: var(--size-menu);
+  --spacing-nav-dot: var(--size-nav-dot);
+  --spacing-thought-sink: var(--space-thought-sink);
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
