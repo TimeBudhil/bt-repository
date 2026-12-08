@@ -6,7 +6,7 @@
 
 **Covers:** R13.1, R13.2, R13.4, R13.7 [hover, Ripple, Click ring], N1.5 [hover, Ripple, Click ring]
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t08`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [ ] R13.1's criterion holds: hovering a thought link, a contact item and a project title shows the arrow move in within 300ms
 - [ ] R13.2's criterion holds: pressing a nav link and the Contact me button shows a Ripple from the pointer that stays inside the element
