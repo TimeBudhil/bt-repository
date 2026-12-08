@@ -6,7 +6,7 @@
 
 **Covers:** R13.3, R13.5, R13.7 [Nav dot, Thought sink], N1.5 [Nav dot, Thought sink]
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t09`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [ ] R13.3's criterion holds: scrolling from Projects to Thoughts slides the dot across instead of jumping
 - [ ] R13.5's criterion holds: a mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring
