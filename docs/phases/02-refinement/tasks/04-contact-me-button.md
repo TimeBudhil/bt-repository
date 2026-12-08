@@ -6,7 +6,7 @@
 
 **Covers:** R12.3
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t04`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] Vitest render: the Hero has a button named "Contact me"
 - [ ] R12.3's criterion holds: clicking it lands on Contact centred; under reduced motion the jump is instant
