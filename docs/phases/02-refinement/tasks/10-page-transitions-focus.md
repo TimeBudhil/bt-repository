@@ -9,11 +9,10 @@
 **Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] Vitest: the cover radius from the upper left reaches the viewport's far corner for a phone and a desktop size
-- [ ] R13.6's criterion holds: opening and leaving a thought shows both transitions, by link and by browser Back/Forward
+- [x] R13.6's criterion holds: opening and leaving a thought shows both transitions, by link and by browser Back/Forward
 - [x] Loading a thought URL directly, refreshing, and visiting `/nope` show no transition
 - [ ] Vitest render: after a thought opens its heading has focus; after going back the Thoughts section has focus (N2.5)
 - [x] With reduced motion on, pages swap instantly; R7.4 still holds (thought bodies in their own chunk)
 - [x] `npm run check` passes
 
-_Unverified:_ R13.6: headless check found no Circle reveal on the first (cold) open and a spill hole that didn't animate; fixed in review fixes, needs the user's browser pass.
-_Unverified:_ N2.5: on the cold first open focus stayed on body; fixed in review fixes, needs the user's browser pass. Warm opens and going back focused correctly. From the thought heading the next Tab leaves the page (nothing focusable follows in the article).
+_Unverified:_ N2.5 focus after open (cold and warm) and after going back: awaits the user's browser pass after the AN5 overlay rework.

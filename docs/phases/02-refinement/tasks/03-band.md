@@ -6,12 +6,10 @@
 
 **Covers:** R12.1
 
-**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
+**Status:** `✅` verified (branch `phase/02-refinement`)
 
 - [x] R12.1's criterion holds: at 1280px and 375px every line of text sits on the solid part of the Band
 - [x] A thought page and the 404 render with no Band
 - [x] The Band's opacity and fade sizes are tokens (D6)
 - [x] The Status line renders with no dot; the hero smoke test is updated and passes
-- [ ] No horizontal scroll at 360px (N3.2); `npm run check` passes
-
-_Unverified:_ N3.2: headless check found a 12px horizontal overflow at 360/375px; fixed in review fixes (`overflow-x: clip` on html), needs the user's browser pass. `npm run check` passes.
+- [x] No horizontal scroll at 360px (N3.2); `npm run check` passes
