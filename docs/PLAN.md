@@ -14,13 +14,6 @@ _Last updated: 2026-12-08_
 
 **Parallel:** none; 02 refines the finished site from 01, and 03 launches only after refinement (Budhil, 2026-12-07).
 
-## 02: Refinement
-
-- **Closes:** R5.6 header pill hides on scroll down, returns on scroll up; R8.4 tuned blob look; R11 Newsreader typography; R12 band, liquid glass and Contact me button; R13 micro-animations.
-- **Why here:** polishes the finished site from 01 before it goes public, from the prototype picks (D15, D18, D19, D20). Also rebuilds R6.5 (contact logo items) and R8.1 (updraft), reworded in place but listed under frozen 01.
-- **Done when:** on a manual pass with `npm run check` green, the main page reads in Newsreader on the band, the header pill and Contact me are liquid glass, contact shows three logo items, blobs rise in the updraft, the D19 animations play and all stop under reduced motion, and the header hides on scroll down and returns on scroll up.
-- **Phase doc:** [phases/02-refinement/phase.md](phases/02-refinement/phase.md) · [10 tasks](phases/02-refinement/tasks/)
-
 ## 03: Domain and Vercel launch
 
 - **Closes:** R9.3 Vercel production and preview deploys; R9.4 www.budhilthijm.com via Route 53 with apex and http redirects; R9.5 SPA rewrite for deep links on refresh.
