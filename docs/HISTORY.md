@@ -44,3 +44,21 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **Decisions:** D1, D2, D3, D4, D5, D6, D8, D9, D10, D11, D12, D13, D14, D15
 - **Notable choices:** About section is labelled "Who I am" (user decision); docs updated to match; Header monogram derives from the profile name's initials (profileMonogram), not a hard-coded BT; Every :root token is mapped into @theme and a tokens test enforces it; Tailwind's numeric spacing scale is token-backed via --spacing: var(--space-unit); Colour and raw-length scans guard the tokens; glass-filter displacement-map values are an explained exemption (an SVG data URL can't read CSS variables); ESLint rejects any ../ or ./sub/ relative import; cross-folder imports use @/; Active-section observer re-runs after client navigation by keying SiteHeader on the pathname; Skip link is hidden with opacity until focused, because iOS Safari draws page content under the status bar once scrolled; Left open after review (judgement smells): two header-clearing tokens (--space-header-clear 7rem, --space-scroll-offset 6rem) with no stated difference; calc(100% - 2 * --space-edge) repeated in base.css and site-header; getFeaturedProjects breaks the parseX/getX pairing; ProfileSummary retypes profile fields; blob names matched to paths by index; check-content getters called by string name; lint-rules test recomputes root
 - **Branch:** phase/01-local-deployment
+
+## 2026-12-07: Refinement scope, dark theme and header hide (R10, R5.6, N2.4, S1, S7, D6, D16, D17, O1, O2, O3, O4, O5)
+
+- **D16:** The light theme is the default; a header theme toggle switches to dark, remembered per visitor; the OS setting is ignored. No strong reason beyond keeping the current light default; it leaves room for an extensible default (different default pages) to expand on later. Rejected: follow the OS setting plus a toggle; OS setting only.
+- **D17:** Fonts, the dark palette, the content-block layout and micro-animations are picked by prototype rounds in `../prototypes` before their rows are written, the way A8 and M4 were picked. Rejected: writing prototype-round and build rows into phase 02 now with O-ids until each round picks.
+- **S1:** Moved to R10 (Dark theme): Budhil wants dark mode committed for the refinement phase.
+- **S1 old text:** **S1: Dusk theme**: a dark palette following C3's sky (`#4e3f7a` → `#d9877f`), added as one token block per R4.2. _Why stretch:_ not designed yet; the light theme is enough to launch.
+- **R10:** Added: R10.1 dark token block, R10.2 light by default, R10.3 header theme toggle, R10.4 choice remembered before first paint.
+- **R5.6:** Added: the header pill hides on scrolling down past the hero and reappears on scrolling up.
+- **N2.4:** Added: dark-theme text tokens pass AA on dark backgrounds.
+- **S7:** Added: interaction sounds, Stretch because Budhil wants them after the visual refinement.
+- **D6:** Reworded because dark mode moved into scope.
+- **D6 old text:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); dark mode is Stretch (S1).
+- **O1:** Reworded: the font pairing is now picked from a prototype round (D17), and may revise D15.
+- **O1 old text:** Headings in sans (A2) or serif (A7)? Default is sans: Budhil decides after seeing the built page; affects R4.1 type tokens only.
+- **O2:** Closed: PR #3 (content/personalization) replaced the placeholder bio, projects, endorsements and thoughts with real content.
+- **O2 old text:** Real bio, projects, endorsements and thoughts to replace the placeholder content from `../portfolio`: Budhil provides; blocks launch (R9.4), not the build.
+- **O3, O4, O5:** Opened: dark palette, content-block layout and micro-animations, each to be picked from a prototype round (D17).
