@@ -55,7 +55,7 @@ _Last updated: 2026-12-08_
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
 | R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
-| R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `⬜` |
+| R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `🟡` |
 
 ### R6: Sections `🟡`
 
@@ -80,10 +80,10 @@ _Last updated: 2026-12-08_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R8.1 | Ten blobs rise up the page in a loop (updraft, about 7.5–14s a lap), swaying and breathing ±8%; scrolling down speeds the rise (up to 9×), scrolling up runs it backwards; one `requestAnimationFrame` loop writes `transform`, with no React render per frame | Vitest covers the pure blob position function; React profiler shows 0 commits while scrolling | `⬜` |
+| R8.1 | Ten blobs rise up the page in a loop (updraft, about 7.5–14s a lap), swaying and breathing ±8%; scrolling down speeds the rise (up to 9×), scrolling up runs it backwards; one `requestAnimationFrame` loop writes `transform`, with no React render per frame | Vitest covers the pure blob position function; React profiler shows 0 commits while scrolling | `🟡` |
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
-| R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `⬜` |
+| R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `🟡` |
 
 ### R9: Build, CI and deploy `🟡`
 
@@ -120,16 +120,16 @@ _Last updated: 2026-12-08_
 | R12.3 | A "Contact me →" liquid-glass button under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; under reduced motion the jump is instant | `⬜` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `🟡` |
 
-### R13: Micro-animations `⬜`
+### R13: Micro-animations `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R13.1 | Hover on a thought or contact link slides in a `→` (opacity 0→1, −6px→0); the project `↗` nudges | Hovering each shows the arrow move in within 300ms | `⬜` |
 | R13.2 | Pressing a link or button starts a ripple from the press point, clipped to the element | Pressing a nav link and the Contact me button shows a ripple from the pointer that stays inside the element | `⬜` |
-| R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `⬜` |
+| R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `🟡` |
 | R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `⬜` |
-| R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `⬜` |
-| R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `⬜` |
+| R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `🟡` |
+| R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `🟡` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `⬜` |
 
 ## Stretch
@@ -178,7 +178,7 @@ _Last updated: 2026-12-08_
 | N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `✅` |
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
 | N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
-| N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `⬜` |
+| N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `🟡` |
 
 ### N3: Compatibility `✅`
 

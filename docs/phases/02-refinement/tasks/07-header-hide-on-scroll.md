@@ -6,7 +6,7 @@
 
 **Covers:** R5.6
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/02-refinement-t07`)
 
 - [ ] Vitest: above the Hero's bottom it stays shown; scrolling down past it hides; a 1px scroll up shows; with the menu open or focus inside it stays shown
 - [ ] R5.6's criterion holds in the browser on desktop and at 375px
