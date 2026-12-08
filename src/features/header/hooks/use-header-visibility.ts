@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
-import { headerShown } from '@/features/header/lib/header-visibility'
+import {
+  HERO_SELECTOR,
+  headerShown,
+} from '@/features/header/lib/header-visibility'
 
 /**
  * Whether the header pill is shown, from scrolling, the menu and focus (R5.6).
- * The Hero is the page's first `<main>` header; off the main page its bottom is 0.
+ * The Hero is found by `data-hero`; off the main page its bottom is 0.
  */
 export function useHeaderVisibility(
   headerRef: RefObject<HTMLElement | null>,
@@ -19,7 +22,7 @@ export function useHeaderVisibility(
     const onScroll = () => {
       const y = window.scrollY
       setForced(false)
-      const hero = document.querySelector('main > header')
+      const hero = document.querySelector(HERO_SELECTOR)
       const heroBottom = hero ? hero.getBoundingClientRect().bottom + y : 0
       setScroll({ y, prev, heroBottom })
       prev = y

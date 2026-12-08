@@ -3,7 +3,7 @@ import type { ProfileSummary } from '@/lib/profile-meta'
 /** Page hero: name, tagline and the current-focus status line. */
 export function Hero({ name, tagline, currentFocus }: ProfileSummary) {
   return (
-    <header className="mx-auto max-w-page px-gutter py-hero">
+    <header data-hero className="mx-auto max-w-page px-gutter py-hero">
       <h1 className="text-name font-display tracking-display text-ink-strong">
         {name}
       </h1>
