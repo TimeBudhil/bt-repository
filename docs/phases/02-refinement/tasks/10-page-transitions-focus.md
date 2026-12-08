@@ -6,7 +6,7 @@
 
 **Covers:** R13.6, N2.5, R13.7 [page transitions], N1.5 [page transitions]
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t10`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] Vitest: the cover radius from the upper left reaches the viewport's far corner for a phone and a desktop size
 - [ ] R13.6's criterion holds: opening and leaving a thought shows both transitions, by link and by browser Back/Forward
