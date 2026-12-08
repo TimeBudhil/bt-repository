@@ -1,9 +1,10 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '@/features/header/hooks/use-active-section'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
+import { navDotPlacement } from '@/features/header/lib/nav-dot'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }
@@ -24,6 +25,41 @@ export function SiteHeader({
   const dialogRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closedByLinkPick = useRef(false)
+  const navRef = useRef<HTMLElement>(null)
+  const dotRef = useRef<HTMLSpanElement>(null)
+
+  // Nav dot (D19): sits under the active link and glides there; the first
+  // placement is instant. Reduced motion removes the glide in CSS.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const dot = dotRef.current
+    if (!nav || !dot) return
+    const place = (instant: boolean) => {
+      const link = nav.querySelector<HTMLElement>('a[aria-current]')
+      if (!link) {
+        dot.style.opacity = '0'
+        return
+      }
+      const { x, y } = navDotPlacement({
+        left: link.offsetLeft,
+        top: link.offsetTop,
+        width: link.offsetWidth,
+        height: link.offsetHeight,
+      })
+      const jump = instant || dot.style.opacity !== '1'
+      if (jump) dot.style.transition = 'none'
+      dot.style.translate = `${x}px ${y}px`
+      if (jump) {
+        void dot.offsetWidth
+        dot.style.transition = ''
+      }
+      dot.style.opacity = '1'
+    }
+    place(false)
+    const observer = new ResizeObserver(() => place(true))
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [active])
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
   const pickLink = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -47,9 +83,11 @@ export function SiteHeader({
           {monogram}
         </a>
         <nav
+          ref={navRef}
           aria-label="Sections"
-          className="hidden items-center gap-1 md:flex"
+          className="relative hidden items-center gap-1 md:flex"
         >
+          <span ref={dotRef} aria-hidden="true" className="nav-dot" />
           {items.map(({ id, href, label }) => (
             <a
               key={id}

@@ -10,7 +10,7 @@ export function ThoughtsSection() {
       {getThoughtList().map(({ slug, title, date }) => (
         <li
           key={slug}
-          className="flex items-baseline justify-between gap-4 py-2"
+          className="thought-row flex items-baseline justify-between gap-4 py-2"
         >
           <Link
             to={thoughtHref(slug)}

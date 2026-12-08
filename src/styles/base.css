@@ -52,3 +52,56 @@ html {
     display: none;
   }
 }
+
+/* Nav dot (D19, R13.3): one dot under the active nav link; transform and opacity only. */
+.nav-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size-nav-dot);
+  height: var(--size-nav-dot);
+  border-radius: 50%;
+  background: var(--accent-decor);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 160ms ease-out;
+}
+
+/* Thought sink (D19, R13.5): a pressed row sinks 4px and shrinks, then springs back. */
+.thought-row {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.thought-row:active {
+  translate: 0 var(--space-thought-sink);
+  scale: 0.98;
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+}
+.thought-row a {
+  -webkit-tap-highlight-color: transparent;
+}
+/* A mouse click leaves no ring; keyboard focus keeps :focus-visible's. */
+.thought-row a:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Reduced motion (R13.7): the dot jumps, the row doesn't move. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-dot {
+    transition: none;
+  }
+  .thought-row,
+  .thought-row:active {
+    transition: none;
+    translate: none;
+    scale: none;
+  }
+}
