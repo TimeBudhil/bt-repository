@@ -37,18 +37,9 @@
   --accent-decor: #d9822b;
   --rule: rgb(59 42 30 / 0.15);
 
-  /* Glass header (dark tone) */
+  /* Liquid glass: colours only; numeric settings live in components/glass/glass-settings.ts (D25) */
   --glass-light: #fff;
   --glass-mask: #000;
-  --glass-blur: 5.5px;
-  --glass-blur-fallback: 14px;
-  --glass-sat: 1.2;
-  --glass-bright: 1.06;
-  --glass-rim: 0.85;
-  --glass-tint-a: 0.25;
-  --glass-radius: 28px;
-  --glass-radius-squircle: 44px;
-  --glass-ring: 1.5px;
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
@@ -121,16 +112,6 @@
   --spacing-blob-sand-x: var(--blob-sand-x);
   --spacing-blob-sand-y: var(--blob-sand-y);
   --spacing-blob-sand-size: var(--blob-sand-size);
-
-  --blur-glass: var(--glass-blur);
-  --blur-glass-fallback: var(--glass-blur-fallback);
-  --saturate-glass: var(--glass-sat);
-  --brightness-glass: var(--glass-bright);
-  --opacity-glass-rim: var(--glass-rim);
-  --opacity-glass-tint: var(--glass-tint-a);
-  --radius-glass: var(--glass-radius);
-  --radius-glass-squircle: var(--glass-radius-squircle);
-  --spacing-glass-ring: var(--glass-ring);
 
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
+import { GLASS } from '@/components/glass/glass-settings'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '@/features/header/hooks/use-active-section'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
@@ -90,8 +91,10 @@ export function SiteHeader({
           if (event.target === event.currentTarget) dialogRef.current?.close()
         }}
       >
-        {/* Same .glass surface; the refraction filter is already defined by the pill's Glass. */}
-        <div className="glass flex flex-col gap-1 p-3 text-body text-ink-strong">
+        <Glass
+          radius={GLASS.sheetRadius}
+          className="flex flex-col gap-1 p-3 text-body text-ink-strong"
+        >
           <button
             type="button"
             aria-label="Close menu"
@@ -112,7 +115,7 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
-        </div>
+        </Glass>
       </dialog>
     </header>
   )
