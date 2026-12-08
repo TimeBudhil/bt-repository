@@ -6,16 +6,16 @@ _Last updated: 2026-12-07_
 
 ## Next
 
-- **Phase 02: Refinement:** `⬜`, blocked by nothing (01 is `✅`). Closes R5.6, R10. See [PLAN.md § 02](PLAN.md#02-refinement).
-- **Next action:** run `to-phase-doc` on phase 02; it has no phase folder yet.
-- **After that:** phase 03 Domain and Vercel launch, once 02 is `✅`. No phases run in parallel.
+- **Phase 02: Refinement:** `⬜`, blocked by nothing (01 is `✅`); R10.1's values wait on O3. Closes R5.6, R10 (checks N2.4). See [PLAN.md § 02](PLAN.md#02-refinement).
+- **Next action:** prototyping first (D17). Build prototype rounds in `../prototypes` (the Vite app with the `?variant=` switcher) for the font pairing (O1), the dark-theme palette (O3), the content-block layout (O4) and micro-animations (O5). Budhil picks a winner from each; record the winners in [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md). Then run `grill-requirements` again to turn them into rows, then `to-plan` if the phases change, then `to-phase-doc` on 02. No phase doc yet (`phases/` doesn't exist).
+- **After that:** phase 03 Domain and Vercel launch (R9.3, R9.4, R9.5), unblocked once 02 is `✅`. Nothing runs in parallel.
 
 ## Open questions
 
-- [O3](REQUIREMENTS.md#open-questions): dark-theme palette; blocks R10.1's values.
-- [O1](REQUIREMENTS.md#open-questions): font pairing; its rows join phase 02 after a prototype round.
-- [O4](REQUIREMENTS.md#open-questions): content-block layout; its rows join phase 02 after a prototype round.
-- [O5](REQUIREMENTS.md#open-questions): micro-animations; its rows join phase 02 after a prototype round.
+- [O1](REQUIREMENTS.md#open-questions): font pairing, picked from a prototype round.
+- [O3](REQUIREMENTS.md#open-questions): dark-theme palette, picked from a prototype round; blocks R10.1's values.
+- [O4](REQUIREMENTS.md#open-questions): content-block layout, picked from a prototype round.
+- [O5](REQUIREMENTS.md#open-questions): micro-animations, picked from a prototype round.
 
 ## Read rules
 
@@ -47,4 +47,4 @@ Bump `_Last updated_` in each doc you change.
 | [PLAN.md](PLAN.md) | Ordered phases of R-ids with dependencies and status (≤ 150 lines) |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terms |
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None exist now (01 archived; 02 not started) |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 is archived, 02 and 03 have no phase doc yet |
