@@ -86,6 +86,27 @@
   --size-nav-dot: 4px;
   --space-thought-sink: 4px;
   --radius-pill: 9999px;
+
+  /* Micro-animations (D19, ported from AN5): transform and opacity only. */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-nudge: 200ms;
+  --nudge-link-x: 3px;
+  --nudge-link-y: -3px;
+  --nudge-arrow-from-x: -6px;
+  --nudge-arrow-gap: 0.4rem;
+  --nudge-contact-from-x: -4px;
+  --nudge-contact-from-y: 4px;
+  --nudge-contact-gap: 0.25rem;
+  --duration-ripple: 520ms;
+  --ease-ripple: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --ripple-opacity: 0.3;
+  --duration-ring: 620ms;
+  --ring-size: 64px;
+  --ring-border: 2px;
+  --ring-from-scale: 0.15;
+  --ring-from-opacity: 0.9;
+  --ring-colour: var(--accent-decor);
+  --z-click-ring: 9997;
 }
 
 @theme inline {
@@ -164,6 +185,25 @@
   --container-reading: var(--size-reading);
   --translate-header-hide: var(--header-hide-offset);
   --duration-header-slide-time: var(--duration-header-slide);
+  --ease-soft: var(--ease-out-soft);
+  --ease-ripple-curve: var(--ease-ripple);
+  --duration-nudge-time: var(--duration-nudge);
+  --duration-ripple-time: var(--duration-ripple);
+  --duration-ring-time: var(--duration-ring);
+  --spacing-nudge-link-x: var(--nudge-link-x);
+  --spacing-nudge-link-y: var(--nudge-link-y);
+  --spacing-nudge-arrow-from-x: var(--nudge-arrow-from-x);
+  --spacing-nudge-arrow-gap: var(--nudge-arrow-gap);
+  --spacing-nudge-contact-from-x: var(--nudge-contact-from-x);
+  --spacing-nudge-contact-from-y: var(--nudge-contact-from-y);
+  --spacing-nudge-contact-gap: var(--nudge-contact-gap);
+  --opacity-ripple: var(--ripple-opacity);
+  --opacity-ring-from: var(--ring-from-opacity);
+  --scale-ring-from: var(--ring-from-scale);
+  --spacing-ring-size: var(--ring-size);
+  --spacing-ring-border: var(--ring-border);
+  --color-ring: var(--ring-colour);
+  --z-index-click-ring: var(--z-click-ring);
 }
 
 /* Fixed sand gradient, Newsreader (D15). */

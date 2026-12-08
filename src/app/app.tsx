@@ -9,6 +9,7 @@ import {
 import { Band } from '@/components/band'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
+import { usePointerFeedback } from '@/features/feedback/hooks/use-pointer-feedback'
 import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
@@ -92,6 +93,7 @@ export function AppRoutes() {
 }
 
 export function App() {
+  usePointerFeedback()
   return (
     <BrowserRouter>
       <AppRoutes />
