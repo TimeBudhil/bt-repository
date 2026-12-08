@@ -61,12 +61,15 @@
   --focus-ring-offset: 2px;
 
   /* Type */
-  --font-sans-stack:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --text-name: 3.75rem;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-weight-display: 500;
+  --tracking-display: -0.015em;
+  /* Name and project titles are set 1.1x their scale size (R11.2). */
+  --text-name: 4.125rem;
   --text-tagline: 1.25rem;
   --text-label: 0.875rem;
   --text-title: 1.125rem;
+  --text-project-title: 1.2375rem;
   --text-body: 1.125rem;
   --text-row: 1rem;
   --text-meta: 0.875rem;
@@ -150,11 +153,14 @@
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
 
-  --font-sans: var(--font-sans-stack);
+  --font-sans: var(--font-body);
+  --font-weight-display: var(--font-weight-display);
+  --tracking-display: var(--tracking-display);
   --text-name: var(--text-name);
   --text-tagline: var(--text-tagline);
   --text-label: var(--text-label);
   --text-title: var(--text-title);
+  --text-project-title: var(--text-project-title);
   --text-body: var(--text-body);
   --text-row: var(--text-row);
   --text-meta: var(--text-meta);
@@ -180,10 +186,10 @@
   --duration-header-slide-time: var(--duration-header-slide);
 }
 
-/* Fixed sand gradient, system sans (D15). */
+/* Fixed sand gradient, Newsreader (D15). */
 body {
   min-height: 100vh;
-  font-family: var(--font-sans-stack);
+  font-family: var(--font-body);
   color: var(--ink);
   background: linear-gradient(
       180deg,

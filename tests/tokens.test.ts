@@ -137,7 +137,7 @@ describe('token file', () => {
   it('maps every token into @theme via var() so theme blocks recolour it (R4.2)', () => {
     const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
     expect(theme).toContain('--color-ink-strong: var(--ink-strong)')
-    expect(theme).toContain('--font-sans: var(--font-sans-stack)')
+    expect(theme).toContain('--font-sans: var(--font-body)')
     const literals = theme
       .split('\n')
       .filter((l) => l.includes('--color-') && !l.includes('var(--'))

@@ -104,12 +104,12 @@ _Last updated: 2026-12-08_
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 
-### R11: Typography `🟡`
+### R11: Typography `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `🟡` |
-| R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `🟡` |
+| R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `✅` |
+| R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
 
 ### R12: Band and glass `🟡`
 
@@ -167,7 +167,7 @@ _Last updated: 2026-12-08_
 | N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
 | N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `✅` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
-| N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `🟡` |
+| N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `✅` |
 | N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `⬜` |
 
 ### N2: Accessibility `🟡`
