@@ -11,7 +11,7 @@ export function ContactItems({ contact }: { contact: Contact }) {
           <a
             href={item.href}
             {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-            className="group text-ink-strong relative isolate -mx-3 flex items-center gap-3 rounded-2xl px-3 py-2"
+            className="contact-link group text-ink-strong relative isolate -mx-3 flex items-center gap-3 rounded-2xl px-3 py-2"
           >
             {/* Always composited; only opacity animates (N1.5, R12.4). */}
             <span

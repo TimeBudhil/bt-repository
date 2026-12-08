@@ -182,3 +182,100 @@ body {
     transition: none;
   }
 }
+
+/* Hover nudge (D19, R13.1, ported from AN5): a → slides in on thought and
+   contact links, the project ↗ nudges. Transform and opacity only. Under
+   reduced motion none of it applies: the old colour/underline hover stays. */
+@media (prefers-reduced-motion: no-preference) {
+  .thought-row a,
+  .project-link {
+    display: inline-block;
+  }
+  .thought-row a:hover {
+    text-decoration: none;
+  }
+  .project-link:hover {
+    color: var(--ink-strong);
+  }
+  .nudge-arrow {
+    display: inline-block;
+    transition: translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .project-link:hover .nudge-arrow {
+    translate: var(--nudge-link-x) var(--nudge-link-y);
+  }
+  .thought-row a::after,
+  .contact-link::after {
+    content: '→';
+    display: inline-block;
+    margin-left: var(--nudge-arrow-gap);
+    opacity: 0;
+    translate: var(--nudge-arrow-from-x) 0;
+    transition:
+      opacity var(--duration-nudge) ease-out,
+      translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .contact-link::after {
+    content: '↗';
+    margin-left: var(--nudge-contact-gap);
+    translate: var(--nudge-contact-from-x) var(--nudge-contact-from-y);
+  }
+  .thought-row a:is(:hover, :focus-visible)::after,
+  .contact-link:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Ripple and Click ring (D19, R13.2, R13.4): made by the app's pointer
+   listener, never rendered under reduced motion. */
+.ripple-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple-out var(--duration-ripple) var(--ease-ripple);
+}
+@keyframes ripple-out {
+  from {
+    scale: 0;
+    opacity: var(--ripple-opacity);
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+.click-ring {
+  position: fixed;
+  left: calc(var(--ring-x) - var(--ring-size) / 2);
+  top: calc(var(--ring-y) - var(--ring-size) / 2);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  box-sizing: border-box;
+  border: var(--ring-border) solid var(--ring-colour);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-click-ring);
+  opacity: 0;
+  animation: ring-out var(--duration-ring) var(--ease-out-soft);
+}
+@keyframes ring-out {
+  from {
+    scale: var(--ring-from-scale);
+    opacity: var(--ring-from-opacity);
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
