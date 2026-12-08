@@ -6,9 +6,10 @@ _Last updated: 2026-12-08_
 
 ## Next
 
-- **Phase 02: Refinement:** `🟡`, blocked by nothing (01 is `✅`). Closes R5.6, R8.4, R11, R12, R13. See [PLAN.md § 02](PLAN.md#02-refinement).
-- **Next action:** the user's browser pass on the rebuilt preview against prototype AN5 (`../prototypes`, `anim-page.tsx` + `d-dark/themed-page.tsx`): task [02](phases/02-refinement/tasks/02-shared-liquid-glass.md) (Chrome rim, resize animation, menu sheet), task [08](phases/02-refinement/tasks/08-hover-ripple-click-ring.md) (Click ring, 10s trace) and task [10](phases/02-refinement/tasks/10-page-transitions-focus.md) (focus after open/back). Then build task [04](phases/02-refinement/tasks/04-contact-me-button.md) (Contact me button) with implement-phase 02, and once every task is `✅`, its review and archive. Context: [phases/02-refinement/phase.md](phases/02-refinement/phase.md).
-- **After that:** phase 03 Domain and Vercel launch (blocked by 02). No phases run in parallel.
+- **Phase 03: Domain and AWS launch (Route 53, S3 + CloudFront):** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5. See [PLAN.md § 03](PLAN.md#03-domain-and-vercel-launch). No phase folder yet.
+- **Next action:** write the phase doc for phase 03 with to-phase-doc. Phase 03 is AWS only: the domain in AWS (Route 53) and hosting on AWS S3 + CloudFront, no Vercel. REQUIREMENTS and PLAN are being amended to match in a separate commit.
+- **After that:** to-tasks on phase 03, then implement-phase 03. No later phases are planned; no phases run in parallel.
+- **Ideas:** the user's own list, "Ideas to consider / tasks for me to do" in [REQUIREMENTS.md](REQUIREMENTS.md) (below Stretch): Discord server links, "connect with me" embedded in the profile, deep-link pages such as photos with descriptions for About / where I'm from. Not in scope until promoted with amend.
 
 ## Open questions
 
@@ -47,4 +48,4 @@ Bump `_Last updated_` in each doc you change.
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
 | [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Now: 02-refinement, 10 tasks: 01, 03, 05, 06, 07, 09 `✅`; 02, 08, 10 `🔵`; 04 `⬜`. 01 archived |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Now: none (01 and 02 archived; 03 has no folder yet) |
