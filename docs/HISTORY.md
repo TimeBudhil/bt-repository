@@ -144,3 +144,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 
 - **R12.1:** now: A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom. User's browser pass 2026-12-08: the Band should sit 20-50px closer to the text; picked 6rem (32px closer).
 - **R12.1 old text:** A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom
+
+## 2026-12-08: Amended R12.2 (R12.2)
+
+- **R12.2:** now: The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere, with the thin white rim highlight in every browser; when the window resizes, the pill eases to its new size and its glass follows (instant under reduced motion) | criterion: In Chrome the edge bends, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim; resizing the window animates the pill's size with no stretched or misaligned glass. User's browser pass 2026-12-08: the rim highlight was missing in Chrome (Safari looked better), and the nav pill should animate when the window resizes.
+- **R12.2 old text:** The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere | criterion: In Chrome the edge bends and the centre doesn't; in Safari and Firefox it renders blurred and readable

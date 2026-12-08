@@ -29,6 +29,8 @@ Rebuild the main page and thought pages in the picked look before launch. All te
 15. As a visitor, I want the header pill, the Glass sheet and the Contact me button in the same Liquid glass, so that the chrome feels like one material (R12.2, D25).
 16. As a Chrome visitor, I want the glass edges to bend the page behind them while the centre stays undistorted, so that it reads as real glass (R12.2).
 17. As a Safari or Firefox visitor, I want the glass blurred and readable even without the edge bend (R12.2, N3.3).
+17a. As any visitor, I want the thin white rim highlight on the glass in every browser, so that it reads as glass (R12.2).
+17b. As a desktop visitor resizing the window, I want the header pill to ease to its new size with its glass following, instantly under reduced motion (R12.2).
 18. As a recruiter, I want a "Contact me →" button right under the Status line, so that I can reach contact details in one click (R12.3).
 19. As a recruiter, I want Contact me to scroll smoothly so that Contact lands centred in view (R12.3).
 20. As a visitor with reduced motion, I want Contact me to jump instantly (R12.3, D9).
@@ -91,7 +93,7 @@ Rebuild the main page and thought pages in the picked look before launch. All te
   - **R11.1:** manual: the build output holds the woff2 files, the Network panel shows no font CDN request, and body and name compute to Newsreader.
   - **R11.2:** manual: computed weight, tracking and size on the name and a project title; italic on a quote.
   - **R12.1:** manual at 1280px and 375px: every line of text sits on the solid part of the Band. Thought pages have no Band.
-  - **R12.2:** pure: the bend map is zero in the centre and peaks within the 22px bezel. Manual: Chrome shows the edge bend; Safari and Firefox show readable blur.
+  - **R12.2:** pure: the bend map is zero in the centre and peaks within the 22px bezel. Manual: Chrome shows the edge bend and the white rim; Safari and Firefox show readable blur with the rim; resizing the window animates the pill's size with the glass following.
   - **R12.3:** render: the Hero has a "Contact me" button. Manual: clicking it centres Contact, instantly under reduced motion.
   - **R12.4:** manual: moving the mouse on and off a contact item repeatedly shows no flicker.
   - **R13.1–R13.6:** manual: each animation is checked against its row.

@@ -9,10 +9,9 @@
 **Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [x] Vitest: the bend map is zero at the centre and peaks inside the 22px bezel, for a pill-sized and a sheet-sized element
-- [ ] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it and the centre doesn't; in Safari and Firefox it renders blurred and readable
+- [ ] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim
 - [x] At 375px the Glass sheet opens in the same liquid glass and its links still work (R5.5)
-- [ ] Resizing the window redraws the map with no stretched or misaligned bend
+- [ ] Resizing the window animates the pill's size and its glass follows, with no stretched or misaligned bend; under reduced motion the size snaps
 - [x] Glass settings live as tokens or one settings object, not literals scattered in components (D6); `npm run check` passes
 
-_Unverified:_ R12.2: the edge bend was invisible (feComposite zeroed it at body 1); fixed in review fixes, needs the user's browser pass in Chrome, and Safari/Firefox blur (Playwright WebKit draws no backdrop blur; Firefox didn't launch).
-_Unverified:_ Resize redraw: passed a headless check with the bend patched in, but the bend fix changed the map; re-check in the user's browser pass.
+_Unverified:_ R12.2 after the AN5 port: the user's browser pass found no orange glow and readable glass in Safari and Firefox, but no white rim in Chrome; the rim fix and the resize animation (R12.2 amended 2026-12-08) await the user's next browser pass.
