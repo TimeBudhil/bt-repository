@@ -34,24 +34,14 @@ describe.each([
     expect(best.depth).toBeLessThan(GLASS.bezel)
   })
 
-  it('has an edge mask: full at the edge, gone by the bezel, so the bend shows only there', () => {
-    const edge = map.edgeMask(1, shape.h / 2)
-    expect(edge).toBe(1)
-    expect(map.edgeMask(shape.w / 2, shape.h / 2)).toBe(0)
-    for (let x = 0; x < shape.w; x += 3)
-      for (let y = 0; y < shape.h; y += 3) {
-        const d = map.depthAt(x, y)
-        if (d >= GLASS.bezel) expect(map.edgeMask(x, y)).toBe(0)
-        if (d >= 0 && d < GLASS.bezel * 0.4) expect(map.edgeMask(x, y)).toBe(1)
-        expect(map.edgeMask(x, y)).toBeGreaterThanOrEqual(0)
-        expect(map.edgeMask(x, y)).toBeLessThanOrEqual(1)
-      }
-  })
-
   it('is a pure function of size and settings', () => {
     expect(bendMap(shape, GLASS).magnitude(2, shape.h / 2)).toBe(
       at(2, shape.h / 2),
     )
+  })
+
+  it('has no tint-free edge mask: the map carries only the x and y shifts (port of the lab buildMaps)', () => {
+    expect('edgeMask' in map).toBe(false)
   })
 
   it('samples from further in: on the left edge the shift points right, with no vertical part', () => {

@@ -2,7 +2,7 @@ import { bendMap, outlinePath, type Shape } from './glass-map'
 import type { GlassSettings } from './glass-settings'
 
 export type GlassImages = {
-  /** Displacement map as an image URL: red = x shift, green = y shift, 128 = none; blue = edge mask. */
+  /** Displacement map as an image URL: red = x shift, green = y shift, 128 = none. */
   displacement: string
   /** White rim and bezel glow, alpha only. */
   rim: string
@@ -32,8 +32,7 @@ export function drawGlassImages(
       const { dx, dy } = map.displacement(px, py)
       disp.data[i] = 128 + dx * 127
       disp.data[i + 1] = 128 + dy * 127
-      // Blue is unused by the displacement; it carries the edge mask for the filter.
-      disp.data[i + 2] = map.edgeMask(px, py) * 255
+      disp.data[i + 2] = 128
       disp.data[i + 3] = 255
       const a = map.rim(px, py)
       if (a > 0) {
