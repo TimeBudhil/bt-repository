@@ -8,9 +8,11 @@
 
 **Status:** `🟡` in progress (branch `phase/02-refinement-t04`)
 
-- [ ] Vitest render: the Hero has a button named "Contact me"
+- [x] Vitest render: the Hero has a button named "Contact me"
 - [ ] R12.3's criterion holds: clicking it lands on Contact centred; under reduced motion the jump is instant
 - [ ] Pressing it shows a Ripple from the pointer that stays inside the button (R13.2, carried from task 08)
 - [ ] Hovering lifts it 2px; keyboard focus shows a visible ring and Enter activates it
 - [ ] In Chrome it shows the same liquid glass as the header pill; in Safari and Firefox it is blurred and readable
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
+
+_Unverified:_ the click-centres/instant-under-reduced-motion, Ripple inside the button, 2px hover lift, focus ring with Enter, and Chrome/Safari/Firefox glass items await the user's browser pass (Vitest covers only the scroll options and target, not a real click).

@@ -1,3 +1,4 @@
+import { ContactMeButton } from './contact-me-button'
 import type { ProfileSummary } from '@/lib/profile-meta'
 
 /** Page hero: name, tagline and the current-focus status line. */
@@ -11,6 +12,7 @@ export function Hero({ name, tagline, currentFocus }: ProfileSummary) {
       {currentFocus ? (
         <p className="mt-8 text-meta text-ink-soft">{currentFocus}</p>
       ) : null}
+      <ContactMeButton />
     </header>
   )
 }

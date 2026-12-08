@@ -38,3 +38,16 @@ describe('Hero', () => {
     expect(html).not.toContain('bg-accent-decor')
   })
 })
+
+describe('Hero Contact me button (R12.3)', () => {
+  it('has a button named "Contact me" in the shared glass, under the status line', () => {
+    const html = renderToStaticMarkup(<Hero {...base} currentFocus="Engines" />)
+    expect(html).toMatch(/<button[^>]*type="button"[^>]*>Contact me/)
+    expect(html.indexOf('Engines')).toBeLessThan(html.indexOf('Contact me'))
+    expect(html).toMatch(/<button[^>]*class="[^"]*text-ink-strong/)
+  })
+  it('still shows the button without a status line', () => {
+    const html = renderToStaticMarkup(<Hero {...base} currentFocus="" />)
+    expect(html).toContain('Contact me')
+  })
+})
