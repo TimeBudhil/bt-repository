@@ -1,6 +1,6 @@
 # 03: Band
 
-**What to build:** A shared Band component puts a `--bg-top` layer at 50% behind the main page's Hero and every section through Contact (D18). It runs 8rem past the container on md+ (0.75rem on phones) and fades over 4rem at the sides and 5rem at top and bottom. Thought pages and the 404 don't use it (D29). The Status line loses its accent dot (VISUAL-IDENTITY Components).
+**What to build:** A shared Band component puts a `--bg-top` layer at 50% behind the main page's Hero and every section through Contact (D18). It runs 6rem past the container on md+ (0.75rem on phones) and fades over 4rem at the sides and 5rem at top and bottom. Thought pages and the 404 don't use it (D29). The Status line loses its accent dot (VISUAL-IDENTITY Components).
 
 **Blocked by:** None (can start immediately)
 

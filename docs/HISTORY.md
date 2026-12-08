@@ -139,3 +139,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D27:** Transitions also on browser Back/Forward, so going back feels the same either way. Rejected: in-app links only.
 - **D28:** Inline SVG paths for the three logos: no dependency for three icons. Rejected: the `simple-icons` package.
 - **D29:** The band is main-page only, but built as its own shared component so it stays modular. Rejected: one band wrapping every page.
+
+## 2026-12-08: Amended R12.1 (R12.1)
+
+- **R12.1:** now: A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom. User's browser pass 2026-12-08: the Band should sit 20-50px closer to the text; picked 6rem (32px closer).
+- **R12.1 old text:** A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom
