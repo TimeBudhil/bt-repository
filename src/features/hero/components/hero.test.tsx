@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { HERO_SELECTOR } from '@/features/header/lib/header-visibility'
+import { HERO_SELECTOR } from '@/lib/hero-selector'
 import { Hero } from './hero'
 
 const base = { name: 'Ada Lovelace', tagline: 'Writes programs.' }

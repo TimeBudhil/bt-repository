@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
+import { HERO_SELECTOR } from '@/lib/hero-selector'
 import {
-  HERO_SELECTOR,
   headerRevealInstant,
   headerShown,
 } from '@/features/header/lib/header-visibility'
