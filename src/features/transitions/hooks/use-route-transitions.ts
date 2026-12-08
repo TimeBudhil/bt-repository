@@ -16,15 +16,18 @@ const PAGE_WAIT_MS = 10_000
 /**
  * Returns the location to render. It follows `location`, except that going
  * back from a thought keeps the old page on screen until the Terracotta spill
- * covers it (D23). Browser Back/Forward goes through the same path (D27).
+ * covers it, and opening one keeps the main page on screen (`underlay`) while
+ * the Circle reveal grows over it (D23). Browser Back/Forward goes through the same path (D27).
  * First load, refresh and the 404 never transition. Reduced motion swaps
  * instantly (R13.7). Focus moves after each transition (D26, N2.5).
  */
 export function useRouteTransitions(
   location: Location,
   isTransitionPath: (pathname: string) => boolean,
-): Location {
+): { location: Location; underlay: Location | null } {
   const [shown, setShown] = useState(location)
+  // The page being left stays rendered under a thought while it opens (AN5's overlay).
+  const [underlay, setUnderlay] = useState<Location | null>(null)
   const busy = useRef(false)
   const pendingOpen = useRef<'reveal' | 'focus' | null>(null)
 
@@ -45,6 +48,7 @@ export function useRouteTransitions(
       return
     }
     pendingOpen.current = kind === 'open' ? 'reveal' : null
+    setUnderlay(kind === 'open' ? shown : null)
     // Instant swap; the reduced-motion and 404 cases still move focus.
     setShown(location)
     if (kind === null) {
@@ -74,15 +78,25 @@ export function useRouteTransitions(
       PAGE_WAIT_MS,
     )
     void waiting.result.then(async (page) => {
-      if (!page) return
+      if (!page) {
+        setUnderlay(null)
+        return
+      }
       if (pending === 'focus') {
         focusAfter('open', document)
         return
       }
       busy.current = true
       try {
-        await runReveal(page)
+        // The reveal animates the overlay the page sits in; the page itself
+        // when there is none.
+        const overlay = page.closest<HTMLElement>('[data-overlay]') ?? page
+        await runReveal(overlay, () => {
+          flushSync(() => setUnderlay(null))
+          window.scrollTo({ top: 0, behavior: 'instant' })
+        })
       } catch {
+        setUnderlay(null)
         // The page stays visible; only the effect is lost.
       } finally {
         busy.current = false
@@ -91,5 +105,5 @@ export function useRouteTransitions(
     })
   }, [shown])
 
-  return shown
+  return { location: shown, underlay }
 }

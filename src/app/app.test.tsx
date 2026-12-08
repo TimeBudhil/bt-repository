@@ -103,7 +103,9 @@ describe('App', () => {
   })
 
   it('opens with a skip link that targets the main content', () => {
-    expect(html).toMatch(/^<a href="#main"[^>]*>Skip to content<\/a>/)
+    // First thing in the page, inside the overlay slot that stays empty off a transition.
+    expect(html).toMatch(/^<div><a href="#main"[^>]*>Skip to content<\/a>/)
+    expect(html).not.toContain('data-overlay')
     expect(html).toContain('<main id="main"')
   })
 

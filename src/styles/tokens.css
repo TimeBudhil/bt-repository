@@ -20,7 +20,7 @@
 
   /* Band (D18): opacity, how far it runs past the container, edge fades */
   --band-opacity: 0.5;
-  --band-overhang: 8rem;
+  --band-overhang: 6rem;
   --band-overhang-phone: 0.75rem;
   --band-fade-x: 4rem;
   --band-fade-x-phone: 0.75rem;
@@ -77,7 +77,7 @@
   --space-edge: 1rem;
   --space-menu-top: 5rem;
   --header-hide-offset: calc(-100% - 2rem);
-  --duration-header-slide: 250ms;
+  --duration-header-slide: 300ms;
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
@@ -107,6 +107,7 @@
   --ring-from-opacity: 0.9;
   --ring-colour: var(--accent-decor);
   --z-click-ring: 9997;
+  --z-overlay: 45;
 }
 
 @theme inline {
@@ -204,6 +205,7 @@
   --spacing-ring-border: var(--ring-border);
   --color-ring: var(--ring-colour);
   --z-index-click-ring: var(--z-click-ring);
+  --z-index-overlay: var(--z-overlay);
 }
 
 /* Fixed sand gradient, Newsreader (D15). */

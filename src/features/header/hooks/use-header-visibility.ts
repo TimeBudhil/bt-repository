@@ -1,69 +1,65 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { HERO_SELECTOR } from '@/lib/hero-selector'
-import {
-  headerRevealInstant,
-  headerShown,
-} from '@/features/header/lib/header-visibility'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
+import { nextHeaderHidden } from '@/features/header/lib/header-visibility'
 
 /**
- * Whether the header pill is shown, from scrolling, the menu and focus (R5.6).
- * The Hero is found by `data-hero`; off the main page its bottom is 0.
+ * Slides the header pill away on scrolling down past the Hero and back on any scroll up
+ * (R5.6), ported from the AN5 prototype's Header: a scroll listener plus `focusin`, the
+ * transform and transition written straight to the element. Mouse clicks leave focus on the
+ * link, so only keyboard focus (`:focus-visible`) keeps the pill on screen.
  */
 export function useHeaderVisibility(
   headerRef: RefObject<HTMLElement | null>,
   menuOpen: boolean,
-): { shown: boolean; instant: boolean } {
-  const [scroll, setScroll] = useState({ y: 0, prev: 0, heroBottom: 0 })
-  const [focusInside, setFocusInside] = useState(false)
-  const [forced, setForced] = useState(false)
+) {
+  const menuOpenRef = useRef(menuOpen)
+  const apply = useRef<(hidden: boolean) => void>(() => {})
 
   useEffect(() => {
-    let prev = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      setForced(false)
-      const hero = document.querySelector(HERO_SELECTOR)
-      const heroBottom = hero ? hero.getBoundingClientRect().bottom + y : 0
-      setScroll({ y, prev, heroBottom })
-      prev = y
-    }
-    // Tab moves focus after keydown, so showing here beats focus landing.
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Tab') setForced(true)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('keydown', onKeyDown, true)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('keydown', onKeyDown, true)
-    }
-  }, [])
+    menuOpenRef.current = menuOpen
+    if (menuOpen) apply.current(false)
+  }, [menuOpen])
 
   useEffect(() => {
     const el = headerRef.current
     if (!el) return
-    const onIn = () => setFocusInside(true)
-    const onOut = (event: FocusEvent) => {
-      if (!el.contains(event.relatedTarget as Node | null))
-        setFocusInside(false)
+    let hidden = false
+    let prevY = window.scrollY
+    apply.current = (next) => {
+      hidden = next
+      el.style.transition = prefersReducedMotion()
+        ? 'none'
+        : 'transform 300ms ease'
+      el.style.transform = next
+        ? 'translateY(var(--header-hide-offset))'
+        : 'none'
     }
-    el.addEventListener('focusin', onIn)
-    el.addEventListener('focusout', onOut)
+    const onScroll = () => {
+      const y = window.scrollY
+      const hero = document.querySelector<HTMLElement>(HERO_SELECTOR)
+      const active = document.activeElement
+      const focusInside =
+        !!active && el.contains(active) && active.matches(':focus-visible')
+      const next = nextHeaderHidden({
+        hidden,
+        scrollY: y,
+        prevY,
+        heroBottom: hero ? hero.getBoundingClientRect().bottom + y : null,
+        viewportHeight: window.innerHeight,
+        menuOpen: menuOpenRef.current,
+        focusInside,
+      })
+      if (next !== hidden) apply.current(next)
+      prevY = y
+    }
+    const onFocusIn = () => apply.current(false)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('focusin', onFocusIn)
     return () => {
-      el.removeEventListener('focusin', onIn)
-      el.removeEventListener('focusout', onOut)
+      window.removeEventListener('scroll', onScroll)
+      el.removeEventListener('focusin', onFocusIn)
     }
   }, [headerRef])
-
-  const shown =
-    forced ||
-    headerShown({
-      scrollY: scroll.y,
-      prevY: scroll.prev,
-      heroBottom: scroll.heroBottom,
-      menuOpen,
-      focusInside,
-    })
-  return { shown, instant: headerRevealInstant({ forced, focusInside }) }
 }

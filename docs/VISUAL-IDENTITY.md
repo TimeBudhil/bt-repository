@@ -115,7 +115,7 @@ Blobs 5–10 reuse the four colours in turn. They move in the **updraft** patter
 
 - Container `max-width: 56rem` (Tailwind `max-w-4xl`), 24px side gutter.
 - **Band (D18, K4):** a `--bg-top` layer at **50% opacity** behind the whole column, from just above
-  the hero to below Contact. It runs 8rem past the container on each side (md+; 0.75rem on phones)
+  the hero to below Contact. It runs 6rem past the container on each side (md+; 0.75rem on phones)
   and fades over 4rem at the sides and 5rem at the top and bottom, so every line of text sits on the
   solid part.
 - Each section is a two-column grid, `180px | 1fr`, with a 48px gap and 56px vertical

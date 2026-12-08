@@ -5,19 +5,36 @@ const ORIGIN = { x: 0, y: 0 }
 const EASE_REVEAL = 'cubic-bezier(0.5, 0, 0.2, 1)'
 const EASE_SPILL = 'cubic-bezier(0.55, 0, 0.3, 1)'
 const REVEAL_MS = 560
+/** AN5's circle-tl timing; `both` also holds the end until the overlay is dropped. */
+export const REVEAL_TIMING = {
+  duration: REVEAL_MS,
+  easing: EASE_REVEAL,
+  fill: 'both',
+} as const
 const COVER_MS = 280
 const OPEN_MS = 360
 
 const viewport = () => ({ width: innerWidth, height: innerHeight })
 const circle = (r: number) => `circle(${r}px at 0 0)`
 
-/** Circle reveal: the page grows from the upper left (D23). Resolves when done. */
-export async function runReveal(page: HTMLElement) {
+/**
+ * Circle reveal, ported from AN5's ThoughtPage: the page grows from the upper left as a
+ * clip-path circle over 560ms, held at the start (`fill: 'backwards'`) until it begins.
+ * `done` runs the moment it finishes, before the animation is cancelled, so the caller
+ * can drop the overlay with no frame of the old state in between (D23).
+ */
+export async function runReveal(page: HTMLElement, done: () => void) {
   const r = coverRadius(ORIGIN, viewport())
-  await page.animate([{ clipPath: circle(0) }, { clipPath: circle(r) }], {
-    duration: REVEAL_MS,
-    easing: EASE_REVEAL,
-  }).finished
+  const animation = page.animate(
+    [{ clipPath: circle(0) }, { clipPath: circle(r) }],
+    REVEAL_TIMING,
+  )
+  try {
+    await animation.finished
+    done()
+  } finally {
+    animation.cancel()
+  }
 }
 
 /**

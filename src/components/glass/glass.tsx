@@ -24,7 +24,7 @@ function supportsRefraction() {
 const mixWhite = (share: number) =>
   `color-mix(in srgb, var(--glass-light) ${share * 100}%, transparent)`
 
-/** The SVG filter for one element: bend, blur, saturate, then the body colour. */
+/** The SVG filter for one element: bend, blur, saturate, brightness, then the body colour (lab port). */
 function GlassFilter({
   id,
   w,
@@ -71,59 +71,45 @@ function GlassFilter({
           in="blurred"
           type="saturate"
           values={String(g.saturate)}
-          result="glass"
+          result="sat"
         />
-        <feGaussianBlur
-          in="SourceGraphic"
-          stdDeviation={g.bodyBlur}
-          edgeMode="duplicate"
-          result="wide"
-        />
-        <feColorMatrix
-          in="wide"
-          type="saturate"
-          values={String(g.bodySat)}
-          result="wideSat"
-        />
-        <feComponentTransfer in="wideSat" result="bodyColour">
-          <feFuncR type="linear" slope={g.bodyLift} />
-          <feFuncG type="linear" slope={g.bodyLift} />
-          <feFuncB type="linear" slope={g.bodyLift} />
+        <feComponentTransfer in="sat" result="glass">
+          <feFuncR type="linear" slope={g.brightness} />
+          <feFuncG type="linear" slope={g.brightness} />
+          <feFuncB type="linear" slope={g.brightness} />
         </feComponentTransfer>
-        {/* Edge mask: blue of the map into alpha. The bent glass shows only at the edges and
-            the body colour fills the rest, so the bend is seen and the centre is undistorted. */}
-        <feColorMatrix
-          in="map"
-          type="matrix"
-          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0"
-          result="edge"
-        />
-        <feComposite in="glass" in2="edge" operator="in" result="glassEdge" />
-        <feComposite
-          in="bodyColour"
-          in2="edge"
-          operator="out"
-          result="bodyCentre"
-        />
-        <feComposite
-          in="glassEdge"
-          in2="bodyCentre"
-          operator="arithmetic"
-          k1="0"
-          k2="1"
-          k3="1"
-          k4="0"
-          result="bodyEdge"
-        />
-        <feComposite
-          in="glass"
-          in2="bodyEdge"
-          operator="arithmetic"
-          k1="0"
-          k2={1 - g.body}
-          k3={g.body}
-          k4="0"
-        />
+        {g.body > 0 && (
+          <>
+            {/* Body colour: a very blurred, boosted copy of what is behind, so the glass has a
+                colour of its own over a flat background. */}
+            <feGaussianBlur
+              in="SourceGraphic"
+              stdDeviation={g.bodyBlur}
+              edgeMode="duplicate"
+              result="wide"
+            />
+            <feColorMatrix
+              in="wide"
+              type="saturate"
+              values={String(g.bodySat)}
+              result="wideSat"
+            />
+            <feComponentTransfer in="wideSat" result="bodyCol">
+              <feFuncR type="linear" slope={g.bodyLift} />
+              <feFuncG type="linear" slope={g.bodyLift} />
+              <feFuncB type="linear" slope={g.bodyLift} />
+            </feComponentTransfer>
+            <feComposite
+              in="glass"
+              in2="bodyCol"
+              operator="arithmetic"
+              k1="0"
+              k2={1 - g.body}
+              k3={g.body}
+              k4="0"
+            />
+          </>
+        )}
       </filter>
     </svg>
   )
