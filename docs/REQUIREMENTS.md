@@ -1,6 +1,6 @@
 # bt-portfolio: Requirements
 
-_Last updated: 2026-12-07_
+_Last updated: 2026-12-08_
 
 ## Summary
 
@@ -57,7 +57,7 @@ _Last updated: 2026-12-07_
 | R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `⬜` |
 
-### R6: Sections `✅`
+### R6: Sections `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -65,7 +65,7 @@ _Last updated: 2026-12-07_
 | R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `✅` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
-| R6.5 | Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `✅` |
+| R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `⬜` |
 
 ### R7: Routing `✅`
 
@@ -76,13 +76,14 @@ _Last updated: 2026-12-07_
 | R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `✅` |
 | R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `✅` |
 
-### R8: Background motion `✅`
+### R8: Background motion `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R8.1 | Four blobs float and travel with scroll (M4), driven by one `requestAnimationFrame` loop writing `transform`, with no React render per frame | Vitest covers the pure `blobPosition(t, p)`; React profiler shows 0 commits while scrolling | `✅` |
+| R8.1 | Ten blobs rise up the page in a loop (updraft, about 7.5–14s a lap), swaying and breathing ±8%; scrolling down speeds the rise (up to 9×), scrolling up runs it backwards; one `requestAnimationFrame` loop writes `transform`, with no React render per frame | Vitest covers the pure blob position function; React profiler shows 0 commits while scrolling | `⬜` |
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
+| R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `⬜` |
 
 ### R9: Build, CI and deploy `🟡`
 
@@ -103,6 +104,34 @@ _Last updated: 2026-12-07_
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 
+### R11: Typography `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `⬜` |
+| R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `⬜` |
+
+### R12: Band and glass `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `⬜` |
+| R12.2 | The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere | In Chrome the edge bends and the centre doesn't; in Safari and Firefox it renders blurred and readable | `⬜` |
+| R12.3 | A "Contact me →" liquid-glass button under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; under reduced motion the jump is instant | `⬜` |
+| R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `⬜` |
+
+### R13: Micro-animations `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R13.1 | Hover on a thought or contact link slides in a `→` (opacity 0→1, −6px→0); the project `↗` nudges | Hovering each shows the arrow move in within 300ms | `⬜` |
+| R13.2 | Pressing a link or button starts a ripple from the press point, clipped to the element | Pressing a nav link and the Contact me button shows a ripple from the pointer that stays inside the element | `⬜` |
+| R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `⬜` |
+| R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `⬜` |
+| R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `⬜` |
+| R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `⬜` |
+| R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `⬜` |
+
 ## Stretch
 
 - **S1: Dusk theme**: _Retired 2026-12-07: moved to R10._
@@ -117,13 +146,15 @@ _Last updated: 2026-12-07_
 - **S10: Theme toggle**: A keyboard-operable header toggle switches light and dark and exposes its state with `aria-pressed`. _Why stretch:_ dark mode was put off from phase 02.
 - **S11: Remembered theme**: The visitor's theme choice is remembered and applied before first paint, with no flash. _Why stretch:_ dark mode was put off from phase 02.
 - **S12: Dark-theme contrast**: Every dark-theme text token passes WCAG AA (4.5:1) on every dark background tone. _Why stretch:_ dark mode was put off from phase 02.
+- **S13: Click animation toggle**: The visitor can switch between click-anywhere animations (ring, sparkle, confetti, splash, stars, off). _Why stretch:_ Budhil added it after the O5 round; the site ships with ring (D19).
+- **S14: Hidden achievements and easter eggs**: Hidden achievements and easter eggs a visitor can discover on the site. _Why stretch:_ Budhil added it after the O5 round as a later extra; not needed to launch.
 
 ## Out-of-Scope
 
 - **X1: Browser tests (Playwright/axe)**: Vitest only (D5); accessibility and visuals are checked by hand with Lighthouse.
 - **X2: Headless CMS**: content lives in the repo (D4).
 - **X3: Overview/splash page and project archive route**: the site is one main page plus thought pages (D3).
-- **X4: Project images or cards**: the visual identity is plain text only; glass is reserved for the header.
+- **X4: Project images or cards**: the visual identity is plain text on the band; glass is reserved for the header pill and the Contact me button.
 - **X5: Contact form**: contact is links only, so there is no backend or spam handling.
 - **X6: Multiple languages**: English only; the audience reads English.
 
@@ -136,6 +167,8 @@ _Last updated: 2026-12-07_
 | N1.1 | Main page loads fast on phones | Lighthouse mobile Performance ≥ 95 and LCP < 2.5s on production | `⬜` |
 | N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `✅` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
+| N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `⬜` |
+| N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `⬜` |
 
 ### N2: Accessibility `🟡`
 
@@ -145,6 +178,7 @@ _Last updated: 2026-12-07_
 | N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `✅` |
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
 | N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
+| N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `⬜` |
 
 ### N3: Compatibility `✅`
 
@@ -191,13 +225,22 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
-- **D15:** Typography uses the system sans stack; no webfont.
+- **D15:** Typography is Newsreader, self-hosted, for all text; fallback `Georgia, serif`.
 - **D16:** The light theme is the default; a header theme toggle switches to dark and is remembered per visitor; the OS colour-scheme setting is ignored.
 - **D17:** Fonts, the content-block layout and micro-animations (and the dark palette, if S8 is promoted) are picked by prototype rounds in `../prototypes` before their requirement rows are written.
+- **D18:** Content-block layout (O4) is K4: the rail layout on a solid sand band (`--bg-top` at 50% opacity, edges faded outside the text) that holds all text from the hero to Contact; blobs show only in the margins. Liquid glass stays on the header pill and the Contact me button only (tint white 0.2, body colour 1, blur 4px). Contact me scrolls to the Contact section. Contact links hover with the glass's colour (blurred, boosted backdrop plus white at the tint strength), fading in over 200ms.
+- **D19:** Micro-animations (O5): hover nudges an arrow on thought and contact links; links and buttons get a ripple on press; sections don't animate in; the active nav item has a dot that slides between items; a thin ring expands and fades wherever the visitor clicks; pressing a thought row sinks it 4px and scales it to 0.98; opening a thought reveals it in a circle growing from the upper left, and going back spills terracotta `#f07533` from the upper left, then reveals home. Thought titles show no leftover highlight after a click. Under reduced motion everything is off or instant except colour fades.
+- **D20:** Background motion is the updraft: 10 blobs at 50% size rise up the page and loop, scroll down speeds them, scroll up reverses them; it replaces M4's float and scroll travel.
+- **D21:** Merge mode: by hand
+- **D22:** Phase 02 tests run at pure-function seams (updraft step, header show/hide rule, glass bend map, transition cover radius) plus render smoke tests (contact items, Contact me button, focus after a page transition, font preload tag); looks and motion are checked by a manual pass.
+- **D23:** The circle reveal and terracotta spill use the Web Animations API (`clip-path` via `element.animate()`), ported from the AN5 prototype.
+- **D24:** Newsreader's Latin variable woff2 files (roman and italic) are committed under `public/` at a fixed path and preloaded from `index.html`.
+- **D25:** One shared liquid-glass component serves the header pill, the mobile glass sheet and the Contact me button.
+- **D26:** Going back from a thought moves keyboard focus to the Thoughts section; opening a thought moves it to the thought's heading.
+- **D27:** Page transitions play on in-app navigation and browser Back/Forward between the main page and a thought; not on first load, refresh or the 404.
+- **D28:** Contact logos are inline Simple Icons SVG paths in the contact feature, coloured by `--ink-strong`; no icon dependency.
+- **D29:** The band is a shared component used on the main page only; thought pages and the 404 have no band.
 
 ## Open Questions
 
-- **O1:** Which font pairing: system sans, a serif for headings (A7) or a webfont? Budhil picks from a prototype round (D17); may revise D15 and the R4.1 type tokens.
 - **O3:** Dark-theme palette: deferred with dark mode (S8–S12). Prototype rounds 5–7 in `../prototypes` got as far as G2 (campfire under twilight), with fireflies (H5) as an option; no pick was made. No longer blocks phase 02.
-- **O4:** Content-block layout: main text on a solid block with glass to the side, or another variation? Budhil picks from a prototype round (D17); may revise VISUAL-IDENTITY's glass-only-in-header rule and X4.
-- **O5:** Which micro-animations (hover and press feedback, section reveal, header indicator, page transitions)? Budhil picks from a prototype round (D17).
