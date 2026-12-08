@@ -3,6 +3,7 @@ import { viewports } from '@/../tests/fixtures/viewports'
 import { coverRadius } from './cover-radius'
 import { focusAfter } from './focus-after'
 import { holeClipPath } from './hole-path'
+import { REVEAL_TIMING } from './run-transition'
 import { whenPresent } from './when-present'
 import { transitionKind } from './transition-kind'
 
@@ -127,5 +128,12 @@ describe('whenPresent (R13.6, N2.5)', () => {
     )
     cancelled.cancel()
     expect(await cancelled.result).toBeNull()
+  })
+})
+
+describe('Circle reveal timing (R13.6, ported from AN5 circle-tl)', () => {
+  it('runs 560ms on cubic-bezier(0.5, 0, 0.2, 1)', () => {
+    expect(REVEAL_TIMING.duration).toBe(560)
+    expect(REVEAL_TIMING.easing).toBe('cubic-bezier(0.5, 0, 0.2, 1)')
   })
 })

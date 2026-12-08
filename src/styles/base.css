@@ -152,6 +152,19 @@ body {
   }
 }
 
+/* Circle reveal (D23, ported from AN5): a thought opens in a fixed overlay over the main
+   page, which stays rendered beneath it; the reveal animates this clip-path. Until the
+   reveal starts the overlay is clipped to nothing, so the main page shows. */
+[data-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: circle(0 at 0 0);
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-mid));
+}
+
 /* Newsreader, self-hosted (D15, D24): variable roman and italic, opsz and wght. */
 @font-face {
   font-family: 'Newsreader';

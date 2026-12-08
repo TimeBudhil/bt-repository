@@ -73,9 +73,12 @@ function isTransitionPath(pathname: string) {
 
 /** The route table (D3): the main page, a thought page and a 404. */
 export function AppRoutes() {
-  const location = useRouteTransitions(useLocation(), isTransitionPath)
-  return (
-    <Routes location={location}>
+  const { location, underlay } = useRouteTransitions(
+    useLocation(),
+    isTransitionPath,
+  )
+  const routes = (at: typeof location) => (
+    <Routes location={at}>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route
@@ -89,6 +92,15 @@ export function AppRoutes() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+  )
+  // While a thought opens, the main page stays rendered beneath it and the thought
+  // sits in a fixed overlay the Circle reveal grows over (AN5). The overlay div is
+  // always present, so the page does not remount when the overlay is dropped.
+  return (
+    <>
+      {underlay ? <div inert>{routes(underlay)}</div> : null}
+      <div data-overlay={underlay ? '' : undefined}>{routes(location)}</div>
+    </>
   )
 }
 

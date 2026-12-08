@@ -107,6 +107,7 @@
   --ring-from-opacity: 0.9;
   --ring-colour: var(--accent-decor);
   --z-click-ring: 9997;
+  --z-overlay: 45;
 }
 
 @theme inline {
@@ -204,6 +205,7 @@
   --spacing-ring-border: var(--ring-border);
   --color-ring: var(--ring-colour);
   --z-index-click-ring: var(--z-click-ring);
+  --z-index-overlay: var(--z-overlay);
 }
 
 /* Fixed sand gradient, Newsreader (D15). */
