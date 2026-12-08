@@ -78,6 +78,8 @@
   --space-menu-top: 5rem;
   --header-hide-offset: calc(-100% - 2rem);
   --duration-header-slide: 300ms;
+  --duration-glass-resize: 280ms;
+  --size-glass-max: calc(100vw - 2 * var(--space-edge));
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
@@ -186,6 +188,8 @@
   --container-reading: var(--size-reading);
   --translate-header-hide: var(--header-hide-offset);
   --duration-header-slide-time: var(--duration-header-slide);
+  --duration-glass-resize-time: var(--duration-glass-resize);
+  --container-glass-max: var(--size-glass-max);
   --ease-soft: var(--ease-out-soft);
   --ease-ripple-curve: var(--ease-ripple);
   --duration-nudge-time: var(--duration-nudge);
