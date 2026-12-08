@@ -1,0 +1,42 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { ContactItems } from './contact-section'
+
+const contact = {
+  email: 'jane@example.com',
+  linkedin: 'https://www.linkedin.com/in/jane',
+  github: undefined,
+}
+
+describe('ContactItems', () => {
+  it('renders three items from full content, each with a logo, name and handle', () => {
+    const html = renderToStaticMarkup(
+      <ContactItems
+        contact={{ ...contact, github: 'https://github.com/jane' }}
+      />,
+    )
+    expect(html.match(/<svg/g)).toHaveLength(3)
+    for (const text of ['Gmail', 'LinkedIn', 'GitHub', 'jane@example.com'])
+      expect(html).toContain(text)
+  })
+
+  it('renders no GitHub item for a blank GitHub value', () => {
+    const html = renderToStaticMarkup(<ContactItems contact={contact} />)
+    expect(html).not.toContain('GitHub')
+    expect(html.match(/<svg/g)).toHaveLength(2)
+  })
+
+  it('opens external items in a new tab with screen-reader text, not mailto', () => {
+    const html = renderToStaticMarkup(<ContactItems contact={contact} />)
+    expect(html.match(/target="_blank"/g)).toHaveLength(1)
+    expect(html.match(/opens in a new tab/g)).toHaveLength(1)
+    expect(html).toContain('href="mailto:jane@example.com"')
+  })
+
+  it('fades the hover pill by opacity only, wraps on narrow screens', () => {
+    const html = renderToStaticMarkup(<ContactItems contact={contact} />)
+    expect(html).toContain('duration-200')
+    expect(html).toContain('flex-wrap')
+    expect(html).not.toMatch(/group-hover:\[backdrop-filter/)
+  })
+})

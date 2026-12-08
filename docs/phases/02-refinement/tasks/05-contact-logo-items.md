@@ -8,8 +8,10 @@
 
 **Status:** `🟡` in progress (branch `phase/02-refinement-t05`)
 
-- [ ] R6.5's criterion holds: Vitest renders three items from the contact content, and a blank GitHub value renders no GitHub item
-- [ ] External items open in a new tab and keep their screen-reader "opens in a new tab" text
+- [x] R6.5's criterion holds: Vitest renders three items from the contact content, and a blank GitHub value renders no GitHub item
+- [x] External items open in a new tab and keep their screen-reader "opens in a new tab" text
 - [ ] R12.4's criterion holds: moving the mouse on and off an item repeatedly shows no flicker
 - [ ] At 375px the items wrap without horizontal scroll (N3.2)
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
+
+_Unverified:_ R12.4 (no flicker on repeated hover) and the 375px wrap check need a real browser pass; only the structure is tested (opacity-only 200ms layer, `flex-wrap`), and no headless run was made.
