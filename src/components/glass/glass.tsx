@@ -90,9 +90,34 @@ function GlassFilter({
           <feFuncG type="linear" slope={g.bodyLift} />
           <feFuncB type="linear" slope={g.bodyLift} />
         </feComponentTransfer>
+        {/* Edge mask: blue of the map into alpha. The bent glass shows only at the edges and
+            the body colour fills the rest, so the bend is seen and the centre is undistorted. */}
+        <feColorMatrix
+          in="map"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0"
+          result="edge"
+        />
+        <feComposite in="glass" in2="edge" operator="in" result="glassEdge" />
+        <feComposite
+          in="bodyColour"
+          in2="edge"
+          operator="out"
+          result="bodyCentre"
+        />
+        <feComposite
+          in="glassEdge"
+          in2="bodyCentre"
+          operator="arithmetic"
+          k1="0"
+          k2="1"
+          k3="1"
+          k4="0"
+          result="bodyEdge"
+        />
         <feComposite
           in="glass"
-          in2="bodyColour"
+          in2="bodyEdge"
           operator="arithmetic"
           k1="0"
           k2={1 - g.body}
