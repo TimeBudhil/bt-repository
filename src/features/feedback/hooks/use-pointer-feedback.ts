@@ -15,7 +15,7 @@ function overlay(parent: Element, className: string) {
   return el
 }
 
-function ripple(target: HTMLElement, e: PointerEvent) {
+function spawnRipple(target: HTMLElement, e: PointerEvent) {
   if (getComputedStyle(target).position === 'static') {
     target.style.position = 'relative'
   }
@@ -45,7 +45,7 @@ export function usePointerFeedback() {
         reduced: prefersReducedMotion(),
         onPressable: pressable !== null,
       })
-      if (wantRipple && pressable) ripple(pressable, e)
+      if (wantRipple && pressable) spawnRipple(pressable, e)
       if (ring) {
         const el = overlay(document.body, 'click-ring')
         el.style.setProperty('--ring-x', `${e.clientX}px`)

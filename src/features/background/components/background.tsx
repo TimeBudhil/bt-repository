@@ -4,9 +4,10 @@ import {
   BLOB_COUNT,
   RISE_SPEED,
   blobLayout,
+  blobTransform,
+  frozenTransform,
   speedStep,
   startTop,
-  updraftPosition,
 } from '@/features/background/lib/updraft'
 
 /** Blob colours: `--blob-<name>` as utilities. Blobs 5-10 reuse them in turn. */
@@ -29,8 +30,13 @@ export function Background() {
   useEffect(() => {
     const reduce = prefersReducedMotion()
     document.documentElement.style.scrollBehavior = reduce ? 'auto' : 'smooth'
-    // D9: reduced motion freezes the blobs; the loop never starts.
-    if (reduce) return
+    // D9: reduced motion freezes the blobs at one resting frame; the loop never starts.
+    if (reduce) {
+      refs.current.forEach((el, i) => {
+        if (el) el.style.transform = frozenTransform(i)
+      })
+      return
+    }
     let raf = 0
     let clock = 0
     let multiplier = 1
@@ -45,8 +51,7 @@ export function Background() {
       for (let i = 0; i < BLOB_COUNT; i++) {
         const el = refs.current[i]
         if (!el) continue
-        const b = updraftPosition(i, clock, now / 1000)
-        el.style.transform = `translate(${b.x}vw, ${b.y}vh) scale(${b.scale})`
+        el.style.transform = blobTransform(i, clock, now / 1000)
       }
       raf = requestAnimationFrame(tick)
     }

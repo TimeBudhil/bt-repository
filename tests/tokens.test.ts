@@ -158,6 +158,29 @@ describe('token file', () => {
   })
 })
 
+describe('motion tokens', () => {
+  const tokens = rootTokens(tokensCss)
+
+  it('the Click ring is gone within 600ms (R13.4)', () => {
+    expect(parseInt(tokens['--duration-ring'], 10)).toBeLessThanOrEqual(600)
+  })
+
+  it('base.css and run-transition use no raw durations or easing curves (D6)', () => {
+    const files = [
+      'src/styles/base.css',
+      'src/features/header/hooks/use-header-visibility.ts',
+    ]
+    const hits = files.flatMap((f) =>
+      [
+        ...readFileSync(join(root, f), 'utf8').matchAll(
+          /\d+ms|cubic-bezier\(/g,
+        ),
+      ].map((m) => `${f}: ${m[0]}`),
+    )
+    expect(hits).toEqual([])
+  })
+})
+
 describe('contrast (N2.1)', () => {
   it('matches a known worked example', () => {
     expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 1)

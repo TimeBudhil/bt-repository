@@ -70,6 +70,15 @@ export function updraftPosition(index: number, clock: number, t: number) {
   }
 }
 
+/** CSS transform for blob `index` at rise clock `clock` and wall time `t`. */
+export function blobTransform(index: number, clock: number, t: number) {
+  const b = updraftPosition(index, clock, t)
+  return `translate(${b.x}vw, ${b.y}vh) scale(${b.scale})`
+}
+
+/** One resting frame for reduced motion (D9): each blob at its lap offset, still. */
+export const frozenTransform = (index: number) => blobTransform(index, 0, 0)
+
 const FAST_TAU = 0.06 // seconds: quick to react
 const SLOW_TAU = 0.4 // seconds: eases back over about a second
 
