@@ -15,7 +15,11 @@ export function useActiveSection(ids: readonly string[]): string {
             entries.map((e) => ({
               id: e.target.id,
               isIntersecting: e.isIntersecting,
+              belowBand:
+                !!e.rootBounds &&
+                e.boundingClientRect.top > e.rootBounds.bottom,
             })),
+            ids,
           ),
         ),
       { rootMargin: '-45% 0px -50% 0px' },

@@ -6,6 +6,8 @@ export type SectionEntry = {
   id: string
   /** Section heading and nav label. */
   label: string
+  /** The nav link's text when it should differ from the heading. */
+  navLabel?: string
   /** The section body, held directly (D13). */
   Component: ComponentType
   /** Hide the section and its nav item. */

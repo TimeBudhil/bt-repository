@@ -32,7 +32,7 @@ _Last updated: 2026-12-08_
 | Prototype round | A set of throwaway variants in `../prototypes`, switched by `?variant=`, from which Budhil picks one | mockup, spike |
 | Rail | The two-column section layout: sticky section label left, content right | |
 | Ripple | Press feedback spreading from the press point, clipped to the link or button | |
-| Section | One labelled block of the main page (About, labelled "Who I am"; Projects, Kind words, Thoughts, Contact) | |
+| Section | One labelled block of the main page (About, headed "Who I am", nav link "About"; Projects, Kind words, Thoughts, Contact) | |
 | Section entry | A `SectionEntry` file: id, label, `Component`, optional `hidden` and `hasContent` | |
 | Section label | The sticky left-column heading of a section | |
 | Section registry | The ordered list in `src/app/sections/sections.ts` that drives sections, nav and anchors | |

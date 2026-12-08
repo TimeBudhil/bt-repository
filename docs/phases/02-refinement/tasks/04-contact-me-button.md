@@ -10,6 +10,7 @@
 
 - [ ] Vitest render: the Hero has a button named "Contact me"
 - [ ] R12.3's criterion holds: clicking it lands on Contact centred; under reduced motion the jump is instant
+- [ ] Pressing it shows a Ripple from the pointer that stays inside the button (R13.2, carried from task 08)
 - [ ] Hovering lifts it 2px; keyboard focus shows a visible ring and Enter activates it
 - [ ] In Chrome it shows the same liquid glass as the header pill; in Safari and Firefox it is blurred and readable
 - [ ] `npm run check` passes
