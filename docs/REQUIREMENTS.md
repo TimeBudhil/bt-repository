@@ -7,7 +7,7 @@ _Last updated: 2026-12-08_
 **Problem:** The first portfolio (`../portfolio`) doesn't show who Budhil is or what they've built quickly enough. bt-portfolio rebuilds it in the A8 Sand rail visual identity (`docs/VISUAL-IDENTITY.md`) on an architecture that stays modular, so new sections, content and themes are cheap to add.
 **Users:** Recruiters and hiring managers who skim it in under a minute, often on a phone.
 **Success looks like:** Live at https://www.budhilthijm.com, scoring Lighthouse 95+ on every category, where adding a section, editing content or swapping the palette each touch one folder or file.
-**Constraints:** Solo developer, no launch date. React 19 + Vite + TypeScript + Tailwind v4 (D2). Hosted on Vercel, with the domain registered in AWS Route 53 (D7). $0/month apart from the domain fee.
+**Constraints:** Solo developer, no launch date. React 19 + Vite + TypeScript + Tailwind v4 (D2). Hosted on AWS (S3 + CloudFront), with the domain in Route 53 (D7). Under $2/month apart from the domain fee (N6.1).
 
 **Status tags:** `⬜` new · `🟡` partial · `🔵` built, not verified · `✅` verified.
 
@@ -91,7 +91,7 @@ _Last updated: 2026-12-08_
 |----|-------------|----------------------|--------|
 | R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `✅` |
 | R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `✅` |
-| R9.3 | Vercel deploys `main` to production on merge and gives every PR a preview URL | A merged PR is live without manual steps; an open PR shows a preview link | `⬜` |
+| R9.3 | GitHub Actions builds `main` on merge, syncs it to the S3 bucket and invalidates CloudFront; no per-PR preview URLs | A merged PR is live on production without manual steps | `⬜` |
 | R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
 | R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |
 
@@ -139,7 +139,7 @@ _Last updated: 2026-12-08_
 - **S3: GitHub contribution heatmap**: the stub feature carried over from `../portfolio`, placed between About and Projects. _Why stretch:_ needs a network fetch; not needed to show who Budhil is.
 - **S4: Background warm-up on scroll**: the page colour shifts from morning sand to golden hour as you scroll (C3). _Why stretch:_ the M4 blobs already give the experiential touch.
 - **S5: RSS feed for thoughts**: _Why stretch:_ few readers would subscribe at launch.
-- **S6: Vercel Web Analytics**: free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
+- **S6: Visit analytics**: cookieless visit counts on AWS (for example CloudFront's built-in reports or standard logs). _Why stretch:_ nice to know, not needed to launch.
 - **S7: Interaction sounds**: soft click and tap sounds on links and buttons. _Why stretch:_ Budhil wants it later, after the visual refinement.
 - **S8: Dark theme tokens**: One `[data-theme='dark']` token block (R4.2) recolours the whole page with no component edits; its values come from a prototype round (O3). _Why stretch:_ dark mode was put off from phase 02.
 - **S9: Light by default**: The site loads in the light theme whatever the OS colour-scheme setting. _Why stretch:_ dark mode was put off from phase 02.
@@ -213,9 +213,9 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N6.1 | No running costs apart from the domain | Vercel on the free Hobby plan; only the Route 53 domain is billed | `⬜` |
+| N6.1 | Running costs stay under $2/month apart from the domain fee, with an AWS Budget alert | CloudFront in its always-free tier; only the Route 53 domain, its hosted zone and S3 storage are billed; an AWS Budget alerts above $2/month | `⬜` |
 
-_Skipped areas:_ Reliability: a static host, with no failure modes of its own to design for. Scalability: static files from Vercel's CDN. Security & privacy, Data: no user data, auth or forms (HTTPS is covered by R9.4). Usability: covered by the layout and accessibility rows.
+_Skipped areas:_ Reliability: a static host, with no failure modes of its own to design for. Scalability: static files from CloudFront. Security & privacy, Data: no user data, auth or forms (HTTPS is covered by R9.4). Usability: covered by the layout and accessibility rows.
 
 ## Decisions
 
@@ -225,11 +225,11 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D4:** Content lives in the repo as TS files and Markdown/txt thoughts, validated with zod.
 - **D5:** Tests are Vitest only; no browser tests.
 - **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); a dark theme would be one more token block (S8).
-- **D7:** Hosted on Vercel; domain registered in AWS Route 53; canonical URL https://www.budhilthijm.com.
+- **D7:** Hosted on AWS: a private S3 bucket behind CloudFront (origin access control), TLS from ACM, domain and DNS in Route 53; canonical URL https://www.budhilthijm.com.
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
 - **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
-- **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys.
+- **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on `main` builds and publishes to S3 + CloudFront.
 - **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
