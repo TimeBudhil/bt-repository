@@ -8,8 +8,10 @@
 
 **Status:** `🟡` in progress (branch `phase/02-refinement-t02`)
 
-- [ ] Vitest: the bend map is zero at the centre and peaks inside the 22px bezel, for a pill-sized and a sheet-sized element
+- [x] Vitest: the bend map is zero at the centre and peaks inside the 22px bezel, for a pill-sized and a sheet-sized element
 - [ ] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it and the centre doesn't; in Safari and Firefox it renders blurred and readable
 - [ ] At 375px the Glass sheet opens in the same liquid glass and its links still work (R5.5)
 - [ ] Resizing the window redraws the map with no stretched or misaligned bend
-- [ ] Glass settings live as tokens or one settings object, not literals scattered in components (D6); `npm run check` passes
+- [x] Glass settings live as tokens or one settings object, not literals scattered in components (D6); `npm run check` passes
+
+_Unverified:_ items 2-4 are visual and interactive (edge bend in Chrome vs blur elsewhere, the 375px sheet opening, redraw on window resize). No browser driver is installed and browser tests are out of scope (X1, D5), so only one headless Chrome screenshot ran, showing the pill renders readable; the bend, the sheet and resize need a manual pass.
