@@ -91,11 +91,11 @@ describe('App', () => {
     }
   })
 
-  it('renders Contact as one sentence of links', () => {
+  it('renders Contact as logo items linking out', () => {
     const match = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)
     expect(match).not.toBeNull()
     const section = match![0]
-    expect(section.match(/<p[\s>]/g)).toHaveLength(1)
+    expect(section.match(/<svg/g)?.length).toBeGreaterThanOrEqual(1)
     const { email, github, linkedin } = getContact()
     expect(section).toContain(`href="mailto:${escape(email)}"`)
     if (github) expect(section).toContain(`href="${escape(github)}"`)

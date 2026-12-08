@@ -31,3 +31,10 @@ describe('SiteHeader menu', () => {
     expect(dialog).toMatch(/<button[^>]*aria-label="Close menu"/)
   })
 })
+
+describe('SiteHeader hide on scroll', () => {
+  it('renders shown at first, ready to slide away', () => {
+    expect(html).toMatch(/<header[^>]*class="[^"]*\bsite-header\b/)
+    expect(html).not.toMatch(/<header[^>]*data-hidden/)
+  })
+})

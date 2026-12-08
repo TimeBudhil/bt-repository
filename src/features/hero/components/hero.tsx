@@ -4,7 +4,7 @@ import type { ProfileSummary } from '@/lib/profile-meta'
 export function Hero({ name, tagline, currentFocus }: ProfileSummary) {
   return (
     <header className="mx-auto max-w-page px-gutter py-hero">
-      <h1 className="text-name font-semibold tracking-tight text-ink-strong">
+      <h1 className="text-name font-display tracking-display text-ink-strong">
         {name}
       </h1>
       <p className="mt-4 max-w-tagline text-tagline text-ink-soft">{tagline}</p>
