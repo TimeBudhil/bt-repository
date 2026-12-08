@@ -46,7 +46,7 @@ _Last updated: 2026-12-07_
 | R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `✅` |
 | R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `✅` |
 
-### R5: Layout and chrome `✅`
+### R5: Layout and chrome `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -55,6 +55,7 @@ _Last updated: 2026-12-07_
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
 | R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
+| R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `⬜` |
 
 ### R6: Sections `✅`
 
@@ -93,14 +94,24 @@ _Last updated: 2026-12-07_
 | R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
 | R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |
 
+### R10: Dark theme `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R10.1 | The dark theme is one `[data-theme='dark']` token block (R4.2), with no component edits; its values come from the prototype round (O3) | Setting the attribute recolours the whole page; the token check finds no colour literal outside the tokens file | `⬜` |
+| R10.2 | The site loads in the light theme by default, whatever the OS colour-scheme setting | With the OS set to dark, a first visit renders light | `⬜` |
+| R10.3 | A theme toggle in the header switches light and dark; it is keyboard-operable and exposes its state | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
+| R10.4 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `⬜` |
+
 ## Stretch
 
-- **S1: Dusk theme**: a dark palette following C3's sky (`#4e3f7a` → `#d9877f`), added as one token block per R4.2. _Why stretch:_ not designed yet; the light theme is enough to launch.
+- **S1: Dusk theme**: _Retired 2026-12-07: moved to R10._
 - **S2: Audience variants**: a URL or build that shows a different subset/order of projects for a specific job application. _Why stretch:_ resume tailoring covers per-job targeting for now.
 - **S3: GitHub contribution heatmap**: the stub feature carried over from `../portfolio`, placed between About and Projects. _Why stretch:_ needs a network fetch; not needed to show who Budhil is.
 - **S4: Background warm-up on scroll**: the page colour shifts from morning sand to golden hour as you scroll (C3). _Why stretch:_ the M4 blobs already give the experiential touch.
 - **S5: RSS feed for thoughts**: _Why stretch:_ few readers would subscribe at launch.
 - **S6: Vercel Web Analytics**: free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
+- **S7: Interaction sounds**: soft click and tap sounds on links and buttons. _Why stretch:_ Budhil wants it later, after the visual refinement.
 
 ## Out-of-Scope
 
@@ -121,13 +132,14 @@ _Last updated: 2026-12-07_
 | N1.2 | Initial JavaScript stays small | Initial JS ≤ 150 KB gzipped in the build report | `✅` |
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 
-### N2: Accessibility `✅`
+### N2: Accessibility `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `✅` |
 | N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `✅` |
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
+| N2.4 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
 
 ### N3: Compatibility `✅`
 
@@ -165,7 +177,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D3:** Pages are one main page, `/thoughts/:slug` and a 404.
 - **D4:** Content lives in the repo as TS files and Markdown/txt thoughts, validated with zod.
 - **D5:** Tests are Vitest only; no browser tests.
-- **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); dark mode is Stretch (S1).
+- **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); the dark theme is R10.
 - **D7:** Hosted on Vercel; domain registered in AWS Route 53; canonical URL https://www.budhilthijm.com.
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
@@ -175,8 +187,12 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
 - **D15:** Typography uses the system sans stack; no webfont.
+- **D16:** The light theme is the default; a header theme toggle switches to dark and is remembered per visitor; the OS colour-scheme setting is ignored.
+- **D17:** Fonts, the dark palette, the content-block layout and micro-animations are picked by prototype rounds in `../prototypes` before their requirement rows are written.
 
 ## Open Questions
 
-- **O1:** Headings in sans (A2) or serif (A7)? Default is sans: Budhil decides after seeing the built page; affects R4.1 type tokens only.
-- **O2:** Real bio, projects, endorsements and thoughts to replace the placeholder content from `../portfolio`: Budhil provides; blocks launch (R9.4), not the build.
+- **O1:** Which font pairing: system sans, a serif for headings (A7) or a webfont? Budhil picks from a prototype round (D17); may revise D15 and the R4.1 type tokens.
+- **O3:** Dark-theme palette: Dusk (C3's sky, `#4e3f7a` → `#d9877f`) or darkened sand? Budhil picks from a prototype round (D17); blocks R10.1's values.
+- **O4:** Content-block layout: main text on a solid block with glass to the side, or another variation? Budhil picks from a prototype round (D17); may revise VISUAL-IDENTITY's glass-only-in-header rule and X4.
+- **O5:** Which micro-animations (hover and press feedback, section reveal, header indicator, page transitions)? Budhil picks from a prototype round (D17).
