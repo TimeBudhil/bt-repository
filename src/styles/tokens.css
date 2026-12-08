@@ -64,6 +64,8 @@
   --text-body: 1.125rem;
   --text-row: 1rem;
   --text-meta: 0.875rem;
+  --text-contact-me: 0.9375rem;
+  --lift-contact-me: -2px;
   --line-body: 1.6;
 
   /* Spacing and layout. --space-unit backs the numeric scale (mt-4 = 4 units). */
@@ -168,6 +170,8 @@
   --text-body: var(--text-body);
   --text-row: var(--text-row);
   --text-meta: var(--text-meta);
+  --text-contact-me: var(--text-contact-me);
+  --lift-contact-me: var(--lift-contact-me);
   --leading-body: var(--line-body);
 
   --spacing: var(--space-unit);

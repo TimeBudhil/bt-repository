@@ -277,3 +277,13 @@ body {
     opacity: 0;
   }
 }
+
+/* Contact me lifts 2px on hover (R12.3); not under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-me {
+    transition: translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .contact-me:hover {
+    translate: 0 var(--lift-contact-me);
+  }
+}
