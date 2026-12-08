@@ -6,7 +6,7 @@
 
 **Covers:** R12.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/02-refinement-t02`)
 
 - [ ] Vitest: the bend map is zero at the centre and peaks inside the 22px bezel, for a pill-sized and a sheet-sized element
 - [ ] R12.2's criterion holds: in Chrome the pill's edge bends the page behind it and the centre doesn't; in Safari and Firefox it renders blurred and readable
