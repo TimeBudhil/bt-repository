@@ -171,10 +171,12 @@ export function Glass({
       )}
       <div
         ref={ref}
-        className={`relative isolate ${className}`}
+        className="relative isolate min-w-0"
         style={glassStyle}
         {...rest}
       >
+        {/* The layers sit on the clipped, backdrop-filtered box itself, never inside the
+            content's scroll container, so Chrome can't clip or scroll the rim away. */}
         {images && (
           <>
             <div
@@ -194,7 +196,7 @@ export function Glass({
             />
           </>
         )}
-        {children}
+        <div className={`relative max-w-full ${className}`}>{children}</div>
       </div>
     </>
   )
