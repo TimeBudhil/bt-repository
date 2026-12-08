@@ -1,4 +1,5 @@
 import { coverRadius } from './cover-radius'
+import { holeClipPath } from './hole-path'
 
 const ORIGIN = { x: 0, y: 0 }
 const EASE_REVEAL = 'cubic-bezier(0.5, 0, 0.2, 1)'
@@ -47,15 +48,14 @@ export async function runSpill(swap: () => void) {
     }).finished
     swap()
     await new Promise((done) => requestAnimationFrame(() => done(null)))
-    // The hole: the same cover with the circle punched out of it.
-    const hole = (h: number) =>
-      `radial-gradient(circle at 0 0, transparent ${h}px, ${colour} ${h + 1}px)`
-    cover.style.clipPath = ''
-    await cover.animate([{ background: hole(0) }, { background: hole(r) }], {
-      duration: OPEN_MS,
-      easing: EASE_SPILL,
-      fill: 'forwards',
-    }).finished
+    // The hole: the same cover with a circle punched out of it, animated as a
+    // clip-path (a gradient background does not interpolate).
+    const vp = viewport()
+    cover.style.clipPath = holeClipPath(vp, 0)
+    await cover.animate(
+      [{ clipPath: holeClipPath(vp, 0) }, { clipPath: holeClipPath(vp, r) }],
+      { duration: OPEN_MS, easing: EASE_SPILL, fill: 'forwards' },
+    ).finished
   } finally {
     cover.remove()
   }
