@@ -77,6 +77,8 @@
   --space-scroll-offset: 6rem;
   --space-edge: 1rem;
   --space-menu-top: 5rem;
+  --header-hide-offset: calc(-100% - 2rem);
+  --duration-header-slide: 250ms;
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
@@ -160,6 +162,8 @@
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
+  --translate-header-hide: var(--header-hide-offset);
+  --duration-header-slide-time: var(--duration-header-slide);
 }
 
 /* Fixed sand gradient, system sans (D15). */
