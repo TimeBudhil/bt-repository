@@ -115,7 +115,7 @@ _Last updated: 2026-12-08_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `🟡` |
+| R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `🔵` |
 | R12.2 | The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere | In Chrome the edge bends and the centre doesn't; in Safari and Firefox it renders blurred and readable | `🔵` |
 | R12.3 | A "Contact me →" liquid-glass button under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; under reduced motion the jump is instant | `⬜` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `🔵` |

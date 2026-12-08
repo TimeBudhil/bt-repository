@@ -6,7 +6,7 @@
 
 **Covers:** R12.1
 
-**Status:** `🟡` in progress (branch `phase/02-refinement-t03`)
+**Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
 - [ ] R12.1's criterion holds: at 1280px and 375px every line of text sits on the solid part of the Band
 - [x] A thought page and the 404 render with no Band
