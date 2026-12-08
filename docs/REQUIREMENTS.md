@@ -57,7 +57,7 @@ _Last updated: 2026-12-08_
 | R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `🔵` |
 
-### R6: Sections `🔵`
+### R6: Sections `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -65,7 +65,7 @@ _Last updated: 2026-12-08_
 | R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `✅` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
-| R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `🔵` |
+| R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
 
 ### R7: Routing `✅`
 
@@ -118,7 +118,7 @@ _Last updated: 2026-12-08_
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `🔵` |
 | R12.2 | The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere | In Chrome the edge bends and the centre doesn't; in Safari and Firefox it renders blurred and readable | `🔵` |
 | R12.3 | A "Contact me →" liquid-glass button under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; under reduced motion the jump is instant | `⬜` |
-| R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `🔵` |
+| R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
 ### R13: Micro-animations `🟡`
 
