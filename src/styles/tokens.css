@@ -92,6 +92,8 @@
   --size-tagline: 36rem;
   --size-reading: 65ch;
   --size-menu: 20rem;
+  --size-nav-dot: 4px;
+  --space-thought-sink: 4px;
   --radius-pill: 9999px;
 }
 
@@ -175,6 +177,8 @@
   --spacing-scroll-offset: var(--space-scroll-offset);
   --spacing-menu-top: var(--space-menu-top);
   --container-menu: var(--size-menu);
+  --spacing-nav-dot: var(--size-nav-dot);
+  --spacing-thought-sink: var(--space-thought-sink);
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
