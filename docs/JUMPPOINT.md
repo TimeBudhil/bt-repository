@@ -2,18 +2,17 @@
 
 Read this first, every session. It points to the rest; read only what the task needs.
 
-_Last updated: 2026-12-07_
+_Last updated: 2026-12-08_
 
 ## Next
 
-- **Phase 02: Refinement:** `⬜`, blocked by nothing (01 is `✅`); R10.1's values wait on O3. Closes R5.6, R10 (checks N2.4). See [PLAN.md § 02](PLAN.md#02-refinement).
-- **Next action:** prototyping first (D17). Build prototype rounds in `../prototypes` (the Vite app with the `?variant=` switcher) for the font pairing (O1), the dark-theme palette (O3), the content-block layout (O4) and micro-animations (O5). Budhil picks a winner from each; record the winners in [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md). Then run `grill-requirements` again to turn them into rows, then `to-plan` if the phases change, then `to-phase-doc` on 02. No phase doc yet (`phases/` doesn't exist).
+- **Phase 02: Refinement:** `⬜`, blocked by nothing (01 is `✅`); its remaining rows wait on O1, O4 and O5. Closes R5.6. See [PLAN.md § 02](PLAN.md#02-refinement).
+- **Next action:** prototyping first (D17), as `?variant=` rounds in `../prototypes`: the font pairing round (O1) next, then the content-block layout round (O4), then micro-animations (O5). Budhil picks a winner from each; record the winners in [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md). Then run `grill-requirements` to turn them into rows, `to-plan` if the phases change, then `to-phase-doc` on 02. No phase doc yet (`phases/` doesn't exist).
 - **After that:** phase 03 Domain and Vercel launch (R9.3, R9.4, R9.5), unblocked once 02 is `✅`. Nothing runs in parallel.
 
 ## Open questions
 
-- [O1](REQUIREMENTS.md#open-questions): font pairing, picked from a prototype round.
-- [O3](REQUIREMENTS.md#open-questions): dark-theme palette, picked from a prototype round; blocks R10.1's values.
+- [O1](REQUIREMENTS.md#open-questions): font pairing, picked from a prototype round (next).
 - [O4](REQUIREMENTS.md#open-questions): content-block layout, picked from a prototype round.
 - [O5](REQUIREMENTS.md#open-questions): micro-animations, picked from a prototype round.
 

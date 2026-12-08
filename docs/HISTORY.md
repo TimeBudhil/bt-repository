@@ -62,3 +62,42 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **O2:** Closed: PR #3 (content/personalization) replaced the placeholder bio, projects, endorsements and thoughts with real content.
 - **O2 old text:** Real bio, projects, endorsements and thoughts to replace the placeholder content from `../portfolio`: Budhil provides; blocks launch (R9.4), not the build.
 - **O3, O4, O5:** Opened: dark palette, content-block layout and micro-animations, each to be picked from a prototype round (D17).
+
+## 2026-12-07: Moved R10.1 to S8 (R10.1, S8)
+
+- **R10.1:** moved to S8. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.1 old text:** The dark theme is one `[data-theme='dark']` token block (R4.2), with no component edits; its values come from the prototype round (O3) | criterion: Setting the attribute recolours the whole page; the token check finds no colour literal outside the tokens file
+- **S8:** new, from R10.1: Dark theme tokens: One `[data-theme='dark']` token block (R4.2) recolours the whole page with no component edits; its values come from a prototype round (O3). _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.2 to S9 (R10.2, S9)
+
+- **R10.2:** moved to S9. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.2 old text:** The site loads in the light theme by default, whatever the OS colour-scheme setting | criterion: With the OS set to dark, a first visit renders light
+- **S9:** new, from R10.2: Light by default: The site loads in the light theme whatever the OS colour-scheme setting. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.3 to S10 (R10.3, S10)
+
+- **R10.3:** moved to S10. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.3 old text:** A theme toggle in the header switches light and dark; it is keyboard-operable and exposes its state | criterion: Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme
+- **S10:** new, from R10.3: Theme toggle: A keyboard-operable header toggle switches light and dark and exposes its state with `aria-pressed`. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.4 to S11 (R10.4, S11)
+
+- **R10.4:** moved to S11. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.4 old text:** The visitor's theme choice is remembered and applied before first paint | criterion: After choosing dark, a reload renders dark with no flash of light
+- **S11:** new, from R10.4: Remembered theme: The visitor's theme choice is remembered and applied before first paint, with no flash. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved N2.4 to S12 (N2.4, S12)
+
+- **N2.4:** moved to S12. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **N2.4 old text:** Every dark-theme text token passes WCAG AA on every dark background tone | criterion: Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token
+- **S12:** new, from N2.4: Dark-theme contrast: Every dark-theme text token passes WCAG AA (4.5:1) on every dark background tone. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Amended O3, D6, D17 (O3, D6, D17)
+
+- **O3:** now: Dark-theme palette: deferred with dark mode (S8–S12). Prototype rounds 5–7 in `../prototypes` got as far as G2 (campfire under twilight), with fireflies (H5) as an option; no pick was made. No longer blocks phase 02. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **O3 old text:** Dark-theme palette: Dusk (C3's sky, `#4e3f7a` → `#d9877f`) or darkened sand? Budhil picks from a prototype round (D17); blocks R10.1's values.
+- **D6:** now: All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); a dark theme would be one more token block (S8). Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **D6 old text:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); the dark theme is R10.
+- **D17:** now: Fonts, the content-block layout and micro-animations (and the dark palette, if S8 is promoted) are picked by prototype rounds in `../prototypes` before their requirement rows are written. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **D17 old text:** Fonts, the dark palette, the content-block layout and micro-animations are picked by prototype rounds in `../prototypes` before their requirement rows are written.

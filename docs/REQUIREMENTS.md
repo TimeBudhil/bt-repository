@@ -98,10 +98,10 @@ _Last updated: 2026-12-07_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R10.1 | The dark theme is one `[data-theme='dark']` token block (R4.2), with no component edits; its values come from the prototype round (O3) | Setting the attribute recolours the whole page; the token check finds no colour literal outside the tokens file | `⬜` |
-| R10.2 | The site loads in the light theme by default, whatever the OS colour-scheme setting | With the OS set to dark, a first visit renders light | `⬜` |
-| R10.3 | A theme toggle in the header switches light and dark; it is keyboard-operable and exposes its state | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
-| R10.4 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `⬜` |
+| R10.1 | _Retired 2026-12-07: moved to S8._ | Setting the attribute recolours the whole page; the token check finds no colour literal outside the tokens file | `⬜` |
+| R10.2 | _Retired 2026-12-07: moved to S9._ | With the OS set to dark, a first visit renders light | `⬜` |
+| R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
+| R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 
 ## Stretch
 
@@ -112,6 +112,11 @@ _Last updated: 2026-12-07_
 - **S5: RSS feed for thoughts**: _Why stretch:_ few readers would subscribe at launch.
 - **S6: Vercel Web Analytics**: free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
 - **S7: Interaction sounds**: soft click and tap sounds on links and buttons. _Why stretch:_ Budhil wants it later, after the visual refinement.
+- **S8: Dark theme tokens**: One `[data-theme='dark']` token block (R4.2) recolours the whole page with no component edits; its values come from a prototype round (O3). _Why stretch:_ dark mode was put off from phase 02.
+- **S9: Light by default**: The site loads in the light theme whatever the OS colour-scheme setting. _Why stretch:_ dark mode was put off from phase 02.
+- **S10: Theme toggle**: A keyboard-operable header toggle switches light and dark and exposes its state with `aria-pressed`. _Why stretch:_ dark mode was put off from phase 02.
+- **S11: Remembered theme**: The visitor's theme choice is remembered and applied before first paint, with no flash. _Why stretch:_ dark mode was put off from phase 02.
+- **S12: Dark-theme contrast**: Every dark-theme text token passes WCAG AA (4.5:1) on every dark background tone. _Why stretch:_ dark mode was put off from phase 02.
 
 ## Out-of-Scope
 
@@ -139,7 +144,7 @@ _Last updated: 2026-12-07_
 | N2.1 | Every text token passes WCAG AA on every background tone | Vitest contrast test: each text token ≥ 4.5:1 on `--bg-top`, `--bg-mid` and `--bg-bottom` | `✅` |
 | N2.2 | Site meets WCAG 2.1 AA | Lighthouse Accessibility = 100 on the main page and a thought page | `✅` |
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
-| N2.4 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
+| N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
 
 ### N3: Compatibility `✅`
 
@@ -177,7 +182,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D3:** Pages are one main page, `/thoughts/:slug` and a 404.
 - **D4:** Content lives in the repo as TS files and Markdown/txt thoughts, validated with zod.
 - **D5:** Tests are Vitest only; no browser tests.
-- **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); the dark theme is R10.
+- **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); a dark theme would be one more token block (S8).
 - **D7:** Hosted on Vercel; domain registered in AWS Route 53; canonical URL https://www.budhilthijm.com.
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
@@ -188,11 +193,11 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
 - **D15:** Typography uses the system sans stack; no webfont.
 - **D16:** The light theme is the default; a header theme toggle switches to dark and is remembered per visitor; the OS colour-scheme setting is ignored.
-- **D17:** Fonts, the dark palette, the content-block layout and micro-animations are picked by prototype rounds in `../prototypes` before their requirement rows are written.
+- **D17:** Fonts, the content-block layout and micro-animations (and the dark palette, if S8 is promoted) are picked by prototype rounds in `../prototypes` before their requirement rows are written.
 
 ## Open Questions
 
 - **O1:** Which font pairing: system sans, a serif for headings (A7) or a webfont? Budhil picks from a prototype round (D17); may revise D15 and the R4.1 type tokens.
-- **O3:** Dark-theme palette: Dusk (C3's sky, `#4e3f7a` → `#d9877f`) or darkened sand? Budhil picks from a prototype round (D17); blocks R10.1's values.
+- **O3:** Dark-theme palette: deferred with dark mode (S8–S12). Prototype rounds 5–7 in `../prototypes` got as far as G2 (campfire under twilight), with fireflies (H5) as an option; no pick was made. No longer blocks phase 02.
 - **O4:** Content-block layout: main text on a solid block with glass to the side, or another variation? Budhil picks from a prototype round (D17); may revise VISUAL-IDENTITY's glass-only-in-header rule and X4.
 - **O5:** Which micro-animations (hover and press feedback, section reveal, header indicator, page transitions)? Budhil picks from a prototype round (D17).

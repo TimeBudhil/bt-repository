@@ -11,7 +11,7 @@ _Last updated: 2026-12-07_
 | Audience variant | A version of the site showing a different project subset/order for one job application (S2) | tailored build |
 | Blob | One of four blurred colour shapes drifting behind the page | orb, bubble |
 | Content loader | A feature's `lib/load-<content>.ts`, exporting pure `parseX(raw)` and cached `getX()` | data fetcher |
-| Dark theme | The dark palette, one `[data-theme='dark']` token block (R10); light stays the default | dark mode, Dusk theme |
+| Dark theme | The dark palette, one `[data-theme='dark']` token block (S8, stretch); light stays the default | dark mode, Dusk theme |
 | Endorsement | One quote entry (name, role, quote) shown in Kind words | testimonial, review |
 | Feature | One folder in `src/features/<name>/` owning a section's components, loader and types | module |
 | Featured project | A project with `featured: true`; only these show on the main page | |
