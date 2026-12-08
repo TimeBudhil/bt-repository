@@ -154,13 +154,13 @@ github.com/shuding/liquid-glass):
   copy of the backdrop is mixed in, so the glass has colour of its own over flat backgrounds.
 - **Fill:** white at **20%** (D18; was 4%). **Depth:** 0.1 (a faint light-to-dark top-to-bottom gradient and light gathered
   inside the bezel).
-- **Rim highlight:** white, **1.25px**, strength 0.7, only on the **top and bottom** edges (falloff
+- **Rim highlight:** white, **0.3px**, strength 0.6, only on the **top and bottom** edges (falloff
   exponent 16 against a light from straight above and below), drawn as an overlay so blur can't smear it.
 - **Shape:** capsule for the pill and button, corners as superellipses with exponent **2.75**
   (slightly continuous, not a pure circular arc). No drop shadow.
 
 The full settings, as the lab prints them:
-`{"profile":"squircle","bezel":22,"refraction":64,"ior":1.15,"blur":4,"saturate":0.5,"brightness":1,"tint":0.2,"tintColor":"white","smoothing":2.75,"specular":0.7,"rimWidth":1.25,"light":"top+bottom","angle":-90,"aberration":0,"shadow":false,"spread":16,"body":1,"bodySat":2.3,"bodyLift":0.87,"depth":0.1}`
+`{"profile":"squircle","bezel":22,"refraction":64,"ior":1.15,"blur":4,"saturate":0.5,"brightness":1,"tint":0.2,"tintColor":"white","smoothing":2.75,"specular":0.6,"rimWidth":0.3,"light":"top+bottom","angle":-90,"aberration":0,"shadow":false,"spread":16,"body":1,"bodySat":2.3,"bodyLift":0.87,"depth":0.1}`
 
 ## Motion
 
