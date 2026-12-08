@@ -1,0 +1,15 @@
+# 04: Contact me button
+
+**What to build:** A "Contact me →" button in the shared liquid glass (D25) sits under the Status line in the Hero, text `--ink-strong` 15px medium. Clicking it scrolls Contact into view centred: smoothly normally, instantly under reduced motion (D9). It lifts 2px on hover.
+
+**Blocked by:** 02
+
+**Covers:** R12.3
+
+**Status:** `⬜` ready
+
+- [ ] Vitest render: the Hero has a button named "Contact me"
+- [ ] R12.3's criterion holds: clicking it lands on Contact centred; under reduced motion the jump is instant
+- [ ] Hovering lifts it 2px; keyboard focus shows a visible ring and Enter activates it
+- [ ] In Chrome it shows the same liquid glass as the header pill; in Safari and Firefox it is blurred and readable
+- [ ] `npm run check` passes

@@ -62,3 +62,80 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **O2:** Closed: PR #3 (content/personalization) replaced the placeholder bio, projects, endorsements and thoughts with real content.
 - **O2 old text:** Real bio, projects, endorsements and thoughts to replace the placeholder content from `../portfolio`: Budhil provides; blocks launch (R9.4), not the build.
 - **O3, O4, O5:** Opened: dark palette, content-block layout and micro-animations, each to be picked from a prototype round (D17).
+
+## 2026-12-07: Moved R10.1 to S8 (R10.1, S8)
+
+- **R10.1:** moved to S8. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.1 old text:** The dark theme is one `[data-theme='dark']` token block (R4.2), with no component edits; its values come from the prototype round (O3) | criterion: Setting the attribute recolours the whole page; the token check finds no colour literal outside the tokens file
+- **S8:** new, from R10.1: Dark theme tokens: One `[data-theme='dark']` token block (R4.2) recolours the whole page with no component edits; its values come from a prototype round (O3). _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.2 to S9 (R10.2, S9)
+
+- **R10.2:** moved to S9. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.2 old text:** The site loads in the light theme by default, whatever the OS colour-scheme setting | criterion: With the OS set to dark, a first visit renders light
+- **S9:** new, from R10.2: Light by default: The site loads in the light theme whatever the OS colour-scheme setting. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.3 to S10 (R10.3, S10)
+
+- **R10.3:** moved to S10. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.3 old text:** A theme toggle in the header switches light and dark; it is keyboard-operable and exposes its state | criterion: Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme
+- **S10:** new, from R10.3: Theme toggle: A keyboard-operable header toggle switches light and dark and exposes its state with `aria-pressed`. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved R10.4 to S11 (R10.4, S11)
+
+- **R10.4:** moved to S11. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **R10.4 old text:** The visitor's theme choice is remembered and applied before first paint | criterion: After choosing dark, a reload renders dark with no flash of light
+- **S11:** new, from R10.4: Remembered theme: The visitor's theme choice is remembered and applied before first paint, with no flash. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Moved N2.4 to S12 (N2.4, S12)
+
+- **N2.4:** moved to S12. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **N2.4 old text:** Every dark-theme text token passes WCAG AA on every dark background tone | criterion: Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token
+- **S12:** new, from N2.4: Dark-theme contrast: Every dark-theme text token passes WCAG AA (4.5:1) on every dark background tone. _Why stretch:_ dark mode was put off from phase 02.
+
+## 2026-12-07: Amended O3, D6, D17 (O3, D6, D17)
+
+- **O3:** now: Dark-theme palette: deferred with dark mode (S8–S12). Prototype rounds 5–7 in `../prototypes` got as far as G2 (campfire under twilight), with fireflies (H5) as an option; no pick was made. No longer blocks phase 02. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **O3 old text:** Dark-theme palette: Dusk (C3's sky, `#4e3f7a` → `#d9877f`) or darkened sand? Budhil picks from a prototype round (D17); blocks R10.1's values.
+- **D6:** now: All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); a dark theme would be one more token block (S8). Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **D6 old text:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); the dark theme is R10.
+- **D17:** now: Fonts, the content-block layout and micro-animations (and the dark palette, if S8 is promoted) are picked by prototype rounds in `../prototypes` before their requirement rows are written. Budhil decided to put off dark mode for the next phase (02 Refinement); no further reason given.
+- **D17 old text:** Fonts, the dark palette, the content-block layout and micro-animations are picked by prototype rounds in `../prototypes` before their requirement rows are written.
+
+## 2026-12-08: Prototype content-block-layout settled D18 (D18)
+
+- **D18:** Budhil picked K4 in prototype round 18 (`../prototypes`, `?variant=K4`; README Round 18–18e) as the answer to O4, because plain text on a solid band reads cleanly while the blobs stay alive in the margins. Then they tuned it: the band was widened to hold all text, its opacity was tuned from 0.94 to 0.7 and then 0.5, and the glass went to `{"band":0.5,"tint":0.2,"body":1,"blur":4}`. The contact hover was first Cream, then white at the tint, then the glass's own colour. Its flicker was fixed by fading an always-composited layer instead of toggling `backdrop-filter` on hover. Rejected: K0 rail on bare blobs (today), K1 solid sheet per section with glass labels, K2 one paper sheet with a glass side panel, K3 glass frames around solid sheets, K5 K1 with the labels inside the sheet, and K6 K4 with liquid glass contact items. Budhil ruled that liquid glass is only for the header and the Contact me button. O4 is answered by D18; its row closes at the `grill-requirements` pass, like O1.
+
+## 2026-12-08: Prototype micro-animations settled D19 (D19)
+
+- **D19:** Budhil picked `{"hover":"nudge","press":"ripple","reveal":"off","indicator":"slidedot","page":"circle-tl","click":"ring","thought":"sinkscale"}` in prototype round 19 (`../prototypes`, `?variant=AN5`; README Round 19–19c) as the answer to O5. They chose it from presets AN0 off, AN1 Calm, AN2 Lively, AN3 Glassy and AN4 Playful and a live per-category panel. Along the way they asked for a sliding dot rather than a static one, a click-anywhere burst (they compared sparkle, ring, confetti, splash and stars; ring is the default), a circle from the upper left for page transitions with a terracotta spill when going back (circle-click, spill, spill-click and wipe were also tried), and a press on thought rows. They also asked that the leftover highlight on thought titles be removed. Rejected per category: hover fade/underline/lift; press scale/squish/burst; reveal fade/rise/stagger/label; indicator pill/underline/static dot; page fade/slide/vt and the other circle variants. O5 is answered by D19; its row closes at the `grill-requirements` pass, like O1 and O4.
+
+## 2026-12-08: Added S13, S14 (S13, S14)
+
+- **S13:** new: Click animation toggle: the visitor can switch between click-anywhere animations. Budhil asked for it during the O5 round.
+- **S14:** new: Hidden achievements and easter eggs. Budhil asked for it during the O5 round.
+
+## 2026-12-08: Second grill-requirements pass: prototype picks into rows (R6.5, R8.1, R8.4, R11, R12, R13, N1.4, N1.5, N2.5, X4, D15, D20, D21, O1, O4, O5)
+
+- **O1:** closed: answered by D15 (Newsreader for everything, prototype T3, round 8); rows R11.1–R11.2.
+- **O4:** closed: answered by D18 (K4 band); rows R12.1–R12.4.
+- **O5:** closed: answered by D19 (AN5); rows R13.1–R13.7.
+- **D15:** now Newsreader, self-hosted, for all text. Budhil picked T3 in prototype round 8 as the answer to O1; edited in place, like D6 and D17. Rejected: system sans (shipped), Fraunces headings, Inter, Space Grotesk + Inter, mono labels, Instrument Serif + Sans, Bricolage + Figtree, T3 × T7 mix (clashed).
+- **D15 old text:** Typography uses the system sans stack; no webfont.
+- **D20:** Background motion is the updraft with the round 10 tuner look. Budhil picked it in rounds 9–17 (`?variant=PU`) over the shipped M4; the gap was found at this pass, since VISUAL-IDENTITY had it but no row did. Rejected: keeping M4 float + scroll, scatter, corners, edges, diagonal, horizon, ring, grid, rising horizon, random; making it Stretch.
+- **D21:** Merge mode is by hand. Budhil took the recommended mode; D11's ruleset already sends every change through a PR with CI. Rejected: push + PR, push + watch CI + merge.
+- **R8.1 old text:** Four blobs float and travel with scroll (M4), driven by one `requestAnimationFrame` loop writing `transform`, with no React render per frame | Vitest covers the pure `blobPosition(t, p)`; React profiler shows 0 commits while scrolling | `✅`. Reworded in place to the updraft (D20), back to `⬜`.
+- **R6.5 old text:** Contact: one sentence with email, LinkedIn and GitHub links; a blank link is omitted | Vitest: a blank GitHub value renders no GitHub link | `✅`. Reworded in place to three logo items (round 11–17 contact design), back to `⬜`.
+- **X4 old text:** the visual identity is plain text only; glass is reserved for the header. Now also the Contact me button (D18).
+- **R8.4, R11, R12, R13, N1.4, N1.5, N2.5:** new rows for phase 02: the tuned blob look, typography, band and glass, micro-animations, font loading, animation cost, focus after page transitions. Latin-only font subset added to R11.1.
+
+## 2026-12-08: Decisions for phase 02 (D22, D23, D24, D25, D26, D27, D28, D29)
+
+- **D22:** Phase 02 seams: pure functions plus render smoke tests, visuals by a manual pass. Follows D5 and D12 from phase 01. Rejected: render tests for ripple, ring and nav dot.
+- **D23:** Page transitions on the Web Animations API, ported from AN5: same in Chrome, Safari and Firefox and already tuned. Rejected: View Transitions API (patchy Firefox support, needs re-tuning).
+- **D24:** Font files committed under `public/` so `index.html` can preload a fixed path with no dependency (N1.4). Rejected: `@fontsource-variable/newsreader` (hashed names make preload awkward).
+- **D25:** One shared liquid-glass component for pill, sheet and Contact me; Budhil wants it as modular as possible: change the glass once, all three follow. Rejected: a blur-only sheet as a second style.
+- **D26:** Focus after going back lands on the Thoughts section, where the visitor came from (the back link targets `/#thoughts`). Rejected: the top of the page.
+- **D27:** Transitions also on browser Back/Forward, so going back feels the same either way. Rejected: in-app links only.
+- **D28:** Inline SVG paths for the three logos: no dependency for three icons. Rejected: the `simple-icons` package.
+- **D29:** The band is main-page only, but built as its own shared component so it stays modular. Rejected: one band wrapping every page.
