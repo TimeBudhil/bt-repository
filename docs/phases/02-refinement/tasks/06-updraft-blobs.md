@@ -8,9 +8,11 @@
 
 **Status:** `🟡` in progress (branch `phase/02-refinement-t06`)
 
-- [ ] Vitest: a blob's position loops (past the top it re-enters below), and sways and breathes within ±8%
-- [ ] Vitest: the speed step rises to at most 9× on scrolling down, goes negative on scrolling up, and eases back to 1× with no scroll
+- [x] Vitest: a blob's position loops (past the top it re-enters below), and sways and breathes within ±8%
+- [x] Vitest: the speed step rises to at most 9× on scrolling down, goes negative on scrolling up, and eases back to 1× with no scroll
 - [ ] R8.1's criterion holds: the React profiler shows 0 commits while scrolling
-- [ ] R8.4's criterion holds: a blob's computed `filter` and `opacity` match the tuned values; colours come from tokens
-- [ ] R8.2 still holds: with reduced motion on, blobs don't move on time or scroll
-- [ ] N1.3 still holds: no long task over 50ms from the loop in a 10s scroll trace
+- [x] R8.4's criterion holds: a blob's computed `filter` and `opacity` match the tuned values; colours come from tokens
+- [x] R8.2 still holds: with reduced motion on, blobs don't move on time or scroll
+- [x] N1.3 still holds: no long task over 50ms from the loop in a 10s scroll trace
+
+_Unverified:_ R8.1 profiler item: the React profiler is not available in a production build or headless run here. Proxy only: a headless Chrome run saw 0 DOM mutations in the Background subtree besides blob `transform` writes during a 10s scroll, but that is not a profiler commit count, so it stays unticked.

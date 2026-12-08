@@ -6,28 +6,17 @@
   --bg-mid: #efe1cb;
   --bg-bottom: #ead6bb;
 
-  /* Blobs (decorative) */
-  --blob-terracotta: #e3b58f;
-  --blob-gold: #f2cf7e;
-  --blob-sunset: #e8956b;
-  --blob-sand: #f0cfa9;
-  --blob-blur: 80px;
+  /* Blobs (decorative): the tuned look, 10 of them (VISUAL-IDENTITY) */
+  --blob-terracotta: #f07533;
+  --blob-gold: #f7b05f;
+  --blob-sunset: #f9d796;
+  --blob-sand: #edd3b0;
+  --blob-blur: 65px;
+  --blob-opacity: 0.6;
+  --blob-hue: -5deg;
+  --blob-saturate: 1.5;
   --spill: #f07533;
-  --blob-opacity: 0.7;
   --grain-opacity: 0.12;
-  /* Blob start positions (left, top) and sizes */
-  --blob-terracotta-x: -8vw;
-  --blob-terracotta-y: -12vh;
-  --blob-terracotta-size: 45vw;
-  --blob-gold-x: 62vw;
-  --blob-gold-y: -5vh;
-  --blob-gold-size: 38vw;
-  --blob-sunset-x: 55vw;
-  --blob-sunset-y: 60vh;
-  --blob-sunset-size: 40vw;
-  --blob-sand-x: 5vw;
-  --blob-sand-y: 65vh;
-  --blob-sand-size: 30vw;
 
   /* Band (D18): opacity, how far it runs past the container, edge fades */
   --band-opacity: 0.5;
@@ -123,19 +112,9 @@
 
   --blur-blob: var(--blob-blur);
   --opacity-blob: var(--blob-opacity);
+  --hue-rotate-blob: var(--blob-hue);
+  --saturate-blob: var(--blob-saturate);
   --opacity-grain: var(--grain-opacity);
-  --spacing-blob-terracotta-x: var(--blob-terracotta-x);
-  --spacing-blob-terracotta-y: var(--blob-terracotta-y);
-  --spacing-blob-terracotta-size: var(--blob-terracotta-size);
-  --spacing-blob-gold-x: var(--blob-gold-x);
-  --spacing-blob-gold-y: var(--blob-gold-y);
-  --spacing-blob-gold-size: var(--blob-gold-size);
-  --spacing-blob-sunset-x: var(--blob-sunset-x);
-  --spacing-blob-sunset-y: var(--blob-sunset-y);
-  --spacing-blob-sunset-size: var(--blob-sunset-size);
-  --spacing-blob-sand-x: var(--blob-sand-x);
-  --spacing-blob-sand-y: var(--blob-sand-y);
-  --spacing-blob-sand-size: var(--blob-sand-size);
 
   --opacity-band: var(--band-opacity);
   --spacing-band-overhang: var(--band-overhang);

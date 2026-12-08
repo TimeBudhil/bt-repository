@@ -2,57 +2,50 @@ import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import {
   BLOB_COUNT,
-  blobPosition,
-} from '@/features/background/lib/blob-position'
+  RISE_SPEED,
+  blobLayout,
+  speedStep,
+  startTop,
+  updraftPosition,
+} from '@/features/background/lib/updraft'
 
-/**
- * Blob tokens: `--blob-<name>` colour, `-x`/`-y` start position, `-size`,
- * as utilities. Written out in full so Tailwind sees every class.
- */
-const BLOBS = [
-  {
-    name: 'terracotta',
-    className:
-      'bg-blob-terracotta left-blob-terracotta-x top-blob-terracotta-y size-blob-terracotta-size',
-  },
-  {
-    name: 'gold',
-    className:
-      'bg-blob-gold left-blob-gold-x top-blob-gold-y size-blob-gold-size',
-  },
-  {
-    name: 'sunset',
-    className:
-      'bg-blob-sunset left-blob-sunset-x top-blob-sunset-y size-blob-sunset-size',
-  },
-  {
-    name: 'sand',
-    className:
-      'bg-blob-sand left-blob-sand-x top-blob-sand-y size-blob-sand-size',
-  },
+/** Blob colours: `--blob-<name>` as utilities. Blobs 5-10 reuse them in turn. */
+const COLOURS = [
+  'bg-blob-terracotta',
+  'bg-blob-gold',
+  'bg-blob-sunset',
+  'bg-blob-sand',
 ]
 
-const SMOOTHING = 0.08
+const FILTER =
+  'blur(var(--blob-blur)) hue-rotate(var(--blob-hue)) saturate(var(--blob-saturate))'
+const INDEXES = Array.from({ length: BLOB_COUNT }, (_, i) => i)
+const MAX_FRAME_SECONDS = 0.1
 
-/** Four blurred blobs moved by one rAF loop (transform only, no React state), with the grain overlay above. */
+/** Ten blurred blobs rising in the updraft, moved by one rAF loop (transform only, no React state), with the grain overlay above. */
 export function Background() {
   const refs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
     const reduce = prefersReducedMotion()
     document.documentElement.style.scrollBehavior = reduce ? 'auto' : 'smooth'
-    // D9: reduced motion freezes the blobs at their start positions.
+    // D9: reduced motion freezes the blobs; the loop never starts.
     if (reduce) return
     let raf = 0
-    let p = 0
+    let clock = 0
+    let multiplier = 1
+    let last = performance.now()
+    let lastY = scrollY
     const tick = (now: number) => {
-      const max = document.documentElement.scrollHeight - innerHeight
-      const target = max > 0 ? scrollY / max : 0
-      p += (target - p) * SMOOTHING
+      const dt = Math.min(MAX_FRAME_SECONDS, (now - last) / 1000)
+      multiplier = speedStep(multiplier, scrollY - lastY, innerHeight, dt)
+      clock += dt * RISE_SPEED * multiplier
+      last = now
+      lastY = scrollY
       for (let i = 0; i < BLOB_COUNT; i++) {
         const el = refs.current[i]
         if (!el) continue
-        const b = blobPosition(i, now / 1000, p)
+        const b = updraftPosition(i, clock, now / 1000)
         el.style.transform = `translate(${b.x}vw, ${b.y}vh) scale(${b.scale})`
       }
       raf = requestAnimationFrame(tick)
@@ -66,15 +59,26 @@ export function Background() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
     >
-      {BLOBS.map(({ name, className }, i) => (
-        <div
-          key={name}
-          ref={(el) => {
-            refs.current[i] = el
-          }}
-          className={`absolute rounded-pill opacity-blob blur-blob will-change-transform ${className}`}
-        />
-      ))}
+      {INDEXES.map((i) => {
+        const { cx, size } = blobLayout(i)
+        return (
+          <div
+            key={i}
+            ref={(el) => {
+              refs.current[i] = el
+            }}
+            data-blob
+            className={`absolute rounded-pill opacity-blob will-change-transform ${COLOURS[i % COLOURS.length]}`}
+            style={{
+              left: `${cx - size / 2}vw`,
+              top: startTop(size),
+              width: `${size}vw`,
+              height: `${size}vw`,
+              filter: FILTER,
+            }}
+          />
+        )
+      })}
       <svg className="absolute inset-0 h-full w-full opacity-grain mix-blend-overlay">
         <filter id="grain">
           <feTurbulence

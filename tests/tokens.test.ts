@@ -120,7 +120,12 @@ describe('token file', () => {
     expect(tokens['--bg-bottom']).toBe('#ead6bb')
     expect(tokens['--ink-strong']).toBe('#3b2a1e')
     expect(tokens['--accent']).toBe('#87492a')
-    expect(tokens['--blob-gold']).toBe('#f2cf7e')
+    expect(tokens['--blob-terracotta']).toBe('#f07533')
+    expect(tokens['--blob-gold']).toBe('#f7b05f')
+    expect(tokens['--blob-sunset']).toBe('#f9d796')
+    expect(tokens['--blob-sand']).toBe('#edd3b0')
+    expect(tokens['--blob-blur']).toBe('65px')
+    expect(tokens['--blob-opacity']).toBe('0.6')
   })
 
   it('backs the numeric spacing scale (mt-4, gap-1, ...) with a token', () => {
