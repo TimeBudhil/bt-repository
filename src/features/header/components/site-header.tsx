@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Glass } from '@/components/glass/glass'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { useActiveSection } from '@/features/header/hooks/use-active-section'
+import { useHeaderVisibility } from '@/features/header/hooks/use-header-visibility'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
@@ -23,6 +24,9 @@ export function SiteHeader({
   const active = useActiveSection(items.map((item) => item.id))
   const dialogRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const shown = useHeaderVisibility(headerRef, menuOpen)
   const closedByLinkPick = useRef(false)
 
   // Close first, then scroll, so the jump isn't fighting the modal's scroll lock.
@@ -41,7 +45,11 @@ export function SiteHeader({
   }
 
   return (
-    <header className="sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center">
+    <header
+      ref={headerRef}
+      data-hidden={shown ? undefined : ''}
+      className="site-header sticky top-4 z-40 mx-auto flex w-fit max-w-[calc(100%-2*var(--space-edge))] justify-center"
+    >
       <Glass className="flex items-center gap-1 overflow-x-auto px-2 py-2 text-meta text-ink-strong">
         <a href="/#top" className="rounded-pill px-3 py-1.5 font-semibold">
           {monogram}
@@ -70,6 +78,7 @@ export function SiteHeader({
           onClick={() => {
             closedByLinkPick.current = false
             dialogRef.current?.showModal()
+            setMenuOpen(true)
           }}
           className="rounded-pill px-3 py-1.5 md:hidden"
         >
@@ -81,6 +90,7 @@ export function SiteHeader({
         aria-label="Menu"
         className="menu-sheet"
         onClose={() => {
+          setMenuOpen(false)
           // Esc, Close and backdrop clicks return focus to the Menu button;
           // a picked link leaves it, since the page scrolls to the section.
           if (!closedByLinkPick.current) menuButtonRef.current?.focus()
