@@ -80,10 +80,10 @@ _Last updated: 2026-12-08_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R8.1 | Ten blobs rise up the page in a loop (updraft, about 7.5–14s a lap), swaying and breathing ±8%; scrolling down speeds the rise (up to 9×), scrolling up runs it backwards; one `requestAnimationFrame` loop writes `transform`, with no React render per frame | Vitest covers the pure blob position function; React profiler shows 0 commits while scrolling | `⬜` |
+| R8.1 | Ten blobs rise up the page in a loop (updraft, about 7.5–14s a lap), swaying and breathing ±8%; scrolling down speeds the rise (up to 9×), scrolling up runs it backwards; one `requestAnimationFrame` loop writes `transform`, with no React render per frame | Vitest covers the pure blob position function; React profiler shows 0 commits while scrolling | `🟡` |
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
-| R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `⬜` |
+| R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `🟡` |
 
 ### R9: Build, CI and deploy `🟡`
 
