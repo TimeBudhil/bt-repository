@@ -13,4 +13,6 @@
 - [ ] R13.4's criterion holds: clicking empty space shows the ring at the pointer, gone within 600ms
 - [ ] With reduced motion on, no arrow slides and no Ripple or ring appears
 - [ ] A 10s trace while clicking and scrolling shows no long task over 50ms, and no animation toggles `backdrop-filter`
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
+
+_Unverified:_ the first five items need a browser (hover, press, click, reduced-motion OS setting, a 10s trace); they await the user's browser pass. Built as unit tests for the press rules and Ripple geometry, a render test for the project arrow, and a CSS test that the slides sit in a no-preference query. Ported from AN5: contact links nudge a ↗ (as the prototype does), thought links a →.

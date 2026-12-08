@@ -1,14 +1,15 @@
+import type { Project } from '@/features/projects/types/project'
 import { getFeaturedProjects } from '@/features/projects/lib/load-projects'
 import {
   projectLink,
   projectPeriod,
 } from '@/features/projects/lib/project-format'
 
-/** "Projects": featured projects as rows, in content order. */
-export function ProjectsSection() {
+/** Project rows for the given projects, in the order given. */
+export function ProjectRows({ projects }: { projects: readonly Project[] }) {
   return (
     <ul>
-      {getFeaturedProjects().map((project) => {
+      {projects.map((project) => {
         const href = projectLink(project.links)
         return (
           <li
@@ -22,10 +23,12 @@ export function ProjectsSection() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ink-strong hover:text-accent"
+                    className="project-link text-ink-strong hover:text-accent"
                   >
-                    {project.title}
-                    <span aria-hidden="true"> ↗</span>
+                    {project.title}{' '}
+                    <span aria-hidden="true" className="nudge-arrow">
+                      ↗
+                    </span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
@@ -47,4 +50,9 @@ export function ProjectsSection() {
       })}
     </ul>
   )
+}
+
+/** "Projects": featured projects as rows, in content order. */
+export function ProjectsSection() {
+  return <ProjectRows projects={getFeaturedProjects()} />
 }
