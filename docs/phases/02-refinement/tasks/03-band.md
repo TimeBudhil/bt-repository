@@ -8,10 +8,10 @@
 
 **Status:** `🔵` built, not verified (branch `phase/02-refinement`)
 
-- [ ] R12.1's criterion holds: at 1280px and 375px every line of text sits on the solid part of the Band
+- [x] R12.1's criterion holds: at 1280px and 375px every line of text sits on the solid part of the Band
 - [x] A thought page and the 404 render with no Band
 - [x] The Band's opacity and fade sizes are tokens (D6)
 - [x] The Status line renders with no dot; the hero smoke test is updated and passes
 - [ ] No horizontal scroll at 360px (N3.2); `npm run check` passes
 
-_Unverified:_ R12.1 at 1280px and 375px, and no horizontal scroll at 360px (N3.2): the two allowed headless runs produced no measurement (the Chrome `--dump-dom` run of a measuring page never filled in its result), so the layout was not measured. `npm run check` passes, but the item also needs the 360px scroll check, so it stays unticked.
+_Unverified:_ N3.2: headless check found a 12px horizontal overflow at 360/375px; fixed in review fixes (`overflow-x: clip` on html), needs the user's browser pass. `npm run check` passes.
