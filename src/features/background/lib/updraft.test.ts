@@ -3,6 +3,7 @@ import {
   BLOB_COUNT,
   MAX_MULTIPLIER,
   blobLayout,
+  frozenTransform,
   speedStep,
   updraftPosition,
 } from './updraft'
@@ -107,5 +108,23 @@ describe('speedStep', () => {
     expect(m).toBeGreaterThan(1.5) // not instant
     for (let f = 0; f < 150; f++) m = speedStep(m, 0, vh, 0.016)
     expect(m).toBeCloseTo(1, 1)
+  })
+})
+
+describe('frozenTransform (D9, R8.1)', () => {
+  const y = (i: number) =>
+    Number(/translate\([^,]+, (-?[\d.]+)vh\)/.exec(frozenTransform(i))?.[1])
+
+  it('rests the blobs at visible positions, not at the off-screen start', () => {
+    // Blob centres start at 105vh; a blob is on screen when its rise puts it between 0 and 100vh.
+    const visible = Array.from(
+      { length: BLOB_COUNT },
+      (_, i) => 105 + y(i),
+    ).filter((c) => c >= 0 && c <= 100)
+    expect(visible.length).toBeGreaterThanOrEqual(5)
+  })
+
+  it('is the same on every call', () => {
+    expect(frozenTransform(2)).toBe(frozenTransform(2))
   })
 })

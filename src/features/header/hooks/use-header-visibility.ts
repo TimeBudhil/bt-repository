@@ -15,11 +15,11 @@ export function useHeaderVisibility(
   menuOpen: boolean,
 ) {
   const menuOpenRef = useRef(menuOpen)
-  const apply = useRef<(hidden: boolean) => void>(() => {})
+  const setHidden = useRef<(hidden: boolean) => void>(() => {})
 
   useEffect(() => {
     menuOpenRef.current = menuOpen
-    if (menuOpen) apply.current(false)
+    if (menuOpen) setHidden.current(false)
   }, [menuOpen])
 
   useEffect(() => {
@@ -27,11 +27,11 @@ export function useHeaderVisibility(
     if (!el) return
     let hidden = false
     let prevY = window.scrollY
-    apply.current = (next) => {
+    setHidden.current = (next) => {
       hidden = next
       el.style.transition = prefersReducedMotion()
         ? 'none'
-        : 'transform 300ms ease'
+        : 'transform var(--duration-header-slide) var(--ease-header-slide)'
       el.style.transform = next
         ? 'translateY(var(--header-hide-offset))'
         : 'none'
@@ -51,10 +51,10 @@ export function useHeaderVisibility(
         menuOpen: menuOpenRef.current,
         focusInside,
       })
-      if (next !== hidden) apply.current(next)
+      if (next !== hidden) setHidden.current(next)
       prevY = y
     }
-    const onFocusIn = () => apply.current(false)
+    const onFocusIn = () => setHidden.current(false)
     window.addEventListener('scroll', onScroll, { passive: true })
     el.addEventListener('focusin', onFocusIn)
     return () => {

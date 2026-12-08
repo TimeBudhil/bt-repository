@@ -93,6 +93,13 @@
 
   /* Micro-animations (D19, ported from AN5): transform and opacity only. */
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-header-slide: ease;
+  --ease-press: ease-out;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-dot-fade: 160ms;
+  --duration-thought-spring: 240ms;
+  --duration-thought-press: 90ms;
+  --scale-thought-press: 0.98;
   --duration-nudge: 200ms;
   --nudge-link-x: 3px;
   --nudge-link-y: -3px;
@@ -104,7 +111,7 @@
   --duration-ripple: 520ms;
   --ease-ripple: cubic-bezier(0.2, 0.6, 0.3, 1);
   --ripple-opacity: 0.3;
-  --duration-ring: 620ms;
+  --duration-ring: 560ms;
   --ring-size: 64px;
   --ring-border: 2px;
   --ring-from-scale: 0.15;
@@ -112,6 +119,7 @@
   --ring-colour: var(--accent-decor);
   --z-click-ring: 9997;
   --z-overlay: 45;
+  --z-spill: 9996;
 }
 
 @theme inline {
@@ -214,6 +222,14 @@
   --color-ring: var(--ring-colour);
   --z-index-click-ring: var(--z-click-ring);
   --z-index-overlay: var(--z-overlay);
+  --z-index-spill: var(--z-spill);
+  --ease-header-slide-curve: var(--ease-header-slide);
+  --ease-press-curve: var(--ease-press);
+  --ease-spring-curve: var(--ease-spring);
+  --duration-dot-fade-time: var(--duration-dot-fade);
+  --duration-thought-spring-time: var(--duration-thought-spring);
+  --duration-thought-press-time: var(--duration-thought-press);
+  --scale-thought-press: var(--scale-thought-press);
 }
 
 /* Fixed sand gradient, Newsreader (D15). */
