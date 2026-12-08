@@ -165,7 +165,7 @@ describe('motion tokens', () => {
     expect(parseInt(tokens['--duration-ring'], 10)).toBeLessThanOrEqual(600)
   })
 
-  it('base.css and run-transition use no raw durations or easing curves (D6)', () => {
+  it('base.css and the header hook use no raw durations or easing curves (D6)', () => {
     const files = [
       'src/styles/base.css',
       'src/features/header/hooks/use-header-visibility.ts',
