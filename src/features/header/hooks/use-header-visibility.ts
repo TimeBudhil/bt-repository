@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { RefObject } from 'react'
 import {
   HERO_SELECTOR,
+  headerRevealInstant,
   headerShown,
 } from '@/features/header/lib/header-visibility'
 
@@ -12,7 +13,7 @@ import {
 export function useHeaderVisibility(
   headerRef: RefObject<HTMLElement | null>,
   menuOpen: boolean,
-): boolean {
+): { shown: boolean; instant: boolean } {
   const [scroll, setScroll] = useState({ y: 0, prev: 0, heroBottom: 0 })
   const [focusInside, setFocusInside] = useState(false)
   const [forced, setForced] = useState(false)
@@ -55,7 +56,7 @@ export function useHeaderVisibility(
     }
   }, [headerRef])
 
-  return (
+  const shown =
     forced ||
     headerShown({
       scrollY: scroll.y,
@@ -64,5 +65,5 @@ export function useHeaderVisibility(
       menuOpen,
       focusInside,
     })
-  )
+  return { shown, instant: headerRevealInstant({ forced, focusInside }) }
 }

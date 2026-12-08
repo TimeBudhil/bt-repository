@@ -173,6 +173,10 @@ body {
 .site-header[data-hidden] {
   transform: translateY(var(--header-hide-offset));
 }
+/* Focus (or Tab on the way) reveals it with no slide: focus can't land off-screen. */
+.site-header[data-instant] {
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .site-header {
     transition: none;
