@@ -6,7 +6,7 @@
 
 **Covers:** R11.1, R11.2, N1.4
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/02-refinement-t01`)
 
 - [ ] R11.1's criterion holds: the build output holds the woff2 files, no request goes to a font CDN, and body and name compute to Newsreader
 - [ ] R11.2's criterion holds: computed weight, tracking and size on the name and a project title match; a quote is italic

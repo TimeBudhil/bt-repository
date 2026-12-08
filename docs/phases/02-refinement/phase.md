@@ -1,6 +1,6 @@
 # Phase 02: Refinement
 
-_Written 2026-12-08 · closes R5.6, R8.4, R11, R12, R13 (and rebuilds R6.5, R8.1, listed under 01) · checks N1.4, N1.5, N2.5 · decisions D5, D6, D9, D10, D14, D15, D18, D19, D20, D22, D23, D24, D25, D26, D27, D28, D29 · blocked by: 01 · status `⬜`_
+_Written 2026-12-08 · closes R5.6, R8.4, R11, R12, R13 (and rebuilds R6.5, R8.1, listed under 01) · checks N1.4, N1.5, N2.5 · decisions D5, D6, D9, D10, D14, D15, D18, D19, D20, D22, D23, D24, D25, D26, D27, D28, D29 · blocked by: 01 · status `🟡`_
 
 ## Problem Statement
 
