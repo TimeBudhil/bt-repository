@@ -229,7 +229,7 @@
   --duration-dot-fade-time: var(--duration-dot-fade);
   --duration-thought-spring-time: var(--duration-thought-spring);
   --duration-thought-press-time: var(--duration-thought-press);
-  --scale-thought-press: var(--scale-thought-press);
+  --scale-thought-press-value: var(--scale-thought-press);
 }
 
 /* Fixed sand gradient, Newsreader (D15). */
