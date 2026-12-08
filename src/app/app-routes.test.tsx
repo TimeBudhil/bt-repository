@@ -68,4 +68,11 @@ describe('routes', () => {
     const html = await render('/')
     expect(html).toContain('id="about"')
   })
+
+  it('gives the thought heading and the Thoughts section a focus target (N2.5)', async () => {
+    const thought = await render('/thoughts/first-note')
+    expect(thought).toMatch(/<h1[^>]*id="thought-heading"[^>]*tabindex="-1"/)
+    const home = await render('/')
+    expect(home).toMatch(/<section[^>]*id="thoughts"[^>]*tabindex="-1"/)
+  })
 })
