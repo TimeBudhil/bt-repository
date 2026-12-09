@@ -6,10 +6,10 @@ _Last updated: 2026-12-08_
 
 ## Next
 
-- **Phase 03: Domain and AWS launch (Route 53, S3 + CloudFront):** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5. See [PLAN.md § 03](PLAN.md#03-domain-and-vercel-launch). No phase folder yet.
-- **Next action:** write the phase doc for phase 03 with to-phase-doc. Phase 03 is AWS only: the domain in AWS (Route 53) and hosting on AWS S3 + CloudFront, no Vercel. REQUIREMENTS and PLAN are being amended to match in a separate commit.
-- **After that:** to-tasks on phase 03, then implement-phase 03. No later phases are planned; no phases run in parallel.
-- **Ideas:** the user's own list, "Ideas to consider / tasks for me to do" in [REQUIREMENTS.md](REQUIREMENTS.md) (below Stretch): Discord server links, "connect with me" embedded in the profile, deep-link pages such as photos with descriptions for About / where I'm from. Not in scope until promoted with amend.
+- **Phase 03: Domain and AWS launch:** `⬜`, blocked by nothing (02 is `✅`, merged in PR #8). Closes R9.3, R9.4, R9.5. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch). **Branch:** all phase 03 work (grill, phase doc, tasks) goes on `phase/03-domain-and-aws-launch`, its integration branch; name the phase folder `docs/phases/03-domain-and-aws-launch/` so implement-phase picks that branch up.
+- **Next action:** start phase 03 (deployment) with a light grill session (grill-requirements on the R9.3–R9.5 / D7 / N6.1 deployment rows), then write its phase doc with to-phase-doc. Hosting is AWS only (D7): domain and DNS in Route 53, a private S3 bucket behind CloudFront, TLS from ACM, GitHub Actions deploying `main` (R9.3, D11), under $2/month apart from the domain (N6.1). No phase folder yet.
+- **After that:** to-tasks and implement-phase on 03. No later phases are planned; Stretch items wait until after launch ([PLAN.md § Not planned](PLAN.md#not-planned)).
+- **Ideas:** Budhil's own list, [REQUIREMENTS.md § Ideas to consider / tasks for me to do](REQUIREMENTS.md#ideas-to-consider--tasks-for-me-to-do): Discord server links, "connect with me" in the profile, deep-link pages (for example photos with descriptions for About / where I'm from). Not in scope until promoted with amend.
 
 ## Open questions
 
@@ -47,5 +47,5 @@ Bump `_Last updated_` in each doc you change.
 | [GLOSSARY.md](GLOSSARY.md) | Domain terms |
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
-| [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Now: none (01 and 02 archived; 03 has no folder yet) |
+| [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 and 02 are archived; 03 has no folder yet |
