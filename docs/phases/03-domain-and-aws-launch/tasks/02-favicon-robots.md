@@ -8,8 +8,10 @@
 
 **Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t02`)
 
-- [ ] The built `index.html` links the SVG favicon and the apple-touch icon
+- [x] The built `index.html` links the SVG favicon and the apple-touch icon
 - [ ] The favicon SVG shows the BT monogram on sand in `npm run dev`'s browser tab
-- [ ] The apple-touch PNG is 180×180 and is in the build output
-- [ ] The built robots.txt has `Disallow: /` for each listed AI crawler and no rule for Googlebot or Bingbot, and names no sitemap
-- [ ] `npm run check` passes
+- [x] The apple-touch PNG is 180×180 and is in the build output
+- [x] The built robots.txt has `Disallow: /` for each listed AI crawler and no rule for Googlebot or Bingbot, and names no sitemap
+- [x] `npm run check` passes
+
+_Unverified:_ the favicon in `npm run dev`'s browser tab: the user checks it in the browser (no headless runs). The SVG source and the 180x180 PNG were checked as files only.
