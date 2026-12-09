@@ -1,6 +1,6 @@
 # bt-portfolio: Requirements
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-09_
 
 ## Summary
 
@@ -291,7 +291,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D39:** robots.txt allows search engines and disallows known AI crawlers; a thought page adds `<meta name="robots" content="noindex">` in JavaScript and removes it on leaving, since the CloudFront Free plan only offers managed response headers policies; no sitemap.
 - **D40:** CloudFront's managed SecurityHeadersPolicy is attached to the default cache behaviour, the only one.
 - **D41:** A failed deploy is reported only by GitHub's failed-workflow email; no uptime monitoring.
-- **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo variables, not secrets; the deploy job runs `npm run build` only, since `main` already passed `check`.
+- **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo secrets, not variables; the deploy job runs `npm run build` only, since `main` already passed `check`.
 - **D43:** One static 1200×630 OG card in `public/` and site-wide OG and canonical tags in `index.html`; thought pages set `document.title` in JavaScript; no prerendering.
 - **D44:** The CloudFront Function's source is one committed JS file written for the CloudFront Functions runtime, with a Vitest test of its handler; the deploy guide says to paste it into the console.
 - **D45:** The deploy job uploads hashed `/assets` and `/fonts` first, then `index.html` and the other root files, and deletes stale files last.

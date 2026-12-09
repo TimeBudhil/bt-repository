@@ -239,3 +239,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D39 old text:** robots.txt allows search engines and disallows known AI crawlers; a `/thoughts/*` cache behaviour adds `X-Robots-Tag: noindex` through a response headers policy; no sitemap.
 - **D40:** now: CloudFront's managed SecurityHeadersPolicy is attached to the default cache behaviour, the only one. The CloudFront Free plan (D38) can't attach a custom response headers policy, so the /thoughts/* behaviour with X-Robots-Tag: noindex can't be built; Budhil chose a JavaScript robots meta tag instead. Rejected: A second CloudFront Function on viewer response adding X-Robots-Tag; dropping noindex (letting thoughts be indexed).
 - **D40 old text:** CloudFront's managed SecurityHeadersPolicy is attached to every cache behaviour (the `/thoughts/*` policy includes the same headers).
+
+## 2026-12-09: Amended D42 (D42)
+
+- **D42:** now: The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo secrets, not variables; the deploy job runs `npm run build` only, since `main` already passed `check`. Secrets are more secure for sensitive information (Budhil). Rejected: GitHub repo variables (the old D42).
+- **D42 old text:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo variables, not secrets; the deploy job runs `npm run build` only, since `main` already passed `check`.
