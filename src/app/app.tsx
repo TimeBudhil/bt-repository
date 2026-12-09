@@ -16,7 +16,7 @@ import { Hero } from '@/features/hero/components/hero'
 import { useRouteTransitions } from '@/features/transitions/hooks/use-route-transitions'
 import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
-import { profileMonogram } from '@/lib/profile-meta'
+import { profileMonogram, profileTitle } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
 import { sectionNavItems, sections } from '@/app/sections/sections'
 
@@ -85,7 +85,7 @@ export function AppRoutes() {
           path="thoughts/:slug"
           element={
             <Suspense fallback={null}>
-              <ThoughtPage />
+              <ThoughtPage profileTitle={profileTitle(getProfile())} />
             </Suspense>
           }
         />

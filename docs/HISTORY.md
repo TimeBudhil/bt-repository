@@ -225,3 +225,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 ## 2026-12-08: Deploy defaults for phase 03 (D52)
 
 - **D52:** one deploy at a time, and root files uploaded `no-cache`. Two overlapping deploys could mix files in the bucket. Budhil chose no-cache because the extra requests are still free on the Free plan (D38), so changes show up right away. Rejected: a 1-day cache for root files.
+
+## 2026-12-08: Amended N7.1 (N7.1)
+
+- **N7.1:** now: Every response carries CloudFront's managed security headers (HSTS, nosniff, frame sameorigin, referrer policy) | criterion: `curl -I` on production shows `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN` and `referrer-policy`. D40 attaches CloudFront's managed SecurityHeadersPolicy, which sends X-Frame-Options: SAMEORIGIN, not DENY; Budhil chose to keep the managed policy and match N7.1 to it. Rejected: Amend D40 and use a custom response headers policy with DENY on both behaviours.
+- **N7.1 old text:** Every response carries CloudFront's managed security headers (HSTS, nosniff, frame deny, referrer policy) | criterion: `curl -I` on production shows `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: DENY` and `referrer-policy`

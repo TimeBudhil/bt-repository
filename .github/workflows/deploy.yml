@@ -1,0 +1,83 @@
+# Deploys the site when a GitHub Release is published (D34, F1).
+#
+# Repo variables this workflow reads (Settings > Actions > Variables tab).
+# Plain repo variables (D42):
+#   AWS_DEPLOY_ROLE_ARN          ARN of the GitHub OIDC deploy role
+#   S3_BUCKET                    name of the site bucket (us-east-1)
+#   CLOUDFRONT_DISTRIBUTION_ID   ID of the CloudFront distribution
+name: deploy
+
+on:
+  release:
+    types: [published]
+
+# One deploy at a time; a second release waits instead of cancelling (D52).
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # OIDC sign-in to AWS (D31)
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history so the tagged commit can be compared with main (R9.6).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require the release commit to be on main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Release commit $GITHUB_SHA is not on main; nothing was uploaded."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload to S3 and invalidate CloudFront
+        env:
+          B: ${{ vars.S3_BUCKET }}
+          DIST: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+
+          # 1. Hashed assets first, so index.html never points at a missing file (D45).
+          aws s3 sync dist/assets "s3://$B/assets" \
+            --cache-control "max-age=31536000, immutable"
+
+          # 2. Fonts, cached for a week (D36).
+          aws s3 sync dist/fonts "s3://$B/fonts" \
+            --cache-control "max-age=604800"
+
+          # 3. Root files (index.html, robots.txt, favicons, OG card) last, never cached (D45, D52).
+          aws s3 sync dist "s3://$B" \
+            --exclude "assets/*" --exclude "fonts/*" \
+            --cache-control "no-cache"
+
+          # 4. Delete files no longer in the build (D35). Every local file is already
+          #    in the bucket with the right headers, so --size-only makes this pass
+          #    upload nothing (a path present on both sides with equal size is skipped);
+          #    without it, sync could compare mtimes and re-upload with default headers.
+          aws s3 sync dist "s3://$B" --delete --size-only
+
+          # 5. Drop cached copies so the new release shows at once (D36).
+          aws cloudfront create-invalidation \
+            --distribution-id "$DIST" --paths "/*"

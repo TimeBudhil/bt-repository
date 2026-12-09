@@ -67,6 +67,17 @@ export default defineConfig([
     },
   },
   {
+    // CloudFront Function source: a plain script (JS 2.0 runtime) whose
+    // top-level `handler` is called by CloudFront, not exported.
+    files: ['infra/**/*.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: {},
+    },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     plugins: { 'import-x': importX, 'check-file': checkFile },
     settings: {

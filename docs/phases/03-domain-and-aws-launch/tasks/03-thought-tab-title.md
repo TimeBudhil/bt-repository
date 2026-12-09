@@ -6,9 +6,9 @@
 
 **Covers:** N4.1 [thought title]
 
-**Status:** `⬜` ready
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
-- [ ] Opening a thought shows `<thought title> · Budhil Thijm` in the tab
-- [ ] Going back to the main page shows `Budhil Thijm` again
-- [ ] Opening an unknown slug doesn't leave a thought's title in the tab
-- [ ] `npm run check` passes
+- [x] Opening a thought shows `<thought title> · Budhil Thijm` in the tab
+- [x] Going back to the main page shows `Budhil Thijm` again
+- [x] Opening an unknown slug doesn't leave a thought's title in the tab
+- [x] `npm run check` passes

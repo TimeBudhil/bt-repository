@@ -6,10 +6,10 @@
 
 **Covers:** R9.3 [workflow], R9.6, R9.7 [upload headers]
 
-**Status:** `⬜` ready
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
-- [ ] The workflow triggers only on `release: published`, has a concurrency group that queues a second deploy, and grants `id-token: write`
-- [ ] Its first step checks out full history and fails when the release commit isn't an ancestor of `main`
-- [ ] The role ARN, bucket and distribution ID come from repo variables; the workflow names no secret and no access key
-- [ ] Uploads run in D45 order with the D36 and D52 Cache-Control values, stale files are deleted last, and `/*` is invalidated
-- [ ] The workflow file passes a YAML lint and `npm run check` passes
+- [x] The workflow triggers only on `release: published`, has a concurrency group that queues a second deploy, and grants `id-token: write`
+- [x] Its first step checks out full history and fails when the release commit isn't an ancestor of `main`
+- [x] The role ARN, bucket and distribution ID come from repo variables; the workflow names no secret and no access key
+- [x] Uploads run in D45 order with the D36 and D52 Cache-Control values, stale files are deleted last, and `/*` is invalidated
+- [x] The workflow file passes a YAML lint and `npm run check` passes
