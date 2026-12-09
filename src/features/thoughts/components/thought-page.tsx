@@ -32,6 +32,19 @@ export default function ThoughtPage({
     }
   }, [title, profileTitle])
 
+  // Keep thought pages out of search results with a robots meta tag, removed
+  // on leaving so the main page stays indexable (N4.4, D39).
+  useEffect(() => {
+    if (!title) return
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => {
+      meta.remove()
+    }
+  }, [title])
+
   if (!thought) return <NotFoundPage />
 
   return (
