@@ -244,3 +244,8 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 
 - **D42:** now: The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo secrets, not variables; the deploy job runs `npm run build` only, since `main` already passed `check`. Secrets are more secure for sensitive information (Budhil). Rejected: GitHub repo variables (the old D42).
 - **D42 old text:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo variables, not secrets; the deploy job runs `npm run build` only, since `main` already passed `check`.
+
+## 2026-12-09: Amended N7.3 (N7.3)
+
+- **N7.3:** now: The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | criterion: The role's trust policy names `repo:TimeBudhil@71571047/bt-repository@1487207396:ref:refs/tags/v*` (the repo's immutable OIDC subject); its permissions list only those actions and resources; the GitHub repo has no AWS key secrets. The repo uses GitHub's immutable OIDC subject (owner and repo IDs in the sub claim), so the plain repo:TimeBudhil/bt-repository subject was refused by AssumeRoleWithWebIdentity on the first v1.0.0 deploy.
+- **N7.3 old text:** The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | criterion: The role's trust policy names `repo:TimeBudhil/bt-repository:ref:refs/tags/v*`; its permissions list only those actions and resources; the GitHub repo has no AWS key secrets
