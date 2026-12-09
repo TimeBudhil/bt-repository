@@ -12,4 +12,6 @@
 - [ ] The favicon SVG shows the BT monogram on sand in `npm run dev`'s browser tab
 - [x] The apple-touch PNG is 180×180 and is in the build output
 - [x] The built robots.txt has `Disallow: /` for each listed AI crawler and no rule for Googlebot or Bingbot, and names no sitemap
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
+
+_Unverified:_ the favicon in `npm run dev`'s browser tab: the user checks it in the browser (no headless runs). The SVG source and the 180x180 PNG were checked as files only.
