@@ -6,9 +6,9 @@
 
 **Covers:** R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, N4.4, N6.1, N7.1, N7.2, N7.3
 
-**Status:** `⬜` ready
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
-- [ ] Every step of the deploy guide is done in the console
-- [ ] Publishing `v1.0.0` runs the deploy workflow to green
-- [ ] https://www.budhilthijm.com serves the site in a browser
-- [ ] The deploy guide's curl checklist has been run once by hand, and any fix found is written back into the guide
+- [x] Every step of the deploy guide is done in the console
+- [x] Publishing `v1.0.0` runs the deploy workflow to green
+- [x] https://www.budhilthijm.com serves the site in a browser
+- [x] The deploy guide's curl checklist has been run once by hand, and any fix found is written back into the guide
