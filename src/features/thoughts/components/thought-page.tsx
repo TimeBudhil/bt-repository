@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
 import { NotFoundPage } from '@/components/not-found-page'
@@ -10,9 +11,27 @@ import { formatThoughtDate } from '@/features/thoughts/lib/thought-date'
  * One thought at `/thoughts/:slug`. Imports the bodies, so it is only ever
  * loaded lazily (R7.4); an unknown slug shows the 404 (R7.3).
  */
-export default function ThoughtPage() {
+export default function ThoughtPage({
+  profileTitle,
+}: {
+  /** The site's base tab title, from the profile title helper (R3.4). */
+  profileTitle: string
+}) {
   const { slug = '' } = useParams()
   const thought = getThoughts().getBySlug(slug)
+  const title = thought?.title
+
+  // Tab title `<thought title> · <profile name>`; leaving restores the profile
+  // title (D47, R3.4).
+  useEffect(() => {
+    if (!title) return
+    const base = profileTitle
+    document.title = `${title} · ${base}`
+    return () => {
+      document.title = base
+    }
+  }, [title, profileTitle])
+
   if (!thought) return <NotFoundPage />
 
   return (
