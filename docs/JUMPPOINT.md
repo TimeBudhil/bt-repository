@@ -6,10 +6,9 @@ _Last updated: 2026-12-08_
 
 ## Next
 
-- **Phase 03: Domain and AWS launch (Route 53, S3 + CloudFront):** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5. See [PLAN.md § 03](PLAN.md#03-domain-and-vercel-launch). No phase folder yet.
-- **Next action:** write the phase doc for phase 03 with to-phase-doc. Phase 03 is AWS only: the domain in AWS (Route 53) and hosting on AWS S3 + CloudFront, no Vercel. REQUIREMENTS and PLAN are being amended to match in a separate commit.
-- **After that:** to-tasks on phase 03, then implement-phase 03. No later phases are planned; no phases run in parallel.
-- **Ideas:** the user's own list, "Ideas to consider / tasks for me to do" in [REQUIREMENTS.md](REQUIREMENTS.md) (below Stretch): Discord server links, "connect with me" embedded in the profile, deep-link pages such as photos with descriptions for About / where I'm from. Not in scope until promoted with amend.
+- **Phase 03: Domain and AWS launch:** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch).
+- **Next action:** run `/budhilthijm-skills:implement-phase 03 01 02 03 04 05 06` (tasks 01–06 only), then merge the phase branch into main. Task 07 (AWS console setup + v1.0.0 release) is done by hand by Budhil, then a break; task 08 (tests and verification) only after Budhil confirms. Context: [phases/03-domain-and-aws-launch/phase.md](phases/03-domain-and-aws-launch/phase.md).
+- **After that:** nothing is planned past phase 03; the Stretch items under "Not planned" in [PLAN.md](PLAN.md) need `/amend` to join a new phase.
 
 ## Open questions
 
@@ -48,4 +47,4 @@ Bump `_Last updated_` in each doc you change.
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
 | [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Now: none (01 and 02 archived; 03 has no folder yet) |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 03 has a folder with 8 tasks, all `⬜` ready (01–05 on the frontier) |
