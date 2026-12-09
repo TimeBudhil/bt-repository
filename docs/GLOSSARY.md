@@ -16,6 +16,7 @@ _Last updated: 2026-12-08_
 | Contact me button | Liquid-glass button under the status line that scrolls to Contact | CTA |
 | Content loader | A feature's `lib/load-<content>.ts`, exporting pure `parseX(raw)` and cached `getX()` | data fetcher |
 | Dark theme | The dark palette, one `[data-theme='dark']` token block (S8, stretch); light stays the default | dark mode, Dusk theme |
+| Deploy job | The GitHub Actions job that runs on `main` after a merge: builds the site, syncs it to S3 and invalidates CloudFront (R9.3, D11) | Vercel deploy |
 | Endorsement | One quote entry (name, role, quote) shown in Kind words | testimonial, review |
 | Feature | One folder in `src/features/<name>/` owning a section's components, loader and types | module |
 | Featured project | A project with `featured: true`; only these show on the main page | |

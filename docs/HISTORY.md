@@ -175,3 +175,11 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **S6 old text:** free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
 
 - Follow-up to the entry above (same reason, by hand, not IDs): S6 renamed "Vercel Web Analytics" → "Visit analytics"; Summary constraints "Hosted on Vercel, with the domain registered in AWS Route 53 (D7). $0/month apart from the domain fee." → "Hosted on AWS (S3 + CloudFront), with the domain in Route 53 (D7). Under $2/month apart from the domain fee (N6.1)."; N skipped-areas "Vercel's CDN" → "CloudFront"; PLAN phase 03 renamed "Domain and Vercel launch" → "Domain and AWS launch".
+
+## 2026-12-08: Light grill pass for phase 03 deployment (D30, D31, D32, D33)
+
+- **D30:** the domain isn't bought yet, so phase 03 registers it in Route 53. Rejected: buying at another registrar and moving DNS (one provider, per the AWS-only amend).
+- **D31:** OIDC role for the deploy job: no long-lived keys to store or rotate. Rejected: IAM user access keys as GitHub secrets.
+- **D32:** console by hand: fastest for one small site, as PLAN already planned. Rejected: AWS CDK (TypeScript), a CloudFormation YAML template.
+- **D33:** CloudFront Function: keeps real 404s for missing assets and handles the apex-to-www redirect in the same place. Rejected: CloudFront custom error responses mapping 403/404 to /index.html with 200.
+- Considered and not added: R9.6 cache headers (hashed assets immutable, index.html no-cache); Budhil left them to the phase doc.

@@ -248,6 +248,10 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D27:** Page transitions play on in-app navigation and browser Back/Forward between the main page and a thought; not on first load, refresh or the 404.
 - **D28:** Contact logos are inline Simple Icons SVG paths in the contact feature, coloured by `--ink-strong`; no icon dependency.
 - **D29:** The band is a shared component used on the main page only; thought pages and the 404 have no band.
+- **D30:** budhilthijm.com isn't registered yet; phase 03 registers it in Route 53, which also creates its hosted zone.
+- **D31:** The deploy job signs in to AWS with a GitHub OIDC role scoped to this repo's `main` branch, the site bucket and the distribution; no long-lived access keys.
+- **D32:** AWS resources (bucket, distribution, certificate, DNS records, OIDC role, budget) are created by hand in the AWS console from the phase doc's action steps; no infrastructure-as-code.
+- **D33:** A CloudFront viewer-request function rewrites extensionless paths to `/index.html` (R9.5), so missing assets still return a real 404, and redirects the apex domain to www (R9.4).
 
 ## Open Questions
 
