@@ -6,7 +6,7 @@
 
 **Covers:** R9.3 [workflow], R9.6, R9.7 [upload headers]
 
-**Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t05`)
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
 - [x] The workflow triggers only on `release: published`, has a concurrency group that queues a second deploy, and grants `id-token: write`
 - [x] Its first step checks out full history and fails when the release commit isn't an ancestor of `main`
