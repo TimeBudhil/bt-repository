@@ -6,11 +6,9 @@
 
 **Covers:** N4.1 [thought title]
 
-**Status:** `🔵` built, not verified (branch `phase/03-domain-and-aws-launch`)
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
-- [ ] Opening a thought shows `<thought title> · Budhil Thijm` in the tab
-- [ ] Going back to the main page shows `Budhil Thijm` again
-- [ ] Opening an unknown slug doesn't leave a thought's title in the tab
+- [x] Opening a thought shows `<thought title> · Budhil Thijm` in the tab
+- [x] Going back to the main page shows `Budhil Thijm` again
+- [x] Opening an unknown slug doesn't leave a thought's title in the tab
 - [x] `npm run check` passes
-
-_Unverified:_ the first three items are browser-tab checks that the user verifies in `npm run dev`: open `/thoughts/<slug>` and read the tab (expect `<thought title> · Budhil Thijm`), click "Back to thoughts" (expect `Budhil Thijm`), then open `/thoughts/nope` (expect `Budhil Thijm`, no thought title).
