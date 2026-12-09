@@ -1,7 +1,7 @@
 # Deploys the site when a GitHub Release is published (D34, F1).
 #
-# Repo variables this workflow reads (Settings > Actions > Variables tab).
-# Plain repo variables (D42):
+# Repo secrets this workflow reads (Settings > Secrets and variables >
+# Actions > Secrets tab) (D42):
 #   AWS_DEPLOY_ROLE_ARN          ARN of the GitHub OIDC deploy role
 #   S3_BUCKET                    name of the site bucket (us-east-1)
 #   CLOUDFRONT_DISTRIBUTION_ID   ID of the CloudFront distribution
@@ -49,13 +49,13 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Upload to S3 and invalidate CloudFront
         env:
-          B: ${{ vars.S3_BUCKET }}
-          DIST: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+          B: ${{ secrets.S3_BUCKET }}
+          DIST: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           set -euo pipefail
 

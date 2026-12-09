@@ -1,6 +1,6 @@
 # bt-portfolio: Requirements
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-09_
 
 ## Summary
 
@@ -223,7 +223,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the OG card for the main URL; a thought page's tab shows its title | `⬜` |
 | N4.2 | The site has a favicon | `curl -I` on the favicon on production returns 200; the browser tab shows the BT icon | `⬜` |
 | N4.3 | robots.txt lets search engines crawl and tells known AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot and similar) to stay out | Production `/robots.txt` has `Disallow: /` for each listed AI crawler and none for Googlebot or Bingbot | `⬜` |
-| N4.4 | Thought pages are kept out of search results | `curl -I https://www.budhilthijm.com/thoughts/<slug>` shows `x-robots-tag: noindex`; the main page doesn't | `⬜` |
+| N4.4 | Thought pages are kept out of search results by a robots `noindex` meta tag the thought page adds | On production, an open `/thoughts/<slug>` has `<meta name="robots" content="noindex">` in its head (devtools, or Search Console URL inspection); the main page has none | `⬜` |
 
 ### N5: Maintainability `✅`
 
@@ -288,10 +288,10 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D36:** Cache-Control is set per upload group: hashed `/assets/*` `max-age=31536000, immutable`; `index.html` `no-cache`; `/fonts/*` `max-age=604800`; every deploy invalidates `/*`.
 - **D37:** The bucket policy also grants the distribution's origin access control `s3:ListBucket`, so S3 answers 404 for a missing file.
 - **D38:** The distribution uses CloudFront's flat-rate Free plan ($0, no overage charges, basic WAF and DDoS protection).
-- **D39:** robots.txt allows search engines and disallows known AI crawlers; a `/thoughts/*` cache behaviour adds `X-Robots-Tag: noindex` through a response headers policy; no sitemap.
-- **D40:** CloudFront's managed SecurityHeadersPolicy is attached to every cache behaviour (the `/thoughts/*` policy includes the same headers).
+- **D39:** robots.txt allows search engines and disallows known AI crawlers; a thought page adds `<meta name="robots" content="noindex">` in JavaScript and removes it on leaving, since the CloudFront Free plan only offers managed response headers policies; no sitemap.
+- **D40:** CloudFront's managed SecurityHeadersPolicy is attached to the default cache behaviour, the only one.
 - **D41:** A failed deploy is reported only by GitHub's failed-workflow email; no uptime monitoring.
-- **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo variables, not secrets; the deploy job runs `npm run build` only, since `main` already passed `check`.
+- **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo secrets, not variables; the deploy job runs `npm run build` only, since `main` already passed `check`.
 - **D43:** One static 1200×630 OG card in `public/` and site-wide OG and canonical tags in `index.html`; thought pages set `document.title` in JavaScript; no prerendering.
 - **D44:** The CloudFront Function's source is one committed JS file written for the CloudFront Functions runtime, with a Vitest test of its handler; the deploy guide says to paste it into the console.
 - **D45:** The deploy job uploads hashed `/assets` and `/fonts` first, then `index.html` and the other root files, and deletes stale files last.
