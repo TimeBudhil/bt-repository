@@ -1,18 +1,29 @@
-export type SectionVisibility = { id: string; isIntersecting: boolean }
+export type SectionVisibility = {
+  id: string
+  isIntersecting: boolean
+  /** True when the section lies wholly below the band (the reader is above it). */
+  belowBand?: boolean
+}
 
 /**
  * The active section id after a batch of observer entries. The last section
  * entering the viewport band wins; if the current one leaves and none enters,
- * nothing is active (the reader is above the first section).
+ * the current one stays active through the gap, except when the first
+ * section leaves downward (the reader is above it, in the hero).
  */
 export function nextActiveSection(
   current: string,
   entries: readonly SectionVisibility[],
+  ids: readonly string[] = [],
 ): string {
   const entering = entries.filter((entry) => entry.isIntersecting).at(-1)
   if (entering) return entering.id
-  const leftCurrent = entries.some(
-    (entry) => entry.id === current && !entry.isIntersecting,
+  const aboveFirst = entries.some(
+    (entry) =>
+      entry.id === current &&
+      entry.id === ids[0] &&
+      !entry.isIntersecting &&
+      entry.belowBand,
   )
-  return leftCurrent ? '' : current
+  return aboveFirst ? '' : current
 }

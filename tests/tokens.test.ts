@@ -34,12 +34,7 @@ function sourceFiles(dir: string): string[] {
  * Hits that are not palette colours, by file. Keep this list short and say
  * why: anything here bypasses the token rule.
  */
-const NOT_PALETTE: Record<string, { hit: string; why: string }> = {
-  'src/components/glass/glass-filter.tsx': {
-    hit: 'color(',
-    why: 'displacement-map channel values (red = x shift, green = y shift) inside an SVG data URL, where CSS variables cannot reach',
-  },
-}
+const NOT_PALETTE: Record<string, { hit: string; why: string }> = {}
 
 describe('colour literal scan (R4.1)', () => {
   it('finds none in src outside the tokens file', () => {
@@ -125,7 +120,12 @@ describe('token file', () => {
     expect(tokens['--bg-bottom']).toBe('#ead6bb')
     expect(tokens['--ink-strong']).toBe('#3b2a1e')
     expect(tokens['--accent']).toBe('#87492a')
-    expect(tokens['--blob-gold']).toBe('#f2cf7e')
+    expect(tokens['--blob-terracotta']).toBe('#f07533')
+    expect(tokens['--blob-gold']).toBe('#f7b05f')
+    expect(tokens['--blob-sunset']).toBe('#f9d796')
+    expect(tokens['--blob-sand']).toBe('#edd3b0')
+    expect(tokens['--blob-blur']).toBe('65px')
+    expect(tokens['--blob-opacity']).toBe('0.6')
   })
 
   it('backs the numeric spacing scale (mt-4, gap-1, ...) with a token', () => {
@@ -137,7 +137,7 @@ describe('token file', () => {
   it('maps every token into @theme via var() so theme blocks recolour it (R4.2)', () => {
     const theme = /@theme inline\s*\{([^}]*)\}/.exec(tokensCss)?.[1] ?? ''
     expect(theme).toContain('--color-ink-strong: var(--ink-strong)')
-    expect(theme).toContain('--font-sans: var(--font-sans-stack)')
+    expect(theme).toContain('--font-sans: var(--font-body)')
     const literals = theme
       .split('\n')
       .filter((l) => l.includes('--color-') && !l.includes('var(--'))
@@ -155,6 +155,29 @@ describe('token file', () => {
     )
     const unmapped = Object.keys(tokens).filter((name) => !read.has(name))
     expect(unmapped).toEqual([])
+  })
+})
+
+describe('motion tokens', () => {
+  const tokens = rootTokens(tokensCss)
+
+  it('the Click ring is gone within 600ms (R13.4)', () => {
+    expect(parseInt(tokens['--duration-ring'], 10)).toBeLessThanOrEqual(600)
+  })
+
+  it('base.css and the header hook use no raw durations or easing curves (D6)', () => {
+    const files = [
+      'src/styles/base.css',
+      'src/features/header/hooks/use-header-visibility.ts',
+    ]
+    const hits = files.flatMap((f) =>
+      [
+        ...readFileSync(join(root, f), 'utf8').matchAll(
+          /\d+ms|cubic-bezier\(/g,
+        ),
+      ].map((m) => `${f}: ${m[0]}`),
+    )
+    expect(hits).toEqual([])
   })
 })
 

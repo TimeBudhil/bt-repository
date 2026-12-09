@@ -24,6 +24,12 @@ describe('section selectors', () => {
     expect(selectNavItems(b).map((n) => n.label)).toEqual(['C', 'A', 'B'])
   })
 
+  it('uses navLabel for the nav item while the section keeps its label', () => {
+    const list = [entry('a', { navLabel: 'Alpha' })]
+    expect(selectNavItems(list)[0].label).toBe('Alpha')
+    expect(selectVisibleSections(list)[0].label).toBe('A')
+  })
+
   it('leaves a hidden entry out of sections and nav items', () => {
     const list = [entry('a'), entry('b', { hidden: true })]
     expect(ids(selectVisibleSections(list))).toEqual(['a'])

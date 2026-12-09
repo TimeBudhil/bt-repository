@@ -68,4 +68,23 @@ describe('routes', () => {
     const html = await render('/')
     expect(html).toContain('id="about"')
   })
+
+  it('puts the Band behind the Hero and every section on the main page only (D18, D29)', async () => {
+    const home = await render('/')
+    expect(home.match(/data-band/g)).toHaveLength(1)
+    const band = home.indexOf('data-band')
+    expect(band).toBeLessThan(home.indexOf('<h1'))
+    expect(band).toBeLessThan(home.indexOf('id="about"'))
+    expect(band).toBeLessThan(home.indexOf('id="contact"'))
+    for (const path of ['/thoughts/first-note', '/nope']) {
+      expect(await render(path)).not.toContain('data-band')
+    }
+  })
+
+  it('gives the thought heading and the Thoughts section a focus target (N2.5)', async () => {
+    const thought = await render('/thoughts/first-note')
+    expect(thought).toMatch(/<h1[^>]*id="thought-heading"[^>]*tabindex="-1"/)
+    const home = await render('/')
+    expect(home).toMatch(/<section[^>]*id="thoughts"[^>]*tabindex="-1"/)
+  })
 })

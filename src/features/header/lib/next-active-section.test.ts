@@ -14,12 +14,6 @@ describe('nextActiveSection', () => {
     ).toBe('projects')
   })
 
-  it('clears the highlight when the current section leaves and none enters', () => {
-    expect(
-      nextActiveSection('about', [{ id: 'about', isIntersecting: false }]),
-    ).toBe('')
-  })
-
   it('hands over when one section leaves as the next enters', () => {
     expect(
       nextActiveSection('about', [
@@ -36,5 +30,29 @@ describe('nextActiveSection', () => {
         { id: 'projects', isIntersecting: true },
       ]),
     ).toBe('projects')
+  })
+
+  describe('scrolling up through the gap between sections', () => {
+    const ids = ['about', 'projects']
+
+    it('keeps the current section when it leaves downward and the one above has not entered yet', () => {
+      expect(
+        nextActiveSection(
+          'projects',
+          [{ id: 'projects', isIntersecting: false, belowBand: true }],
+          ids,
+        ),
+      ).toBe('projects')
+    })
+
+    it('clears only when the first section leaves downward (reader is in the hero)', () => {
+      expect(
+        nextActiveSection(
+          'about',
+          [{ id: 'about', isIntersecting: false, belowBand: true }],
+          ids,
+        ),
+      ).toBe('')
+    })
   })
 })

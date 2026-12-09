@@ -91,11 +91,11 @@ describe('App', () => {
     }
   })
 
-  it('renders Contact as one sentence of links', () => {
+  it('renders Contact as logo items linking out', () => {
     const match = html.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)
     expect(match).not.toBeNull()
     const section = match![0]
-    expect(section.match(/<p[\s>]/g)).toHaveLength(1)
+    expect(section.match(/<svg/g)?.length).toBeGreaterThanOrEqual(1)
     const { email, github, linkedin } = getContact()
     expect(section).toContain(`href="mailto:${escape(email)}"`)
     if (github) expect(section).toContain(`href="${escape(github)}"`)
@@ -103,7 +103,9 @@ describe('App', () => {
   })
 
   it('opens with a skip link that targets the main content', () => {
-    expect(html).toMatch(/^<a href="#main"[^>]*>Skip to content<\/a>/)
+    // First thing in the page, inside the overlay slot that stays empty off a transition.
+    expect(html).toMatch(/^<div><a href="#main"[^>]*>Skip to content<\/a>/)
+    expect(html).not.toContain('data-overlay')
     expect(html).toContain('<main id="main"')
   })
 

@@ -139,3 +139,39 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D27:** Transitions also on browser Back/Forward, so going back feels the same either way. Rejected: in-app links only.
 - **D28:** Inline SVG paths for the three logos: no dependency for three icons. Rejected: the `simple-icons` package.
 - **D29:** The band is main-page only, but built as its own shared component so it stays modular. Rejected: one band wrapping every page.
+
+## 2026-12-08: Amended R12.1 (R12.1)
+
+- **R12.1:** now: A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom. User's browser pass 2026-12-08: the Band should sit 20-50px closer to the text; picked 6rem (32px closer).
+- **R12.1 old text:** A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 8rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom
+
+## 2026-12-08: Amended R12.2 (R12.2)
+
+- **R12.2:** now: The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere, with the thin white rim highlight in every browser; when the window resizes, the pill eases to its new size and its glass follows (instant under reduced motion) | criterion: In Chrome the edge bends, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim; resizing the window animates the pill's size with no stretched or misaligned glass. User's browser pass 2026-12-08: the rim highlight was missing in Chrome (Safari looked better), and the nav pill should animate when the window resizes.
+- **R12.2 old text:** The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere | criterion: In Chrome the edge bends and the centre doesn't; in Safari and Firefox it renders blurred and readable
+
+## 2026-12-08: Phase 02 Refinement archived (R5.6, R8.4, R11, R12, R13 (and rebuilds R6.5, R8.1, listed under 01))
+
+- **R-ids closed:** R5.6, R8.4, R11, R12, R13 (and rebuilds R6.5, R8.1, listed under 01)
+- **Decisions:** D5, D6, D9, D10, D14, D15, D18, D19, D20, D22, D23, D24, D25, D26, D27, D28, D29
+- **Notable choices:** Nav label for About is "About" while the section heading stays "Who I am" (user decision); Glass rim is 0.3px at strength 0.6 (user's pick, above the glass lab's 0.25/0.45); Active-section dot keeps the last section between sections; it clears only above the first section (Hero); Contact me button's Ripple check moved from task 08 to task 04; Click ring shortened from 620ms to 560ms to meet R13.4's 600ms; Under reduced motion the blobs freeze at one visible resting frame (blobTransform/frozenTransform); Motion values in base.css and the header hook are tokens (--z-spill, dot fade, thought-row spring and press); a test scans those two files for raw ms and cubic-bezier; Left open after review: run-transition.ts keeps its timings as TS constants (D23) and is outside the raw-literal scan; the scan is a fixed two-file list; contact links slide a ↗ (AN5) rather than R13.1's →; the header pill counts focus only on :focus-visible, so after a mouse click it can hide with focus inside, and it returns on focusin; bio placeholders now read "Budhil"
+- **Branch:** phase/02-refinement
+
+## 2026-12-08: Added "Ideas to consider / tasks for me to do" to REQUIREMENTS
+
+- Budhil's ideas list, placed below Stretch and not yet requirements: Discord server links; "connect with me" embedded into the profile; deep-link pages (for example photos with descriptions for About or "where I'm from").
+
+## 2026-12-08: Amended D7, R9.3, N6.1, D11, S6 (D7, R9.3, N6.1, D11, S6)
+
+- **D7:** now: Hosted on AWS: a private S3 bucket behind CloudFront (origin access control), TLS from ACM, domain and DNS in Route 53; canonical URL https://www.budhilthijm.com. One provider: hosting, domain and DNS all live in one AWS account instead of splitting between Vercel and AWS. Rejected: Keeping per-PR preview URLs (would need a per-PR S3 prefix and URL built by GitHub Actions).
+- **D7 old text:** Hosted on Vercel; domain registered in AWS Route 53; canonical URL https://www.budhilthijm.com.
+- **R9.3:** now: GitHub Actions builds `main` on merge, syncs it to the S3 bucket and invalidates CloudFront; no per-PR preview URLs | criterion: A merged PR is live on production without manual steps. One provider: hosting, domain and DNS all live in one AWS account instead of splitting between Vercel and AWS. Rejected: Keeping per-PR preview URLs (would need a per-PR S3 prefix and URL built by GitHub Actions).
+- **R9.3 old text:** Vercel deploys `main` to production on merge and gives every PR a preview URL | criterion: A merged PR is live without manual steps; an open PR shows a preview link
+- **N6.1:** now: Running costs stay under $2/month apart from the domain fee, with an AWS Budget alert | criterion: CloudFront in its always-free tier; only the Route 53 domain, its hosted zone and S3 storage are billed; an AWS Budget alerts above $2/month. One provider: hosting, domain and DNS all live in one AWS account instead of splitting between Vercel and AWS. Rejected: Keeping per-PR preview URLs (would need a per-PR S3 prefix and URL built by GitHub Actions).
+- **N6.1 old text:** No running costs apart from the domain | criterion: Vercel on the free Hobby plan; only the Route 53 domain is billed
+- **D11:** now: GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on `main` builds and publishes to S3 + CloudFront. One provider: hosting, domain and DNS all live in one AWS account instead of splitting between Vercel and AWS. Rejected: Keeping per-PR preview URLs (would need a per-PR S3 prefix and URL built by GitHub Actions).
+- **D11 old text:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; Vercel only builds and deploys.
+- **S6:** now: cookieless visit counts on AWS (for example CloudFront's built-in reports or standard logs). _Why stretch:_ nice to know, not needed to launch. One provider: hosting, domain and DNS all live in one AWS account instead of splitting between Vercel and AWS. Rejected: Keeping per-PR preview URLs (would need a per-PR S3 prefix and URL built by GitHub Actions).
+- **S6 old text:** free, cookieless visit counts. _Why stretch:_ nice to know, not needed to launch.
+
+- Follow-up to the entry above (same reason, by hand, not IDs): S6 renamed "Vercel Web Analytics" → "Visit analytics"; Summary constraints "Hosted on Vercel, with the domain registered in AWS Route 53 (D7). $0/month apart from the domain fee." → "Hosted on AWS (S3 + CloudFront), with the domain in Route 53 (D7). Under $2/month apart from the domain fee (N6.1)."; N skipped-areas "Vercel's CDN" → "CloudFront"; PLAN phase 03 renamed "Domain and Vercel launch" → "Domain and AWS launch".

@@ -6,27 +6,27 @@
   --bg-mid: #efe1cb;
   --bg-bottom: #ead6bb;
 
-  /* Blobs (decorative) */
-  --blob-terracotta: #e3b58f;
-  --blob-gold: #f2cf7e;
-  --blob-sunset: #e8956b;
-  --blob-sand: #f0cfa9;
-  --blob-blur: 80px;
-  --blob-opacity: 0.7;
+  /* Blobs (decorative): the tuned look, 10 of them (VISUAL-IDENTITY) */
+  --blob-terracotta: #f07533;
+  --blob-gold: #f7b05f;
+  --blob-sunset: #f9d796;
+  --blob-sand: #edd3b0;
+  --blob-blur: 65px;
+  --blob-opacity: 0.6;
+  --blob-hue: -5deg;
+  --blob-saturate: 1.5;
+  --spill: #f07533;
   --grain-opacity: 0.12;
-  /* Blob start positions (left, top) and sizes */
-  --blob-terracotta-x: -8vw;
-  --blob-terracotta-y: -12vh;
-  --blob-terracotta-size: 45vw;
-  --blob-gold-x: 62vw;
-  --blob-gold-y: -5vh;
-  --blob-gold-size: 38vw;
-  --blob-sunset-x: 55vw;
-  --blob-sunset-y: 60vh;
-  --blob-sunset-size: 40vw;
-  --blob-sand-x: 5vw;
-  --blob-sand-y: 65vh;
-  --blob-sand-size: 30vw;
+
+  /* Band (D18): opacity, how far it runs past the container, edge fades */
+  --band-opacity: 0.5;
+  --band-overhang: 6rem;
+  --band-overhang-phone: 0.75rem;
+  --band-fade-x: 4rem;
+  --band-fade-x-phone: 0.75rem;
+  --band-fade-y: 5rem;
+  --band-top: 1.5rem;
+  --band-bottom: 6rem;
 
   /* Text */
   --ink-strong: #3b2a1e;
@@ -37,18 +37,14 @@
   --accent-decor: #d9822b;
   --rule: rgb(59 42 30 / 0.15);
 
-  /* Glass header (dark tone) */
+  /* Liquid glass: colours only; numeric settings live in components/glass/glass-settings.ts (D25) */
   --glass-light: #fff;
   --glass-mask: #000;
-  --glass-blur: 5.5px;
-  --glass-blur-fallback: 14px;
-  --glass-sat: 1.2;
-  --glass-bright: 1.06;
-  --glass-rim: 0.85;
-  --glass-tint-a: 0.25;
-  --glass-radius: 28px;
-  --glass-radius-squircle: 44px;
-  --glass-ring: 1.5px;
+  /* Contact item hover pill: the glass's colour, no refraction */
+  --contact-hover-tint: rgb(255 255 255 / 0.2);
+  --contact-hover-blur: 22px;
+  --contact-hover-sat: 2.3;
+  --contact-hover-bright: 0.87;
   --nav-active: rgb(0 0 0 / 0.1);
   --nav-hover: rgb(0 0 0 / 0.05);
   --focus-ring: var(--accent);
@@ -56,15 +52,20 @@
   --focus-ring-offset: 2px;
 
   /* Type */
-  --font-sans-stack:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --text-name: 3.75rem;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-weight-display: 500;
+  --tracking-display: -0.015em;
+  /* Name and project titles are set 1.1x their scale size (R11.2). */
+  --text-name: 4.125rem;
   --text-tagline: 1.25rem;
   --text-label: 0.875rem;
   --text-title: 1.125rem;
+  --text-project-title: 1.2375rem;
   --text-body: 1.125rem;
   --text-row: 1rem;
   --text-meta: 0.875rem;
+  --text-contact-me: 0.9375rem;
+  --lift-contact-me: -2px;
   --line-body: 1.6;
 
   /* Spacing and layout. --space-unit backs the numeric scale (mt-4 = 4 units). */
@@ -77,15 +78,52 @@
   --space-scroll-offset: 6rem;
   --space-edge: 1rem;
   --space-menu-top: 5rem;
+  --header-hide-offset: calc(-100% - 2rem);
+  --duration-header-slide: 300ms;
+  --duration-glass-resize: 280ms;
+  --size-glass-max: calc(100vw - 2 * var(--space-edge));
   --size-rail: 180px;
   --size-container: 56rem;
   --size-tagline: 36rem;
   --size-reading: 65ch;
   --size-menu: 20rem;
+  --size-nav-dot: 4px;
+  --space-thought-sink: 4px;
   --radius-pill: 9999px;
+
+  /* Micro-animations (D19, ported from AN5): transform and opacity only. */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-header-slide: ease;
+  --ease-press: ease-out;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-dot-fade: 160ms;
+  --duration-thought-spring: 240ms;
+  --duration-thought-press: 90ms;
+  --scale-thought-press: 0.98;
+  --duration-nudge: 200ms;
+  --nudge-link-x: 3px;
+  --nudge-link-y: -3px;
+  --nudge-arrow-from-x: -6px;
+  --nudge-arrow-gap: 0.4rem;
+  --nudge-contact-from-x: -4px;
+  --nudge-contact-from-y: 4px;
+  --nudge-contact-gap: 0.25rem;
+  --duration-ripple: 520ms;
+  --ease-ripple: cubic-bezier(0.2, 0.6, 0.3, 1);
+  --ripple-opacity: 0.3;
+  --duration-ring: 560ms;
+  --ring-size: 64px;
+  --ring-border: 2px;
+  --ring-from-scale: 0.15;
+  --ring-from-opacity: 0.9;
+  --ring-colour: var(--accent-decor);
+  --z-click-ring: 9997;
+  --z-overlay: 45;
+  --z-spill: 9996;
 }
 
 @theme inline {
+  --color-spill: var(--spill);
   --color-bg-top: var(--bg-top);
   --color-bg-mid: var(--bg-mid);
   --color-bg-bottom: var(--bg-bottom);
@@ -108,42 +146,40 @@
 
   --blur-blob: var(--blob-blur);
   --opacity-blob: var(--blob-opacity);
+  --hue-rotate-blob: var(--blob-hue);
+  --saturate-blob: var(--blob-saturate);
   --opacity-grain: var(--grain-opacity);
-  --spacing-blob-terracotta-x: var(--blob-terracotta-x);
-  --spacing-blob-terracotta-y: var(--blob-terracotta-y);
-  --spacing-blob-terracotta-size: var(--blob-terracotta-size);
-  --spacing-blob-gold-x: var(--blob-gold-x);
-  --spacing-blob-gold-y: var(--blob-gold-y);
-  --spacing-blob-gold-size: var(--blob-gold-size);
-  --spacing-blob-sunset-x: var(--blob-sunset-x);
-  --spacing-blob-sunset-y: var(--blob-sunset-y);
-  --spacing-blob-sunset-size: var(--blob-sunset-size);
-  --spacing-blob-sand-x: var(--blob-sand-x);
-  --spacing-blob-sand-y: var(--blob-sand-y);
-  --spacing-blob-sand-size: var(--blob-sand-size);
 
-  --blur-glass: var(--glass-blur);
-  --blur-glass-fallback: var(--glass-blur-fallback);
-  --saturate-glass: var(--glass-sat);
-  --brightness-glass: var(--glass-bright);
-  --opacity-glass-rim: var(--glass-rim);
-  --opacity-glass-tint: var(--glass-tint-a);
-  --radius-glass: var(--glass-radius);
-  --radius-glass-squircle: var(--glass-radius-squircle);
-  --spacing-glass-ring: var(--glass-ring);
+  --opacity-band: var(--band-opacity);
+  --spacing-band-overhang: var(--band-overhang);
+  --spacing-band-overhang-phone: var(--band-overhang-phone);
+  --spacing-band-fade-x: var(--band-fade-x);
+  --spacing-band-fade-x-phone: var(--band-fade-x-phone);
+  --spacing-band-fade-y: var(--band-fade-y);
+  --spacing-band-top: var(--band-top);
+  --spacing-band-bottom: var(--band-bottom);
 
+  --color-contact-hover: var(--contact-hover-tint);
+  --blur-contact-hover: var(--contact-hover-blur);
+  --saturate-contact-hover: var(--contact-hover-sat);
+  --brightness-contact-hover: var(--contact-hover-bright);
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
 
-  --font-sans: var(--font-sans-stack);
+  --font-sans: var(--font-body);
+  --font-weight-display: var(--font-weight-display);
+  --tracking-display: var(--tracking-display);
   --text-name: var(--text-name);
   --text-tagline: var(--text-tagline);
   --text-label: var(--text-label);
   --text-title: var(--text-title);
+  --text-project-title: var(--text-project-title);
   --text-body: var(--text-body);
   --text-row: var(--text-row);
   --text-meta: var(--text-meta);
+  --text-contact-me: var(--text-contact-me);
+  --lift-contact-me: var(--lift-contact-me);
   --leading-body: var(--line-body);
 
   --spacing: var(--space-unit);
@@ -157,15 +193,49 @@
   --spacing-scroll-offset: var(--space-scroll-offset);
   --spacing-menu-top: var(--space-menu-top);
   --container-menu: var(--size-menu);
+  --spacing-nav-dot: var(--size-nav-dot);
+  --spacing-thought-sink: var(--space-thought-sink);
   --container-page: var(--size-container);
   --container-tagline: var(--size-tagline);
   --container-reading: var(--size-reading);
+  --translate-header-hide: var(--header-hide-offset);
+  --duration-header-slide-time: var(--duration-header-slide);
+  --duration-glass-resize-time: var(--duration-glass-resize);
+  --container-glass-max: var(--size-glass-max);
+  --ease-soft: var(--ease-out-soft);
+  --ease-ripple-curve: var(--ease-ripple);
+  --duration-nudge-time: var(--duration-nudge);
+  --duration-ripple-time: var(--duration-ripple);
+  --duration-ring-time: var(--duration-ring);
+  --spacing-nudge-link-x: var(--nudge-link-x);
+  --spacing-nudge-link-y: var(--nudge-link-y);
+  --spacing-nudge-arrow-from-x: var(--nudge-arrow-from-x);
+  --spacing-nudge-arrow-gap: var(--nudge-arrow-gap);
+  --spacing-nudge-contact-from-x: var(--nudge-contact-from-x);
+  --spacing-nudge-contact-from-y: var(--nudge-contact-from-y);
+  --spacing-nudge-contact-gap: var(--nudge-contact-gap);
+  --opacity-ripple: var(--ripple-opacity);
+  --opacity-ring-from: var(--ring-from-opacity);
+  --scale-ring-from: var(--ring-from-scale);
+  --spacing-ring-size: var(--ring-size);
+  --spacing-ring-border: var(--ring-border);
+  --color-ring: var(--ring-colour);
+  --z-index-click-ring: var(--z-click-ring);
+  --z-index-overlay: var(--z-overlay);
+  --z-index-spill: var(--z-spill);
+  --ease-header-slide-curve: var(--ease-header-slide);
+  --ease-press-curve: var(--ease-press);
+  --ease-spring-curve: var(--ease-spring);
+  --duration-dot-fade-time: var(--duration-dot-fade);
+  --duration-thought-spring-time: var(--duration-thought-spring);
+  --duration-thought-press-time: var(--duration-thought-press);
+  --scale-thought-press-value: var(--scale-thought-press);
 }
 
-/* Fixed sand gradient, system sans (D15). */
+/* Fixed sand gradient, Newsreader (D15). */
 body {
   min-height: 100vh;
-  font-family: var(--font-sans-stack);
+  font-family: var(--font-body);
   color: var(--ink);
   background: linear-gradient(
       180deg,

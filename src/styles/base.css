@@ -2,6 +2,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--space-scroll-offset);
+  /* A non-visible html stops body's overflow propagating to the viewport, so
+     body's clip below contains the phone Band's overhang (N3.2). */
+  overflow-x: clip;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -50,5 +53,237 @@ html {
 @variant md {
   .menu-sheet {
     display: none;
+  }
+}
+
+/* Band (D18): a solid --bg-top layer behind the Hero and sections. Its edges
+   sit past the text: the overhang is measured from the page container, which
+   is one gutter wider than the Band's own box. Faded sides and top/bottom. */
+.band-layer {
+  --band-fade: var(--band-fade-x-phone);
+  --band-inset: calc(-1 * (var(--space-gutter) + var(--band-overhang-phone)));
+  position: absolute;
+  z-index: -10;
+  inset: var(--band-top) var(--band-inset) calc(-1 * var(--band-bottom));
+  pointer-events: none;
+  background: var(--bg-top);
+  opacity: var(--band-opacity);
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--glass-mask) var(--band-fade),
+      var(--glass-mask) calc(100% - var(--band-fade)),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      transparent,
+      var(--glass-mask) var(--band-fade-y),
+      var(--glass-mask) calc(100% - var(--band-fade-y)),
+      transparent
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+@variant md {
+  .band-layer {
+    --band-fade: var(--band-fade-x);
+    --band-inset: calc(-1 * (var(--space-gutter) + var(--band-overhang)));
+  }
+}
+/* The phone Band runs a little past the screen edge; clip it, never scroll. */
+body {
+  overflow-x: clip;
+}
+
+/* Nav dot (D19, R13.3, ported from AN5's slidedot): one dot under the active nav link, which
+   has no pill of its own; links sit above it (z-10). Translate and opacity only. */
+.nav-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: var(--size-nav-dot);
+  height: var(--size-nav-dot);
+  border-radius: 50%;
+  background: var(--accent-decor);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    translate var(--duration-header-slide) var(--ease-out-soft),
+    opacity var(--duration-dot-fade) var(--ease-press);
+}
+
+/* Thought sink (D19, R13.5): a pressed row sinks 4px and shrinks, then springs back. */
+.thought-row {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--duration-thought-spring) var(--ease-spring),
+    scale var(--duration-thought-spring) var(--ease-spring);
+}
+.thought-row:active {
+  translate: 0 var(--space-thought-sink);
+  scale: var(--scale-thought-press);
+  transition-duration: var(--duration-thought-press);
+  transition-timing-function: var(--ease-press);
+}
+.thought-row a {
+  -webkit-tap-highlight-color: transparent;
+}
+/* A mouse click leaves no ring; keyboard focus keeps :focus-visible's. */
+.thought-row a:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Reduced motion (R13.7): the dot jumps, the row doesn't move. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-dot {
+    transition: none;
+  }
+  .thought-row,
+  .thought-row:active {
+    transition: none;
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Circle reveal (D23, ported from AN5): a thought opens in a fixed overlay over the main
+   page, which stays rendered beneath it; the reveal animates this clip-path. Until the
+   reveal starts the overlay is clipped to nothing, so the main page shows. */
+[data-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: circle(0 at 0 0);
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-mid));
+}
+
+/* Newsreader, self-hosted (D15, D24): variable roman and italic, opsz and wght. */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2');
+}
+
+/* Hover nudge (D19, R13.1, ported from AN5): a → slides in on thought and
+   contact links, the project ↗ nudges. Transform and opacity only. Under
+   reduced motion none of it applies: the old colour/underline hover stays. */
+@media (prefers-reduced-motion: no-preference) {
+  .thought-row a,
+  .project-link {
+    display: inline-block;
+  }
+  .thought-row a:hover {
+    text-decoration: none;
+  }
+  .project-link:hover {
+    color: var(--ink-strong);
+  }
+  .nudge-arrow {
+    display: inline-block;
+    transition: translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .project-link:hover .nudge-arrow {
+    translate: var(--nudge-link-x) var(--nudge-link-y);
+  }
+  .thought-row a::after,
+  .contact-link::after {
+    content: '→';
+    display: inline-block;
+    margin-left: var(--nudge-arrow-gap);
+    opacity: 0;
+    translate: var(--nudge-arrow-from-x) 0;
+    transition:
+      opacity var(--duration-nudge) ease-out,
+      translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .contact-link::after {
+    content: '↗';
+    margin-left: var(--nudge-contact-gap);
+    translate: var(--nudge-contact-from-x) var(--nudge-contact-from-y);
+  }
+  .thought-row a:is(:hover, :focus-visible)::after,
+  .contact-link:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Ripple and Click ring (D19, R13.2, R13.4): made by the app's pointer
+   listener, never rendered under reduced motion. */
+.ripple-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple-out var(--duration-ripple) var(--ease-ripple);
+}
+@keyframes ripple-out {
+  from {
+    scale: 0;
+    opacity: var(--ripple-opacity);
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+.click-ring {
+  position: fixed;
+  left: calc(var(--ring-x) - var(--ring-size) / 2);
+  top: calc(var(--ring-y) - var(--ring-size) / 2);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  box-sizing: border-box;
+  border: var(--ring-border) solid var(--ring-colour);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-click-ring);
+  opacity: 0;
+  animation: ring-out var(--duration-ring) var(--ease-out-soft);
+}
+@keyframes ring-out {
+  from {
+    scale: var(--ring-from-scale);
+    opacity: var(--ring-from-opacity);
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+/* Contact me lifts 2px on hover (R12.3); not under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-me {
+    transition: translate var(--duration-nudge) var(--ease-out-soft);
+  }
+  .contact-me:hover {
+    translate: 0 var(--lift-contact-me);
   }
 }

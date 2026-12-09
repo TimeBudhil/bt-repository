@@ -6,11 +6,15 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom'
+import { Band } from '@/components/band'
 import { Rail } from '@/components/rail'
 import { getProfile } from '@/features/about/lib/load-profile'
+import { usePointerFeedback } from '@/features/feedback/hooks/use-pointer-feedback'
 import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
+import { useRouteTransitions } from '@/features/transitions/hooks/use-route-transitions'
+import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { profileMonogram } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
@@ -49,21 +53,32 @@ function Layout() {
 
 function HomePage() {
   return (
-    <>
+    <Band>
       <Hero {...getProfile()} />
       {sections.map(({ id, label, Component }) => (
         <Rail key={id} id={id} label={label}>
           <Component />
         </Rail>
       ))}
-    </>
+    </Band>
   )
+}
+
+/** Pages that play page transitions (D27): the main page and a known thought. */
+function isTransitionPath(pathname: string) {
+  if (pathname === '/') return true
+  const slug = /^\/thoughts\/([^/]+)$/.exec(pathname)?.[1]
+  return slug !== undefined && getThoughtList().some((t) => t.slug === slug)
 }
 
 /** The route table (D3): the main page, a thought page and a 404. */
 export function AppRoutes() {
-  return (
-    <Routes>
+  const { location, underlay } = useRouteTransitions(
+    useLocation(),
+    isTransitionPath,
+  )
+  const routes = (at: typeof location) => (
+    <Routes location={at}>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route
@@ -78,9 +93,19 @@ export function AppRoutes() {
       </Route>
     </Routes>
   )
+  // While a thought opens, the main page stays rendered beneath it and the thought
+  // sits in a fixed overlay the Circle reveal grows over (AN5). The overlay div is
+  // always present, so the page does not remount when the overlay is dropped.
+  return (
+    <>
+      {underlay ? <div inert>{routes(underlay)}</div> : null}
+      <div data-overlay={underlay ? '' : undefined}>{routes(location)}</div>
+    </>
+  )
 }
 
 export function App() {
+  usePointerFeedback()
   return (
     <BrowserRouter>
       <AppRoutes />
