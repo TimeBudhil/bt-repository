@@ -6,7 +6,7 @@
 
 **Covers:** N4.1 [canonical and OG tags, OG card]
 
-**Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t01`)
+**Status:** `🔵` built, not verified (branch `phase/03-domain-and-aws-launch`)
 
 - [ ] The built `index.html` has a canonical link and `og:url` both set to https://www.budhilthijm.com/
 - [ ] The built `index.html` has `og:title` and `og:description` filled from the profile, matching the tab title and meta description
