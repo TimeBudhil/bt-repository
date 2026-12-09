@@ -242,7 +242,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N7.1 | Every response carries CloudFront's managed security headers (HSTS, nosniff, frame deny, referrer policy) | `curl -I` on production shows `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: DENY` and `referrer-policy` | `⬜` |
+| N7.1 | Every response carries CloudFront's managed security headers (HSTS, nosniff, frame sameorigin, referrer policy) | `curl -I` on production shows `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: SAMEORIGIN` and `referrer-policy` | `⬜` |
 | N7.2 | The bucket is private: Block Public Access on, readable only by the distribution's origin access control | Opening an object's S3 URL directly returns 403 | `⬜` |
 | N7.3 | The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | The role's trust policy names `repo:TimeBudhil/bt-repository:ref:refs/tags/v*`; its permissions list only those actions and resources; the GitHub repo has no AWS key secrets | `⬜` |
 
