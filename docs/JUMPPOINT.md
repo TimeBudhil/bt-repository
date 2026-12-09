@@ -2,13 +2,13 @@
 
 Read this first, every session. It points to the rest; read only what the task needs.
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-09_
 
 ## Next
 
-- **Phase 03: Domain and AWS launch:** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch).
-- **Next action:** run `/budhilthijm-skills:implement-phase 03 01 02 03 04 05 06` (tasks 01–06 only), then merge the phase branch into main. Task 07 (AWS console setup + v1.0.0 release) is done by hand by Budhil, then a break; task 08 (tests and verification) only after Budhil confirms. Context: [phases/03-domain-and-aws-launch/phase.md](phases/03-domain-and-aws-launch/phase.md).
-- **After that:** nothing is planned past phase 03; the Stretch items under "Not planned" in [PLAN.md](PLAN.md) need `/amend` to join a new phase.
+- **Phase 03: Domain and AWS launch:** `🟡`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch). `v1.0.0` is live at https://www.budhilthijm.com; tasks 01–07 are `✅`.
+- **Next action:** finish the rest of phase 03 first: [task 08](phases/03-domain-and-aws-launch/tasks/08-tests-verification.md) (tests and verification pass, incl. R9.6 phase-branch release and Lighthouse on production), via `/budhilthijm-skills:implement-phase 03 08`, which then reviews and archives the phase. Then phase 04, **Deployment refinements** (not yet in REQUIREMENTS or PLAN: run `grill-requirements`, then `to-plan`): the mobile menu is hard to see (accessibility and visibility pass, checkable in macOS/iOS simulators); mobile arrows render as an emoji instead of the plain text arrow (no emoji, and arrows visible by default on touch, since there's no hover). Phase 04 ends with a new deployment (a new release). Context: [phases/03-domain-and-aws-launch/phase.md](phases/03-domain-and-aws-launch/phase.md).
+- **After that:** phase 04 Deployment refinements, once phase 03 is archived; nothing runs in parallel. The Stretch items under "Not planned" in [PLAN.md](PLAN.md) need `/amend` to join a phase.
 
 ## Open questions
 
@@ -47,4 +47,4 @@ Bump `_Last updated_` in each doc you change.
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
 | [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 03 has a folder with 8 tasks, all `⬜` ready (01–05 on the frontier) |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Only phase 03 has a folder: tasks 01–07 `✅`, 08 `⬜` ready |
