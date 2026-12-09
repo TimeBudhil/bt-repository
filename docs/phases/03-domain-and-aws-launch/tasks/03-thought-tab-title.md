@@ -6,7 +6,7 @@
 
 **Covers:** N4.1 [thought title]
 
-**Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t03`)
+**Status:** `🔵` built, not verified (branch `phase/03-domain-and-aws-launch`)
 
 - [ ] Opening a thought shows `<thought title> · Budhil Thijm` in the tab
 - [ ] Going back to the main page shows `Budhil Thijm` again
