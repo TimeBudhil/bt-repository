@@ -4,7 +4,7 @@
 
 **Blocked by:** 04, 05
 
-**Covers:** R14.1, R14.2, R14.3, N4.4 [behaviour and headers policy steps], N6.1 [Free plan and budget steps], N7.1 [setup step], N7.2 [setup step], N7.3 [setup step]
+**Covers:** R14.1, R14.2, R14.3, N4.4 [checklist step], N6.1 [Free plan and budget steps], N7.1 [setup step], N7.2 [setup step], N7.3 [setup step]
 
 **Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
