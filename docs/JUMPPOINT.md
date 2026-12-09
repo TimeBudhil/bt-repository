@@ -6,10 +6,9 @@ _Last updated: 2026-12-08_
 
 ## Next
 
-- **Phase 03: Domain and AWS launch:** `⬜`, blocked by nothing (02 is `✅`, merged in PR #8). Closes R9.3, R9.4, R9.5. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch). **Branch:** all phase 03 work (grill, phase doc, tasks) goes on `phase/03-domain-and-aws-launch`, its integration branch; name the phase folder `docs/phases/03-domain-and-aws-launch/` so implement-phase picks that branch up.
-- **Next action:** write the phase doc for phase 03 with to-phase-doc, on `phase/03-domain-and-aws-launch`. The light grill is done (D30–D33): register budhilthijm.com in Route 53 (D30), the deploy job signs in with a GitHub OIDC role (D31), AWS resources are made by hand in the console from the phase doc's action steps (D32), and a CloudFront Function handles the SPA rewrite and apex-to-www redirect (D33). Hosting is AWS only (D7): a private S3 bucket behind CloudFront, TLS from ACM, GitHub Actions deploying `main` (R9.3, D11), under $2/month apart from the domain (N6.1). Cache headers were left to the phase doc. No phase folder yet.
-- **After that:** to-tasks and implement-phase on 03. No later phases are planned; Stretch items wait until after launch ([PLAN.md § Not planned](PLAN.md#not-planned)).
-- **Ideas:** Budhil's own list, [REQUIREMENTS.md § Ideas to consider / tasks for me to do](REQUIREMENTS.md#ideas-to-consider--tasks-for-me-to-do): Discord server links, "connect with me" in the profile, deep-link pages (for example photos with descriptions for About / where I'm from). Not in scope until promoted with amend.
+- **Phase 03: Domain and AWS launch:** `⬜`, blocked by nothing (02 is `✅`). Closes R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14. See [PLAN.md § 03](PLAN.md#03-domain-and-aws-launch).
+- **Next action:** run `/budhilthijm-skills:implement-phase 03 01 02 03 04 05 06` (tasks 01–06 only), then merge the phase branch into main. Task 07 (AWS console setup + v1.0.0 release) is done by hand by Budhil, then a break; task 08 (tests and verification) only after Budhil confirms. Context: [phases/03-domain-and-aws-launch/phase.md](phases/03-domain-and-aws-launch/phase.md).
+- **After that:** nothing is planned past phase 03; the Stretch items under "Not planned" in [PLAN.md](PLAN.md) need `/amend` to join a new phase.
 
 ## Open questions
 
@@ -47,5 +46,5 @@ Bump `_Last updated_` in each doc you change.
 | [GLOSSARY.md](GLOSSARY.md) | Domain terms |
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
-| [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. None now: 01 and 02 are archived; 03 has no folder yet |
+| [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 03 has a folder with 8 tasks, all `⬜` ready (01–05 on the frontier) |

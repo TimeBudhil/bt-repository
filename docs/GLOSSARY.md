@@ -16,10 +16,13 @@ _Last updated: 2026-12-08_
 | Contact me button | Liquid-glass button under the status line that scrolls to Contact | CTA |
 | Content loader | A feature's `lib/load-<content>.ts`, exporting pure `parseX(raw)` and cached `getX()` | data fetcher |
 | Dark theme | The dark palette, one `[data-theme='dark']` token block (S8, stretch); light stays the default | dark mode, Dusk theme |
-| Deploy job | The GitHub Actions job that runs on `main` after a merge: builds the site, syncs it to S3 and invalidates CloudFront (R9.3, D11) | Vercel deploy |
+| Deploy guide | `docs/DEPLOY.md`: Budhil's gitignored step-by-step AWS console walkthrough (R14, D32) | runbook, setup doc |
+| Deploy job | The GitHub Actions job that runs when a Release is published: builds the site, syncs it to S3 and invalidates CloudFront (R9.3, D34) | Vercel deploy |
+| Deploy role | The IAM role the deploy job assumes through GitHub OIDC; trusts only `v*` release tags (D31, N7.3) | deploy user, access keys |
 | Endorsement | One quote entry (name, role, quote) shown in Kind words | testimonial, review |
 | Feature | One folder in `src/features/<name>/` owning a section's components, loader and types | module |
 | Featured project | A project with `featured: true`; only these show on the main page | |
+| Free plan | CloudFront's flat-rate $0/month pricing plan, with no overage charges (D38) | free tier |
 | Glass header pill | The sticky, centred liquid-glass nav bar | navbar, header bar |
 | Glass sheet | The glass panel the mobile menu button opens below 768px | drawer |
 | Grain overlay | The SVG noise layer above the blobs | |
@@ -28,10 +31,12 @@ _Last updated: 2026-12-08_
 | Liquid glass | The edge-refracting glass of VISUAL-IDENTITY; only on the header pill and Contact me button | frosted glass |
 | Main page | The single scroll page at `/` holding every section | explore, home |
 | Nav dot | Small dot under the active nav item that slides between items | indicator |
+| OG card | The static 1200×630 image link previews show for every URL (D43) | social image, thumbnail |
 | Profile | `src/content/profile.ts`: name, tagline, bio, skills, current focus | |
 | Project row | One project's title, period, summary and tech list, separated by a rule; never a card | project card |
 | Prototype round | A set of throwaway variants in `../prototypes`, switched by `?variant=`, from which Budhil picks one | mockup, spike |
 | Rail | The two-column section layout: sticky section label left, content right | |
+| Release | A GitHub Release with a semver tag `vX.Y.Z` on `main`; publishing one deploys production (D34) | deploy tag, version push |
 | Ripple | Press feedback spreading from the press point, clipped to the link or button | |
 | Section | One labelled block of the main page (About, headed "Who I am", nav link "About"; Projects, Kind words, Thoughts, Contact) | |
 | Section entry | A `SectionEntry` file: id, label, `Component`, optional `hidden` and `hasContent` | |

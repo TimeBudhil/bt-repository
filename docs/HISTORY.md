@@ -183,3 +183,45 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **D32:** console by hand: fastest for one small site, as PLAN already planned. Rejected: AWS CDK (TypeScript), a CloudFormation YAML template.
 - **D33:** CloudFront Function: keeps real 404s for missing assets and handles the apex-to-www redirect in the same place. Rejected: CloudFront custom error responses mapping 403/404 to /index.html with 200.
 - Considered and not added: R9.6 cache headers (hashed assets immutable, index.html no-cache); Budhil left them to the phase doc.
+
+## 2026-12-08: Phase 03 grill: release deploys, deploy guide, crawlers and security (R9.3, R9.6–R9.8, R14, N4, N6.1, N7, X7–X15, D11, D31, D32, D34–D43)
+
+- **R9.3:** deploys now run on a published GitHub Release, not on merges to `main`. Budhil wants to choose when production changes. Rejected: deploy on every push to `main`.
+- **R9.3 old text:** GitHub Actions builds `main` on merge, syncs it to the S3 bucket and invalidates CloudFront; no per-PR preview URLs | A merged PR is live on production without manual steps
+- **R9.6, R9.7, R9.8, R14, N4.2, N4.3, N4.4, N7:** added in the grill: main-only release check, cache headers, real 404s, the deploy guide, favicon, robots.txt, noindex on thoughts, security rows.
+- **N4 old heading:** SEO
+- **N4.1 old text:** Every page has a title, meta description and Open Graph tags | Lighthouse SEO ≥ 95; tags present on the main page and a thought page
+- **N4.1:** narrowed to site-wide tags plus a JS-set thought title; link-preview crawlers don't run JS, and thought pages are noindex so Lighthouse SEO is measured on the main page only.
+- **N6.1 old text:** Running costs stay under $2/month apart from the domain fee, with an AWS Budget alert | CloudFront in its always-free tier; only the Route 53 domain, its hosted zone and S3 storage are billed; an AWS Budget alerts above $2/month
+- **D11 old text:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on `main` builds and publishes to S3 + CloudFront.
+- **D11:** the deploy job now runs on a published Release (D34). Why: same as R9.3.
+- **D31 old text:** The deploy job signs in to AWS with a GitHub OIDC role scoped to this repo's `main` branch, the site bucket and the distribution; no long-lived access keys.
+- **D31:** the role now trusts `refs/tags/v*`, since a release workflow's OIDC subject is the tag, not `main`. Rejected: a GitHub environment subject.
+- **D32 old text:** AWS resources (bucket, distribution, certificate, DNS records, OIDC role, budget) are created by hand in the AWS console from the phase doc's action steps; no infrastructure-as-code.
+- **D32:** steps move to a gitignored `docs/DEPLOY.md`. Phase docs are deleted on archive, and the guide is Budhil's own console walkthrough. Rejected: phase doc only, README section.
+- **D34:** release-triggered deploys, semver tags, fail unless the tag is on `main`. Budhil decides when production changes; the main check stops unchecked phase-branch code shipping. Rejected: pushing a `v*` tag, date-based versions, no main check.
+- **D35:** sync deletes stale files. Budhil wants the bucket to match the build; a stale tab failing on an old chunk is rare and accepted. Rejected: keep old files, reload-on-chunk-error.
+- **D36:** Cache-Control split by type. Hashed assets never change; index.html must update on release; fonts aren't hashed (D24). Rejected: defaults plus invalidation only.
+- **D37:** ListBucket for the origin access control. A private bucket returns 403 for missing objects; this keeps D33's real 404. Rejected: CloudFront 403→404 error response (hides permission errors), leaving 403.
+- **D38:** CloudFront flat-rate Free plan. No overage charges, so bot traffic can't run up a bill, and it includes basic WAF and DDoS protection. Rejected: pay-as-you-go always-free tier (WAF alone ~$6+/month). The guide checks the account isn't an AWS Free Tier account, which can't use flat-rate plans.
+- **D39:** search engines allowed, AI crawlers disallowed, thoughts noindex, no sitemap. Recruiters must find the site by name; Budhil doesn't want AI scrapers or search engines on thought pages. robots.txt is honoured only by well-behaved bots. Rejected: block every bot, Disallow /thoughts/ for all, both.
+- **D40:** managed SecurityHeadersPolicy. Free, protects visitors' browsers. Budhil asked for protection against malicious bots; headers don't do that, the Free plan's WAF (D38) partly does.
+- **D41:** GitHub failure email only. Costs nothing; Rejected: free external uptime monitor, Route 53 health check (~$0.50–1/month).
+- **D42:** `us-east-1`, repo variables, build-only deploy job. ACM for CloudFront must be in `us-east-1`; the values aren't secret; `main` already passed `check`. Proposed as defaults, not objected to.
+- **D43:** one static OG card, site-wide tags, JS title on thoughts. Preview crawlers don't run JS, and per-thought previews conflict with D39. Rejected: text-only previews, prerendering thought pages.
+- **X7–X15:** added: domain email (Budhil has a professional email), staging, sitemap, paid bot management, uptime monitoring, stale-tab reload, per-thought previews, release-notes automation, infrastructure as code.
+
+## 2026-12-08: Decisions for phase 03 (D44, D45, D46, D47, D48, D49, D50, D51)
+
+- **D44:** CloudFront Function source committed with a Vitest test. Keeps D33's logic reviewable and tested. Rejected: code only in the gitignored deploy guide.
+- **D45:** upload assets, then index, then delete. A visitor never gets an `index.html` pointing at files not yet uploaded. Rejected: one `sync --delete` then a metadata fix.
+- **D46:** every OG and canonical tag in `index.html`, site URL written there. Budhil wants all OG tags in one place. Rejected: a `siteUrl` field in profile content fed by the profile plugin.
+- **D47:** thought tab title `<title> · <name>`. Keeps the owner's name in every tab. Rejected: thought title only.
+- **D48:** SVG favicon plus apple-touch PNG. Sharp at any size, and iOS home screens get a real icon. Rejected: SVG only, `.ico`.
+- **D49:** OG card from an SVG source converted once with npx. Regenerable, no dependency. Rejected: Budhil makes the PNG by hand.
+- **D50:** separate inline `deploy.yml`. Everything readable in one file. Rejected: workflow plus a deploy script.
+- **D51:** phase 03 tests come after the site is live. Budhil troubleshoots the deployment by hand first; the final run-through (`🔵` to `✅`) asks for confirmation before it runs. Rejected: test-first seams per task (Vitest on the function, build output and thought title as each task is built).
+
+## 2026-12-08: Deploy defaults for phase 03 (D52)
+
+- **D52:** one deploy at a time, and root files uploaded `no-cache`. Two overlapping deploys could mix files in the bucket. Budhil chose no-cache because the extra requests are still free on the Free plan (D38), so changes show up right away. Rejected: a 1-day cache for root files.

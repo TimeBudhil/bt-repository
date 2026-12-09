@@ -91,9 +91,12 @@ _Last updated: 2026-12-08_
 |----|-------------|----------------------|--------|
 | R9.1 | `npm run check` runs lint, typecheck, prettier, Vitest and the content check | One command; exits non-zero on any failure | `✅` |
 | R9.2 | GitHub Actions runs `npm run check` on every PR and blocks merging on failure | A PR with a failing test can't be merged | `✅` |
-| R9.3 | GitHub Actions builds `main` on merge, syncs it to the S3 bucket and invalidates CloudFront; no per-PR preview URLs | A merged PR is live on production without manual steps | `⬜` |
+| R9.3 | Publishing a GitHub Release builds the site, syncs it to the S3 bucket (deleting files no longer in the build) and invalidates CloudFront; a push to `main` doesn't deploy; no per-PR preview URLs | Publishing release `v1.0.0` makes it live with no manual step; a merge to `main` alone leaves production unchanged | `⬜` |
 | R9.4 | https://www.budhilthijm.com serves the site; the apex domain and http redirect to it | `curl -I http://budhilthijm.com` ends at `https://www.budhilthijm.com` with 200 | `⬜` |
 | R9.5 | SPA rewrite so deep links load on refresh | Refreshing `/thoughts/<slug>` on production returns 200 | `⬜` |
+| R9.6 | The deploy job fails before uploading anything when the release's tagged commit isn't on `main` | A release tagged on a phase branch fails at its first step and the bucket is unchanged | `⬜` |
+| R9.7 | Uploaded files carry Cache-Control by type: hashed `/assets/*` one year immutable, `index.html` no-cache, `/fonts/*` one week | `curl -I` on production shows `max-age=31536000, immutable`, `no-cache` and `max-age=604800` on those three | `⬜` |
+| R9.8 | A missing file returns 404, not 403 | `curl -I https://www.budhilthijm.com/assets/nope.js` returns 404 | `⬜` |
 
 ### R10: Dark theme `⬜`
 
@@ -132,6 +135,14 @@ _Last updated: 2026-12-08_
 | R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `✅` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
 
+### R14: Deploy guide `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R14.1 | `docs/DEPLOY.md` walks Budhil through the AWS console in order: register the domain in Route 53, ACM certificate, S3 bucket, CloudFront distribution (Free plan, origin access control, CloudFront Function, headers policies), DNS records, GitHub OIDC provider and deploy role, repo variables, AWS Budget, first release, rollback | Following it step by step on the existing account ends with R9.3–R9.8 passing; each step names the console page and the exact values, with `<PLACEHOLDER>` for account-specific ones | `⬜` |
+| R14.2 | The deploy guide is gitignored | `git check-ignore docs/DEPLOY.md` prints the path | `⬜` |
+| R14.3 | The deploy guide ends with a verification checklist: the `curl` checks of R9.4–R9.8, N4.3, N4.4 and N7.1 | Each check in the list is a copy-pasteable command with its expected result | `⬜` |
+
 ## Stretch
 
 - **S1: Dusk theme**: _Retired 2026-12-07: moved to R10._
@@ -165,6 +176,15 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 - **X4: Project images or cards**: the visual identity is plain text on the band; glass is reserved for the header pill and the Contact me button.
 - **X5: Contact form**: contact is links only, so there is no backend or spam handling.
 - **X6: Multiple languages**: English only; the audience reads English.
+- **X7: Email at the domain**: Budhil already has a professional email.
+- **X8: Staging environment**: one production environment keeps cost and setup low; `npm run preview` is the pre-release check.
+- **X9: Sitemap**: thought pages must not be discovered (D39).
+- **X10: Paid bot management**: WAF Bot Control starts at CloudFront's Business tier; the Free plan's basic protection plus robots.txt is enough.
+- **X11: Uptime monitoring**: GitHub's failed-workflow email is enough (D41).
+- **X12: Stale-tab chunk reload**: a tab left open across a deploy may fail to open a thought; accepted on a low-traffic site (D35).
+- **X13: Per-thought link previews**: prerendering thought pages with their own tags conflicts with keeping them out of search (D39, D43).
+- **X14: Release notes automation**: releases are rare; notes are written by hand.
+- **X15: Infrastructure as code**: AWS resources are made by hand from the deploy guide (D32).
 
 ## Non-functional
 
@@ -196,11 +216,14 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `✅` |
 | N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `✅` |
 
-### N4: SEO `⬜`
+### N4: SEO and crawlers `⬜`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N4.1 | Every page has a title, meta description and Open Graph tags | Lighthouse SEO ≥ 95; tags present on the main page and a thought page | `⬜` |
+| N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the OG card for the main URL; a thought page's tab shows its title | `⬜` |
+| N4.2 | The site has a favicon | `curl -I` on the favicon on production returns 200; the browser tab shows the BT icon | `⬜` |
+| N4.3 | robots.txt lets search engines crawl and tells known AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot and similar) to stay out | Production `/robots.txt` has `Disallow: /` for each listed AI crawler and none for Googlebot or Bingbot | `⬜` |
+| N4.4 | Thought pages are kept out of search results | `curl -I https://www.budhilthijm.com/thoughts/<slug>` shows `x-robots-tag: noindex`; the main page doesn't | `⬜` |
 
 ### N5: Maintainability `✅`
 
@@ -213,9 +236,17 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N6.1 | Running costs stay under $2/month apart from the domain fee, with an AWS Budget alert | CloudFront in its always-free tier; only the Route 53 domain, its hosted zone and S3 storage are billed; an AWS Budget alerts above $2/month | `⬜` |
+| N6.1 | Running costs stay under $2/month apart from the domain fee, with an AWS Budget alert; CloudFront on the flat-rate Free plan, so traffic can't add charges | The distribution shows the Free plan; only the Route 53 domain, its hosted zone and S3 storage are billed; an AWS Budget alerts above $2/month | `⬜` |
 
-_Skipped areas:_ Reliability: a static host, with no failure modes of its own to design for. Scalability: static files from CloudFront. Security & privacy, Data: no user data, auth or forms (HTTPS is covered by R9.4). Usability: covered by the layout and accessibility rows.
+### N7: Security `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| N7.1 | Every response carries CloudFront's managed security headers (HSTS, nosniff, frame deny, referrer policy) | `curl -I` on production shows `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: DENY` and `referrer-policy` | `⬜` |
+| N7.2 | The bucket is private: Block Public Access on, readable only by the distribution's origin access control | Opening an object's S3 URL directly returns 403 | `⬜` |
+| N7.3 | The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | The role's trust policy names `repo:TimeBudhil/bt-repository:ref:refs/tags/v*`; its permissions list only those actions and resources; the GitHub repo has no AWS key secrets | `⬜` |
+
+_Skipped areas:_ Reliability: a static host, with no failure modes of its own to design for; a bad release is rolled back by releasing a revert (R14.1). Scalability: static files from CloudFront. Data: no user data, auth or forms. Usability: covered by the layout and accessibility rows. Operability: a failed deploy shows up as GitHub's failed-workflow email (D41).
 
 ## Decisions
 
@@ -229,7 +260,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
 - **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
-- **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on `main` builds and publishes to S3 + CloudFront.
+- **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on a published GitHub Release builds and publishes to S3 + CloudFront (D34).
 - **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
 - **D14:** The mobile menu's glass sheet is a native `<dialog>` opened with `showModal()`.
@@ -249,9 +280,28 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D28:** Contact logos are inline Simple Icons SVG paths in the contact feature, coloured by `--ink-strong`; no icon dependency.
 - **D29:** The band is a shared component used on the main page only; thought pages and the 404 have no band.
 - **D30:** budhilthijm.com isn't registered yet; phase 03 registers it in Route 53, which also creates its hosted zone.
-- **D31:** The deploy job signs in to AWS with a GitHub OIDC role scoped to this repo's `main` branch, the site bucket and the distribution; no long-lived access keys.
-- **D32:** AWS resources (bucket, distribution, certificate, DNS records, OIDC role, budget) are created by hand in the AWS console from the phase doc's action steps; no infrastructure-as-code.
+- **D31:** The deploy job signs in to AWS with a GitHub OIDC role scoped to this repo's `v*` release tags, the site bucket and the distribution; no long-lived access keys.
+- **D32:** AWS resources (bucket, distribution, certificate, DNS records, OIDC role, budget) are created by hand in the AWS console from the deploy guide, `docs/DEPLOY.md`, which is gitignored; no infrastructure-as-code.
 - **D33:** A CloudFront viewer-request function rewrites extensionless paths to `/index.html` (R9.5), so missing assets still return a real 404, and redirects the apex domain to www (R9.4).
+- **D34:** Production deploys run on `release: published` for a semver tag `vX.Y.Z` (v1.0.0 at launch); the workflow fails unless the tagged commit is on `main`; a redeploy is a re-run of that release's workflow run.
+- **D35:** The deploy sync deletes files no longer in the build; a tab left open across a deploy may fail to load an old chunk, and that's accepted.
+- **D36:** Cache-Control is set per upload group: hashed `/assets/*` `max-age=31536000, immutable`; `index.html` `no-cache`; `/fonts/*` `max-age=604800`; every deploy invalidates `/*`.
+- **D37:** The bucket policy also grants the distribution's origin access control `s3:ListBucket`, so S3 answers 404 for a missing file.
+- **D38:** The distribution uses CloudFront's flat-rate Free plan ($0, no overage charges, basic WAF and DDoS protection).
+- **D39:** robots.txt allows search engines and disallows known AI crawlers; a `/thoughts/*` cache behaviour adds `X-Robots-Tag: noindex` through a response headers policy; no sitemap.
+- **D40:** CloudFront's managed SecurityHeadersPolicy is attached to every cache behaviour (the `/thoughts/*` policy includes the same headers).
+- **D41:** A failed deploy is reported only by GitHub's failed-workflow email; no uptime monitoring.
+- **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo variables, not secrets; the deploy job runs `npm run build` only, since `main` already passed `check`.
+- **D43:** One static 1200×630 OG card in `public/` and site-wide OG and canonical tags in `index.html`; thought pages set `document.title` in JavaScript; no prerendering.
+- **D44:** The CloudFront Function's source is one committed JS file written for the CloudFront Functions runtime, with a Vitest test of its handler; the deploy guide says to paste it into the console.
+- **D45:** The deploy job uploads hashed `/assets` and `/fonts` first, then `index.html` and the other root files, and deletes stale files last.
+- **D46:** All Open Graph and canonical tags live in `index.html`; the site URL is written there directly, and `og:title`/`og:description` reuse the profile placeholders.
+- **D47:** A thought page's tab title is `<thought title> · <profile name>`; leaving it restores the profile title.
+- **D48:** The favicon is `favicon.svg` (BT monogram on sand) plus a 180×180 `apple-touch-icon.png`.
+- **D49:** The OG card is made from a committed SVG source (name and tagline in Newsreader on sand), converted once to PNG with an npx tool; no new dependency.
+- **D50:** Deploys run from a separate `deploy.yml` with inline steps: `aws-actions/configure-aws-credentials` for OIDC and the runner's AWS CLI.
+- **D51:** Phase 03 tasks land `🔵` while Budhil troubleshoots the deployment by hand; the automated tests and the verification pass (release, curl checklist, Lighthouse) are one final task run after the site is live, started only after Budhil confirms.
+- **D52:** Only one deploy runs at a time (a second release waits); root files other than `index.html` (robots.txt, favicons, OG card) are uploaded with `no-cache`.
 
 ## Open Questions
 
