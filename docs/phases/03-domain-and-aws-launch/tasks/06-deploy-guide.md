@@ -6,7 +6,7 @@
 
 **Covers:** R14.1, R14.2, R14.3, N4.4 [behaviour and headers policy steps], N6.1 [Free plan and budget steps], N7.1 [setup step], N7.2 [setup step], N7.3 [setup step]
 
-**Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t06`)
+**Status:** `🔵` built, not verified (branch `phase/03-domain-and-aws-launch`)
 
 - [ ] `git check-ignore docs/DEPLOY.md` prints the path, and the `.gitignore` change is committed
 - [x] Every step names its console page and exact values, with `<PLACEHOLDER>` for account-specific ones and no real account values
