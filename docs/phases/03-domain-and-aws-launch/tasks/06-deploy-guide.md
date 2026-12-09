@@ -9,7 +9,9 @@
 **Status:** `🟡` in progress (branch `phase/03-domain-and-aws-launch-t06`)
 
 - [ ] `git check-ignore docs/DEPLOY.md` prints the path, and the `.gitignore` change is committed
-- [ ] Every step names its console page and exact values, with `<PLACEHOLDER>` for account-specific ones and no real account values
-- [ ] The steps run in the order above and include task 04's function source and task 05's repo variable names
-- [ ] The guide ends with a checklist of copy-pasteable `curl` commands for R9.4–R9.8, N4.3, N4.4 and N7.1, each with its expected result
-- [ ] The rollback section covers releasing a revert and re-running an earlier release
+- [x] Every step names its console page and exact values, with `<PLACEHOLDER>` for account-specific ones and no real account values
+- [x] The steps run in the order above and include task 04's function source and task 05's repo variable names
+- [x] The guide ends with a checklist of copy-pasteable `curl` commands for R9.4–R9.8, N4.3, N4.4 and N7.1, each with its expected result
+- [x] The rollback section covers releasing a revert and re-running an earlier release
+
+_Unverified:_ the guide was written from the committed files and requirements, not run against AWS. Console labels (Free plan selection, Billing account plan page) are flagged in the guide as uncertain, and the managed SecurityHeadersPolicy's X-Frame-Options value (SAMEORIGIN vs N7.1's DENY) is to be confirmed with the N7.1 curl.
