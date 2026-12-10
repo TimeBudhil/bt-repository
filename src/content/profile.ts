@@ -4,9 +4,9 @@
  */
 export const profile = {
   name: 'Budhil Thijm',
-  tagline: 'Software Engineer, Technologist, Visionary.',
+  tagline: 'Software Engineer, Technologist, Visionary',
   bio: [
-    "A software engineer and lifelong learner, Budhil is interested in the intersection of technology, culture, and human experience. With an academic background in computer science and religious studies, and roots in Suriname's multicultural community, Budhil brings a global perspective shaped by language, travel, and curiosity. This perspective informs an approach to building software products, exploring AI, and creating technology that connects people and ideas.",
+    "A software engineer and lifelong learner, Budhil is interested in the intersection of technology, and the human experience. With an academic background in computer science and religious studies, and roots in Suriname & Fairfield Iowa's multicultural community, Budhil brings a global perspective rooted in the lived experiences of people he meets in his journey. This perspective informs an approach to building software products, exploring AI, and creating technology that connects people to transformative ideas.",
   ],
   skillGroups: [
     {
@@ -19,11 +19,11 @@ export const profile = {
     },
     {
       label: 'Product',
-      skills: ['Product Development', 'Technical Leadership', 'SDLC'],
+      skills: ['Product Development', 'Technical Leadership', 'SDLC', 'Research Design'],
     },
     {
       label: 'Spoken Languages',
-      skills: ['English', 'Japanese', 'Dutch'],
+      skills: ['English', 'Japanese', 'Dutch', 'Critical Reading', 'Academic Research'],
     },
   ],
   currentFocus:
