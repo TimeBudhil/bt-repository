@@ -4,7 +4,7 @@
  */
 export const profile = {
   name: 'Budhil Thijm',
-  tagline: 'Software Engineer, Technologist, Visionary',
+  tagline: 'Engineering Meaningful Digital Experiences',
   bio: [
     "A software engineer and lifelong learner, Budhil is interested in the intersection of technology, and the human experience. With an academic background in computer science and religious studies, and roots in Suriname & Fairfield Iowa's multicultural community, Budhil brings a global perspective rooted in the lived experiences of people he meets in his journey. This perspective informs an approach to building software products, exploring AI, and creating technology that connects people to transformative ideas.",
   ],
