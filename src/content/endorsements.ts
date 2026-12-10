@@ -29,7 +29,7 @@ export const endorsements = [
     linkedinUrl: 'https://www.linkedin.com/in/rei-yamada/',
     endorsedFor: 'Forward-Thinking',
     quote:
-      'Consistently demonstrates the initiative to anticipate challenges, recognize future opportunities, and bring people together to achieve ambitious goals.',
+      'Consistently demonstrates the initiative to anticipate challenges, recognize future opportunities, and bring people together to achieve ambitious visions.',
   },
   {
     name: 'Polo Altynski-Ross',
