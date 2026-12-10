@@ -33,6 +33,7 @@ export const endorsements = [
   },
   {
     name: 'Polo Altynski-Ross',
+    role: "Co-Founder & CEO of Koster Energy, Inc.",
     photo: {
       src: '/images/endorsers/polo-altynski-ross.svg',
       alt: 'Portrait of Polo Altynski-Ross',
@@ -40,6 +41,6 @@ export const endorsements = [
     linkedinUrl: 'https://www.linkedin.com/in/poloaltynski/',
     endorsedFor: 'Curiosity',
     quote:
-      'Their willingness to admit uncertainty reflects genuine humility and a commitment to understanding rather than simply being right.',
+      'He has this willingness to admit uncertainty reflects genuine humility and a commitment to understanding rather than simply being right.',
   },
 ]

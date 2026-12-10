@@ -23,7 +23,7 @@ export const projects = [
       'KanjiVG',
     ],
     links: {},
-    startDate: '2025-01',
+    startDate: '2026-02',
     featured: true,
   },
   {
@@ -33,7 +33,7 @@ export const projects = [
       'A collaborative travel-planning application designed to make discovering, organizing, and experiencing trips more enjoyable. Combines shared trip planning, location discovery, group decision-making, and contextual notifications to reduce planning friction and help travelers stay present. Explores a more flexible approach to travel: balancing structured itineraries with spontaneous exploration.',
     tech: ['React', 'TypeScript', 'Python', 'AI Integration', 'Maps APIs'],
     links: {},
-    startDate: '2025-01',
+    startDate: '2026-10',
     featured: true,
   },
   {
@@ -43,7 +43,7 @@ export const projects = [
       'An educational technology platform focused on improving how learners navigate educational opportunities. As Technical Product Lead, I work across product strategy, software architecture, and full-stack development, helping translate product vision into technical direction and working software. A hands-on leadership role combining engineering, product development, and the exploration of AI-powered capabilities.',
     tech: ['Java', 'Spring Boot', 'React', 'TypeScript', 'AWS', 'Spring AI'],
     links: {},
-    startDate: '2025-01',
+    startDate: '2026-08',
     featured: true,
   },
 ]
