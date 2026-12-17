@@ -65,7 +65,7 @@ describe('Newsreader typography', () => {
     const outDir = mkdtempSync(join(tmpdir(), 'bt-build-'))
     const run = spawnSync(
       'npx',
-      ['vite', 'build', '--outDir', outDir, '--emptyOutDir'],
+      ['vite', 'build', '--bypass-lock', '--outDir', outDir, '--emptyOutDir'],
       { cwd: root, encoding: 'utf8' },
     )
     expect(run.status, run.stderr + run.stdout).toBe(0)
