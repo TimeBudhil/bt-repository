@@ -14,13 +14,6 @@ _Last updated: 2026-12-08_
 
 **Parallel:** none; 02 refines the finished site from 01, and 03 launches only after refinement (Budhil, 2026-12-07).
 
-## 03: Domain and AWS launch
-
-- **Closes:** R9.3 a published Release deploys to S3 + CloudFront (no deploy on push, no PR previews); R9.4 www.budhilthijm.com via Route 53 with apex and http redirects; R9.5 SPA rewrite for deep links on refresh; R9.6 release tag must be on `main`; R9.7 Cache-Control by file type; R9.8 missing files return 404; R14 the gitignored deploy guide `docs/DEPLOY.md` with its curl checklist.
-- **Why here:** launches only after refinement (02); needs the finished site (D7). Mostly steps Budhil runs by hand in the AWS console from the deploy guide (D32), not the phase doc; deploys run on a published Release (D34) on CloudFront's Free plan (D38).
-- **Done when:** publishing release `v1.0.0` makes https://www.budhilthijm.com serve the site; the deploy guide's curl checklist passes (http and apex redirect, a refreshed thought returns 200 with `noindex`, a missing file returns 404, security headers present); Lighthouse mobile Performance is ≥ 95 on production.
-- **Phase doc:** [phases/03-domain-and-aws-launch/phase.md](phases/03-domain-and-aws-launch/phase.md) · [8 tasks](phases/03-domain-and-aws-launch/tasks/)
-
 ## Not planned
 
 - **S8–S12** dark mode (token block, light by default, theme toggle, remembered theme, dark contrast): put off from 02; joins a new phase when promoted with `/amend`.
