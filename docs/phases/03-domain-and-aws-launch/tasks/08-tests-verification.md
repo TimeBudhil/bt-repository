@@ -6,14 +6,20 @@
 
 **Covers:** N1.1, R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14.1, R14.2, R14.3, N4.1, N4.2, N4.3, N4.4, N6.1, N7.1, N7.2, N7.3
 
-**Status:** `🔵` built, not verified (branch `phase/03-domain-and-aws-launch`)
+**Status:** `✅` verified (branch `phase/03-domain-and-aws-launch`)
 
 - [x] Budhil has confirmed the pass may start
 - [x] The function, build-output and thought-title tests (title and the robots `noindex` meta tag, both removed on leaving) pass in `npm run check`
-- [ ] Each row's acceptance criterion (R9.3–R9.8, N4.3, N4.4, N7.1–N7.3) holds on production through the deploy guide's checklist (N4.4 by the robots meta tag in the open thought page), including a phase-branch release failing (R9.6) and a merge alone leaving production unchanged (R9.3)
-- [ ] N1.1's criterion holds: Lighthouse mobile Performance ≥ 95 and LCP < 2.5s; N4.1's criterion holds: Lighthouse SEO ≥ 95 and LinkedIn Post Inspector shows the OG card
-- [ ] N6.1's criterion holds: the distribution shows the Free plan and the budget exists
+- [x] Each row's acceptance criterion (R9.3–R9.8, N4.3, N4.4, N7.1–N7.3) holds on production through the deploy guide's checklist (N4.4 by the robots meta tag in the open thought page), including a phase-branch release failing (R9.6) and a merge alone leaving production unchanged (R9.3)
+- [x] N1.1's criterion holds: Lighthouse mobile Performance ≥ 95 and LCP < 2.5s; N4.1's criterion holds: Lighthouse SEO ≥ 95 and LinkedIn Post Inspector shows the OG card
+- [x] N6.1's criterion holds: the distribution shows the Free plan and the budget exists
 
-_Unverified:_ Production checklist item. Ran by curl against https://www.budhilthijm.com on 2026-12-17 and passed: R9.4 (http apex ends at `https://www.budhilthijm.com/ 200`), R9.5 (`/thoughts/a-free-heart` 200, `/nope` 200), R9.7 (`no-cache` on index.html, `max-age=31536000, immutable` on the hashed asset, `max-age=604800` on the font), R9.8 (`/assets/nope.js` 404), N4.2 (favicon.svg 200, og-card.png 200), N4.3 (5 AI-crawler names present, 0 Googlebot/Bingbot), N7.1 (four security headers on `/`; four on the thought URL). Left for Budhil by hand: R9.6 (phase-branch release must fail), R9.3 (merge leaves production unchanged), N4.4 (robots meta tag in a browser on the open thought page), N7.2 (S3 direct URL 403; bucket name not used here), N7.3 (role trust policy, permissions and no AWS key secrets in the console and repo settings), R14.1 and R14.3 judgement.
-_Unverified:_ N1.1 Lighthouse mobile Performance and LCP, and N4.1 Lighthouse SEO and LinkedIn Post Inspector: no headless or Lighthouse runs allowed in this run (the N4.1 tag tests pass in `npm run check`).
-_Unverified:_ N6.1 Free plan and the budget: shown only in the AWS console, which this run doesn't touch.
+_Verified 2026-12-17:_
+- curl on production: R9.4 (http apex ends at `https://www.budhilthijm.com/ 200`), R9.5 (`/thoughts/a-free-heart` 200), R9.7 (`no-cache` index.html, `max-age=31536000, immutable` hashed asset, `max-age=604800` font), R9.8 (`/assets/nope.js` 404), N4.2, N4.3 (5 AI crawlers blocked, Googlebot/Bingbot not), N7.1 (four security headers; distribution uses Managed-SecurityHeadersPolicy); R14.2 (`git check-ignore` prints the path).
+- R9.6: pre-release `v0.0.1-test` on a branch not on main; deploy run 50170488189 failed at "Require the release commit to be on main" ("not on main; nothing was uploaded"), upload and invalidation steps skipped; release, tag and branch deleted.
+- R9.3: `deploy.yml` triggers only on `release: published`; no deploy run has event `push`.
+- N7.2 (AWS CLI, read-only): Block Public Access all four on; bucket policy allows only `cloudfront.amazonaws.com` with SourceArn on the distribution; direct S3 URL 403.
+- N7.3: trust policy limited to the GitHub OIDC provider, `aud` sts.amazonaws.com, `sub` this repo's `refs/tags/v*`; one inline policy with S3 List/Put/Get/Delete on the site bucket and `cloudfront:CreateInvalidation` on the distribution only; repo secrets are only role ARN, bucket and distribution ID.
+- N4.4: Budhil saw the robots `noindex` meta tag on an open thought page.
+- N1.1 / N4.1: Budhil on pagespeed.web.dev (mobile): Performance 100, LCP 0.9 s, SEO 100; LinkedIn Post Inspector shows the OG card.
+- N6.1: Budhil saw the Free plan in the CloudFront console; budget `bt-portfolio-site` $2/month with 50%/80% actual and 100% forecast alerts.
