@@ -94,8 +94,8 @@ const leave = () => {
 }
 
 describe('Thought page tab title and robots tag', () => {
-  const thought = { slug: 'first-note', title: 'First note' }
-  const other = { slug: 'reading-list', title: 'Reading list' }
+  const thought = { slug: 'first-note', title: 'A first note' }
+  const other = { slug: 'reading-list', title: 'A short reading list' }
 
   it('sets the tab title to the thought title and the profile name', () => {
     open(thought.slug)
