@@ -19,11 +19,22 @@ export const profile = {
     },
     {
       label: 'Product',
-      skills: ['Product Development', 'Technical Leadership', 'SDLC', 'Research Design'],
+      skills: [
+        'Product Development',
+        'Technical Leadership',
+        'SDLC',
+        'Research Design',
+      ],
     },
     {
       label: 'Spoken Languages',
-      skills: ['English', 'Japanese', 'Dutch', 'Critical Reading', 'Academic Research'],
+      skills: [
+        'English',
+        'Japanese',
+        'Dutch',
+        'Critical Reading',
+        'Academic Research',
+      ],
     },
   ],
   currentFocus:
