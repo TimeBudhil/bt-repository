@@ -33,7 +33,7 @@ export const endorsements = [
   },
   {
     name: 'Polo Altynski-Ross',
-    role: "Co-Founder & CEO of Koster Energy, Inc.",
+    role: 'Co-Founder & CEO of Koster Energy, Inc.',
     photo: {
       src: '/images/endorsers/polo-altynski-ross.svg',
       alt: 'Portrait of Polo Altynski-Ross',

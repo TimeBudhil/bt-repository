@@ -249,3 +249,10 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 
 - **N7.3:** now: The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | criterion: The role's trust policy names `repo:TimeBudhil@71571047/bt-repository@1487207396:ref:refs/tags/v*` (the repo's immutable OIDC subject); its permissions list only those actions and resources; the GitHub repo has no AWS key secrets. The repo uses GitHub's immutable OIDC subject (owner and repo IDs in the sub claim), so the plain repo:TimeBudhil/bt-repository subject was refused by AssumeRoleWithWebIdentity on the first v1.0.0 deploy.
 - **N7.3 old text:** The deploy role trusts only this repo's `v*` release tags and may only write the site bucket and invalidate the distribution; no AWS access keys exist for deploys | criterion: The role's trust policy names `repo:TimeBudhil/bt-repository:ref:refs/tags/v*`; its permissions list only those actions and resources; the GitHub repo has no AWS key secrets
+
+## 2026-12-17: Phase 03 Domain and AWS launch archived (R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14)
+
+- **R-ids closed:** R9.3, R9.4, R9.5, R9.6, R9.7, R9.8, R14
+- **Decisions:** D7, D11, D24, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, D47, D48, D49, D50, D51, D52
+- **Notable choices:** Thought-page tab title and noindex test runs the real component with a deps-aware useEffect stub instead of adding a DOM library; Vite builds in tests go through one shared helper, tests/helpers/build.ts (buildTo, with --bypass-lock so parallel builds don't collide); R9.6 verified with a throwaway pre-release v0.0.1-test on a scratch branch (deploy run 50170488189 failed at the on-main check), then deleted; Lighthouse and OG-card checks are done by Budhil on pagespeed.web.dev and LinkedIn Post Inspector; the PageSpeed API without a key hit its daily quota
+- **Branch:** phase/03-domain-and-aws-launch
