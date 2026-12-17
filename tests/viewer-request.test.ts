@@ -7,15 +7,9 @@ import { describe, expect, it } from 'vitest'
 
 import { root } from '../scripts/import-from-src.ts'
 
-type Req = {
-  uri: string
-  headers: Record<string, { value: string }>
-  querystring: Record<string, { value: string }>
-}
-type Result = Req & {
-  statusCode?: number
-  headers: Record<string, { value: string }>
-}
+type CfFields = Record<string, { value: string }>
+type Req = { uri: string; headers: CfFields; querystring: CfFields }
+type Result = Req & { statusCode?: number }
 
 // The file is plain function-runtime JS that declares `handler` globally.
 const source = readFileSync(

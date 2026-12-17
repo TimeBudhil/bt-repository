@@ -1,13 +1,12 @@
 // R11.1, R11.2, N1.4: seam is the token/CSS source, the committed font files
 // and the built index.html.
-import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
 import { root } from '../scripts/import-from-src.ts'
+import { buildTo } from './helpers/build.ts'
 
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8')
 const tokens = read('src/styles/tokens.css')
@@ -62,13 +61,7 @@ describe('Newsreader typography', () => {
   })
 
   it('builds with the woff2 files in the output and a preload for the roman file in index.html', () => {
-    const outDir = mkdtempSync(join(tmpdir(), 'bt-build-'))
-    const run = spawnSync(
-      'npx',
-      ['vite', 'build', '--bypass-lock', '--outDir', outDir, '--emptyOutDir'],
-      { cwd: root, encoding: 'utf8' },
-    )
-    expect(run.status, run.stderr + run.stdout).toBe(0)
+    const outDir = buildTo('bt-build-')
     for (const f of ['normal', 'italic']) {
       expect(
         existsSync(join(outDir, `fonts/newsreader-latin-opsz-${f}.woff2`)),
