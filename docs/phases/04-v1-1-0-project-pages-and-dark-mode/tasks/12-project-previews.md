@@ -7,12 +7,12 @@
 
 **Covers:** R16.1, R16.2
 
-**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
+**Status:** `✅` verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Render test: a row with a preview names it and a row without one renders nothing extra
 - [x] Pure test: the preview position follows the pointer with an offset and is clamped inside the viewport
-- [ ] R16.1's criterion holds: hover shows the preview at the pointer and it follows the mouse, Tab focus shows it beside the row, it stays on screen near the edges, and reduced motion shows it without a fade (manual)
+- [x] R16.1's criterion holds: hover shows the preview at the pointer and it follows the mouse, Tab focus shows it beside the row, it stays on screen near the edges, and reduced motion shows it without a fade (manual)
 - [x] R16.2's criterion holds: at 375px each row with a preview shows the thumbnail with no hover (manual)
 - [x] npm run check passes
 
-_Unverified:_ the R16.1 manual item: manual check by Budhil. (R16.2 thumbnail confirmed by Budhil on iPhone, 2026-12-17.)
+_Checked:_ by Budhil on 2026-12-17: hover follows the pointer, Tab shows it, reduced motion shows it without a fade; R16.2 thumbnail confirmed on iPhone.
