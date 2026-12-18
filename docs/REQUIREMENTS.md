@@ -183,7 +183,7 @@ _Last updated: 2026-12-17_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `✅` |
-| R18.2 | The project's OG image is `images/og.png` when present (must be 1200×630), otherwise generated at build from an SVG template (project title, summary, name, URL, on sand in Newsreader) (D64) | A project with `og.png` uses it; a wrong-size `og.png` fails the build; a project without one gets a generated 1200×630 PNG | `⬜` |
+| R18.2 | The project's OG image is `images/og.png` when present (must be 1200×630), otherwise generated at build from an SVG template (project title, summary, name, URL, on sand in Newsreader) (D64) | A project with `og.png` uses it; a wrong-size `og.png` fails the build; a project without one gets a generated 1200×630 PNG | `🟡` |
 | R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `✅` |
 
 ## Stretch
@@ -272,7 +272,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card showing the name, the tagline ("Engineering Meaningful Digital Experiences"), the professional summary (`currentFocus`, about two lines), a drawn "Contact me" glass button and the URL; `og:description` is the same summary; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the new card for the main URL; a thought page's tab shows its title | `⬜` |
+| N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card showing the name, the tagline ("Engineering Meaningful Digital Experiences"), the professional summary (`currentFocus`, about two lines), a drawn "Contact me" glass button and the URL; `og:description` is the same summary; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the new card for the main URL; a thought page's tab shows its title | `🟡` |
 | N4.2 | The site has a favicon | `curl -I` on the favicon on production returns 200; the browser tab shows the BT icon | `✅` |
 | N4.3 | robots.txt lets search engines crawl and tells known AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot and similar) to stay out | Production `/robots.txt` has `Disallow: /` for each listed AI crawler and none for Googlebot or Bingbot | `✅` |
 | N4.4 | Thought pages are kept out of search results by a robots `noindex` meta tag the thought page adds | On production, an open `/thoughts/<slug>` has `<meta name="robots" content="noindex">` in its head (devtools, or Search Console URL inspection); the main page has none | `✅` |

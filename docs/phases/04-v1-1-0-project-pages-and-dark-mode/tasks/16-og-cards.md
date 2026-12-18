@@ -6,7 +6,7 @@
 
 **Covers:** R18.2, N4.1
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t16`)
 
 - [ ] R18.2's criterion holds in build-output tests: an `og.png` is used, a wrong-size one fails the build, and a project without one gets a generated 1200x630 PNG
 - [ ] Build-output test: the main OG card is regenerated at 1200x630 and `og:description` equals the summary (N4.1)
