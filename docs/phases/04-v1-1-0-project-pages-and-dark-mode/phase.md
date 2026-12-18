@@ -1,6 +1,6 @@
 # Phase 04: v1.1.0: Project pages and dark mode
 
-_Written 2026-12-17 · closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18 · checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3 · decisions D4, D6, D8, D9, D12, D14, D15, D16, D19, D20, D22, D23, D24, D25, D26, D27, D29, D34, D44, D47, D49, D53, D54, D55, D56, D57, D58, D59, D61, D62, D63, D64, D65, D66, D67, D68, D69, D70, D71, D72, D73, D74 · blocked by: 03 · status `🟡`_
+_Written 2026-12-17 · closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18 · checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3 · decisions D4, D6, D8, D9, D12, D14, D15, D16, D19, D20, D22, D23, D24, D25, D26, D27, D29, D34, D44, D47, D49, D53, D54, D55, D56, D57, D58, D59, D61, D62, D63, D64, D65, D66, D67, D68, D69, D70, D71, D72, D73, D74 · blocked by: 03 · status `✅`_
 
 
 

@@ -6,13 +6,13 @@
 
 **Covers:** N1.8, N2.7
 
-**Status:** `⬜` ready
+**Status:** `✅` verified
 
-- [ ] Build-output test: project code is in separate chunks outside the main bundle, and N1.2 still passes (N1.8)
-- [ ] Lighthouse mobile Performance is at least 95 on a production project page (manual)
-- [ ] N2.7's criterion holds: Lighthouse Accessibility is 100 on the main page and a project page, in light and dark (manual)
-- [ ] LinkedIn Post Inspector and `curl` on a project URL show that project's tags, covering task 15's moved checks (manual)
-- [ ] Phase acceptance holds: v1.1.0 is live at www.budhilthijm.com, a project page and its preview work, the theme switch flips to the P1a dark theme with no flash (a brief white canvas in Safari is accepted), the pill, Contact me button and menu sheet are liquid glass in light and frosted in dark (manual)
-- [ ] Lighthouse SEO is at least 95 and LinkedIn Post Inspector shows the new card on the main URL, covering task 16's moved check (manual)
-- [ ] Release `v1.1.0` is published
-- [ ] npm run check passes
+- [x] Build-output test: project code is in separate chunks outside the main bundle, and N1.2 still passes (N1.8)
+- [x] Lighthouse mobile Performance is at least 95 on a production project page (manual)
+- [x] N2.7's criterion holds: Lighthouse Accessibility is 100 on the main page and a project page, in light and dark (manual)
+- [x] LinkedIn Post Inspector and `curl` on a project URL show that project's tags, covering task 15's moved checks (manual)
+- [x] Phase acceptance holds: v1.1.0 is live at www.budhilthijm.com, a project page and its preview work, the theme switch flips to the P1a dark theme with no flash (a brief white canvas in Safari is accepted), the pill, Contact me button and menu sheet are liquid glass in light and frosted in dark (manual)
+- [x] Lighthouse SEO is at least 95 and LinkedIn Post Inspector shows the new card on the main URL, covering task 16's moved check (manual)
+- [x] Release `v1.1.0` is published
+- [x] npm run check passes
