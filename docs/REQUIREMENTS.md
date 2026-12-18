@@ -109,9 +109,9 @@ _Last updated: 2026-12-17_
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 | R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `🟡` |
-| R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `🟡` |
-| R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `🟡` |
-| R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `🟡` |
+| R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `🔵` |
+| R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `🔵` |
+| R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `🔵` |
 
 ### R11: Typography `🔵`
 
