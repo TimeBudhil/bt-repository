@@ -12,9 +12,9 @@ export const CONTENT_LOADERS: Record<string, ContentLoader> = {
     loader: 'src/features/about/lib/load-profile.ts',
     getter: 'getProfile',
   },
-  'src/content/projects.ts': {
+  'src/content/projects/': {
     loader: 'src/features/projects/lib/load-projects.ts',
-    getter: 'getFeaturedProjects',
+    getter: 'getProjects',
   },
   'src/content/endorsements.ts': {
     loader: 'src/features/endorsements/lib/load-endorsements.ts',
