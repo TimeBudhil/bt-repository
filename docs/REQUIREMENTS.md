@@ -169,14 +169,14 @@ _Last updated: 2026-12-17_
 | R16.1 | On pointer devices from 640px up, hovering or focusing a project row fades in its preview image beside the row (200ms); a project without a preview shows none | Hovering and Tab-focusing a row shows its preview; under reduced motion it appears without a fade | `⬜` |
 | R16.2 | Below 640px or on touch-only devices, each project row shows its preview as a small inline thumbnail (D59) | At 375px each row with a preview shows the thumbnail; no hover is needed | `⬜` |
 
-### R17: Site links `🔵`
+### R17: Site links `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R17.1 | In thoughts and `page.md`, a Markdown link to a site path (`/thoughts/<slug>`, `/projects/<slug>`, `/#<section>`) opens in the same tab with the page transition (D57) | Vitest: a rendered internal link is a router link with no `target`; clicking it plays the circle reveal | `🔵` |
-| R17.2 | A link to a full `https://` URL opens in a new tab with `rel="noreferrer"` and an SVG ↗ | Vitest: an external link has `target="_blank"`, `rel="noreferrer"` and the ↗ icon | `🔵` |
-| R17.3 | `<SiteLink to>` in `page.tsx` behaves exactly like R17.1 and R17.2 | Vitest covers `SiteLink` with an internal and an external `to` | `🔵` |
-| R17.4 | A site link to a thought, project or section that doesn't exist fails the check | A Markdown link to `/thoughts/nope` fails `npm run build`; a `<SiteLink to="/projects/nope">` fails `npm run check` | `🔵` |
+| R17.1 | In thoughts and `page.md`, a Markdown link to a site path (`/thoughts/<slug>`, `/projects/<slug>`, `/#<section>`) opens in the same tab with the page transition (D57) | Vitest: a rendered internal link is a router link with no `target`; clicking it plays the circle reveal | `✅` |
+| R17.2 | A link to a full `https://` URL opens in a new tab with `rel="noreferrer"` and an SVG ↗ | Vitest: an external link has `target="_blank"`, `rel="noreferrer"` and the ↗ icon | `✅` |
+| R17.3 | `<SiteLink to>` in `page.tsx` behaves exactly like R17.1 and R17.2 | Vitest covers `SiteLink` with an internal and an external `to` | `✅` |
+| R17.4 | A site link to a thought, project or section that doesn't exist fails the check | A Markdown link to `/thoughts/nope` fails `npm run build`; a `<SiteLink to="/projects/nope">` fails `npm run check` | `✅` |
 
 ### R18: Project link previews `🟡`
 

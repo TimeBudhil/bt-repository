@@ -6,13 +6,12 @@
 
 **Covers:** R17.1, R17.2, R17.3, R17.4
 
-**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
+**Status:** `✅` verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] R17.1 and R17.2 hold in render tests: an internal link is a router link with no `target`; an external one has `target="_blank"`, `rel="noreferrer"` and the icon
 - [x] R17.3's criterion holds: SiteLink matches both for an internal and an external `to`
 - [x] R17.4's criterion holds: a Markdown link to `/thoughts/nope` fails the content check
 - [x] The SiteLink scan fails on `to="/projects/nope"` and on a non-literal `to`
-- [ ] Clicking an internal link plays the circle reveal (manual)
+- [x] Clicking an internal link plays the circle reveal (manual)
 - [x] npm run check passes
 
-_Unverified:_ manual check by Budhil: clicking an internal link plays the circle reveal (no headless runs).
