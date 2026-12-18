@@ -9,6 +9,7 @@ import { REVEAL_TIMING, SPILL_MS } from './run-transition'
 import { prefetchLoaders, prefetchWhenIdle } from './prefetch'
 import { whenPresent } from './when-present'
 import { transitionKind } from './transition-kind'
+import { isTouchDevice } from './touch-device'
 
 describe('coverRadius (R13.6)', () => {
   it.each(Object.entries(viewports))(
@@ -54,6 +55,37 @@ describe('transitionKind (D27)', () => {
   })
   it('does nothing when the path is unchanged (refresh, hash change)', () => {
     expect(transitionKind('/', '/', known)).toBeNull()
+  })
+})
+
+describe('transitionKind on a touch device (D27)', () => {
+  const touch = { touch: true }
+  it('is none for every navigation', () => {
+    expect(transitionKind('/', '/thoughts/a', known, touch)).toBeNull()
+    expect(transitionKind('/thoughts/a', '/', known, touch)).toBeNull()
+    expect(transitionKind('/', '/projects/x', known, touch)).toBeNull()
+    expect(transitionKind('/projects/x', '/', known, touch)).toBeNull()
+  })
+  it('keeps open and back on pointer devices', () => {
+    expect(transitionKind('/', '/projects/x', known, { touch: false })).toBe(
+      'open',
+    )
+    expect(transitionKind('/projects/x', '/', known, { touch: false })).toBe(
+      'back',
+    )
+  })
+})
+
+describe('isTouchDevice (D27)', () => {
+  it('asks for no hover and a coarse pointer, by the media query', () => {
+    const queries: string[] = []
+    const match = (q: string) => {
+      queries.push(q)
+      return { matches: true }
+    }
+    expect(isTouchDevice(match)).toBe(true)
+    expect(queries).toEqual(['(hover: none) and (pointer: coarse)'])
+    expect(isTouchDevice(() => ({ matches: false }))).toBe(false)
   })
 })
 
