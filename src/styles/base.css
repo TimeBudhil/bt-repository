@@ -290,3 +290,45 @@ body {
     translate: 0 var(--lift-contact-me);
   }
 }
+
+/* Project previews (R16, D59): a small inline thumbnail by default; from 640px
+   (the sm variant) on devices with a hover pointer the row shows a larger image
+   beside it that fades in on hover and focus (no fade under reduced motion). */
+.project-thumb {
+  display: block;
+  width: var(--container-preview-thumb);
+  height: auto;
+  border-radius: var(--radius-preview);
+}
+.project-hover-preview {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  @variant sm {
+    .project-row {
+      position: relative;
+    }
+    .project-thumb {
+      display: none;
+    }
+    .project-hover-preview {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: calc(100% + var(--spacing-preview-gap));
+      width: var(--container-preview);
+      height: auto;
+      border-radius: var(--radius-preview);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .project-row:is(:hover, :focus-within) .project-hover-preview {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .project-hover-preview {
+        transition: opacity var(--duration-preview-fade-time) ease-out;
+      }
+    }
+  }
+}

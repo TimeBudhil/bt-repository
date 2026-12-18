@@ -104,6 +104,11 @@
   --duration-thought-press: 90ms;
   --scale-thought-press: 0.98;
   --duration-nudge: 200ms;
+  --duration-preview-fade: 200ms;
+  --size-preview-thumb: 8rem;
+  --size-preview: 16rem;
+  --radius-preview: 0.375rem;
+  --space-preview-gap: 1.5rem;
   --icon-arrow-size: 1em;
   --icon-arrow-drop: -0.1em;
   --nudge-link-x: 3px;
@@ -207,6 +212,11 @@
   --outline-width-focus-ring: var(--focus-ring-width);
   --outline-offset-focus-ring: var(--focus-ring-offset);
   --radius-pill: var(--radius-pill);
+  --radius-preview: var(--radius-preview);
+  --container-preview: var(--size-preview);
+  --container-preview-thumb: var(--size-preview-thumb);
+  --spacing-preview-gap: var(--space-preview-gap);
+  --duration-preview-fade-time: var(--duration-preview-fade);
 
   --font-sans: var(--font-body);
   --font-weight-display: var(--font-weight-display);

@@ -8,7 +8,9 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t12`)
 
-- [ ] Render test: a row with a preview names it and a row without one renders nothing extra
+- [x] Render test: a row with a preview names it and a row without one renders nothing extra
 - [ ] R16.1's criterion holds: hover and Tab focus show the preview, and reduced motion shows it without a fade (manual)
 - [ ] R16.2's criterion holds: at 375px each row with a preview shows the thumbnail with no hover (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ the two manual items (hover/Tab focus and reduced motion at 640px+; thumbnail at 375px), manual check by Budhil. The hover preview sits to the right of the row (left: 100% + gap), so check it does not clip at 640-1000px wide.

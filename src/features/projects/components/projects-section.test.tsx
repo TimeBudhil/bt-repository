@@ -16,10 +16,17 @@ const base: Project = {
   order: 1,
   featured: true,
 }
+const images = {
+  '/src/content/projects/a/images/p.jpg': {
+    src: '/assets/p.jpg',
+    width: 800,
+    height: 600,
+  },
+}
 const render = (projects: Project[]) =>
   renderToStaticMarkup(
     <MemoryRouter>
-      <ProjectRows projects={projects} />
+      <ProjectRows projects={projects} images={images} />
     </MemoryRouter>,
   )
 
@@ -56,6 +63,22 @@ describe('project rows', () => {
   it('wraps the arrow of each external link in a nudge-arrow', () => {
     const html = render([base, { ...base, slug: 'b', links: {} }])
     expect(html.match(/<svg[^>]*class="[^"]*nudge-arrow/g)).toHaveLength(2)
+  })
+
+  it('shows a thumbnail and a hover preview naming the image, with its size', () => {
+    const html = render([{ ...base, preview: 'p.jpg' }])
+    expect(html).toMatch(/<img [^>]*src="\/assets\/p.jpg"[^>]*loading="lazy"/)
+    expect(html).toMatch(/<img [^>]*width="800"[^>]*height="600"/)
+    expect(html.match(/<img /g)).toHaveLength(2)
+  })
+
+  it('does not load the hover preview until the row is hovered or focused', () => {
+    const html = render([{ ...base, preview: 'p.jpg' }])
+    expect(html.match(/src="\/assets\/p.jpg"/g)).toHaveLength(1)
+  })
+
+  it('renders nothing extra for a project without a preview', () => {
+    expect(render([base])).not.toContain('<img')
   })
 
   it('lists featured projects only (selection in content order)', () => {
