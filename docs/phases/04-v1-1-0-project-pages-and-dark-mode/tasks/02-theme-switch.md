@@ -6,7 +6,7 @@
 
 **Covers:** R10.6, R10.7, R10.8, N2.8 [theme switch]
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t02`)
 
 - [ ] Pure theme-resolution test: stored dark gives dark; nothing stored, blocked storage or OS dark gives light (R10.6, R10.8)
 - [ ] R10.7's criterion holds in a render test: click and Enter flip `data-theme` and `aria-pressed` matches
