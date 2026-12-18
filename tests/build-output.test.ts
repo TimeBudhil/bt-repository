@@ -210,3 +210,47 @@ describe('built robots.txt', () => {
     expect(existsSync(built('robots.txt'))).toBe(true)
   })
 })
+
+describe('built project image variants (N1.7, N1.8, D73)', () => {
+  const slug = 'japanese-dictionary'
+  const sources = readdirSync(
+    join(root, 'src/content/projects', slug, 'images'),
+  )
+  const assets = () => readdirSync(built('assets'))
+  const loaderCode = () =>
+    assets()
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => readFileSync(built(`assets/${f}`), 'utf8'))
+      .join('\n')
+
+  it.each(sources)(
+    '%s has 640w and 1080w WebP variants, each under 300 KB',
+    (name) => {
+      const stem = name.replace(/\.[^.]+$/, '')
+      for (const w of [640, 1080]) {
+        const hit = assets().filter((f) =>
+          new RegExp(`^${stem}-[\\w-]+-${w}\\.webp$`).test(f),
+        )
+        expect(hit, `${stem} at ${w}w`).toHaveLength(1)
+        const file = built(`assets/${hit[0]}`)
+        expect(statSync(file).size).toBeLessThan(300 * 1024)
+        expect(readFileSync(file).subarray(8, 12).toString()).toBe('WEBP')
+      }
+    },
+  )
+
+  it('the 640w variant is much lighter than the 1600px source', () => {
+    const small = assets().find((f) => /^home-[\w-]+-640\.webp$/.test(f)) ?? ''
+    const source = statSync(
+      join(root, 'src/content/projects', slug, 'images/home.jpg'),
+    ).size
+    expect(statSync(built(`assets/${small}`)).size).toBeLessThan(source / 2)
+  })
+
+  it('the page code carries a srcset naming the variants by width', () => {
+    const code = loaderCode()
+    expect(code).toMatch(/-640\.webp 640w/)
+    expect(code).toMatch(/-1080\.webp 1080w/)
+    expect(code).toContain('min(65ch, calc(100vw - 2 * 1.5rem))')
+  })
+})

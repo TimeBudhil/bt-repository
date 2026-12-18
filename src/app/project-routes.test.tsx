@@ -44,12 +44,12 @@ describe('project page route', () => {
     expect(html).toMatch(/<nav aria-label="Sections"/)
   })
 
-  it('gives the Markdown image its width, height and lazy loading (N1.7)', async () => {
+  it('gives the Markdown image its width and height, eager as the first image (N1.7)', async () => {
     const html = await render('/projects/valid-md')
     const img = /<img[^>]*>/.exec(html)?.[0] ?? ''
     expect(img).toContain('width="1"')
     expect(img).toContain('height="1"')
-    expect(img).toContain('loading="lazy"')
+    expect(img).toContain('loading="eager"')
   })
 
   it('renders a page.tsx project using ProjectPage, Step, Figure and SiteLink', async () => {
