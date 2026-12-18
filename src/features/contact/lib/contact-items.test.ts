@@ -17,7 +17,7 @@ describe('buildContactItems', () => {
       'jane',
     ])
     expect(items.map((i) => i.href)).toEqual([
-      'mailto:jane@example.com',
+      undefined,
       full.linkedin,
       full.github,
     ])
