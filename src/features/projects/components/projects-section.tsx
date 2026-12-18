@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@/components/icons/arrows'
 import type { Project } from '@/features/projects/types/project'
 import { getFeaturedProjects } from '@/features/projects/lib/load-projects'
 import {
@@ -26,9 +27,7 @@ export function ProjectRows({ projects }: { projects: readonly Project[] }) {
                     className="project-link text-ink-strong hover:text-accent"
                   >
                     {project.title}{' '}
-                    <span aria-hidden="true" className="nudge-arrow">
-                      ↗
-                    </span>
+                    <ArrowUpRight className="nudge-arrow inline" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (

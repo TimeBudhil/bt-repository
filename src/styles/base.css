@@ -181,9 +181,15 @@ body {
   src: url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2');
 }
 
-/* Hover nudge (D19, R13.1, ported from AN5): a → slides in on thought and
-   contact links, the project ↗ nudges. Transform and opacity only. Under
+/* Hover nudge (D19, R13.1, ported from AN5): an arrow slides in on thought and
+   contact links, the project arrow nudges. Transform and opacity only. Under
    reduced motion none of it applies: the old colour/underline hover stays. */
+/* Arrow icons (D62): sized to the text, sitting on its baseline. */
+.arrow-icon {
+  width: var(--icon-arrow-size);
+  height: var(--icon-arrow-size);
+  vertical-align: var(--icon-arrow-drop);
+}
 @media (prefers-reduced-motion: no-preference) {
   .thought-row a,
   .project-link {
@@ -202,9 +208,7 @@ body {
   .project-link:hover .nudge-arrow {
     translate: var(--nudge-link-x) var(--nudge-link-y);
   }
-  .thought-row a::after,
-  .contact-link::after {
-    content: '→';
+  .nudge-in {
     display: inline-block;
     margin-left: var(--nudge-arrow-gap);
     opacity: 0;
@@ -213,13 +217,12 @@ body {
       opacity var(--duration-nudge) ease-out,
       translate var(--duration-nudge) var(--ease-out-soft);
   }
-  .contact-link::after {
-    content: '↗';
+  .nudge-in-contact {
     margin-left: var(--nudge-contact-gap);
     translate: var(--nudge-contact-from-x) var(--nudge-contact-from-y);
   }
-  .thought-row a:is(:hover, :focus-visible)::after,
-  .contact-link:is(:hover, :focus-visible)::after {
+  .thought-row a:is(:hover, :focus-visible) .nudge-in,
+  .contact-link:is(:hover, :focus-visible) .nudge-in {
     opacity: 1;
     translate: 0 0;
   }

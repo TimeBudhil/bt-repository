@@ -21,6 +21,6 @@ const projects: Project[] = [
 describe('project hover nudge', () => {
   it('wraps the arrow of a linked project, and only that one, in a nudge-arrow span', () => {
     const html = renderToStaticMarkup(<ProjectRows projects={projects} />)
-    expect(html.match(/class="nudge-arrow"[^>]*>\s*↗/g)).toHaveLength(1)
+    expect(html.match(/<svg[^>]*class="[^"]*nudge-arrow/g)).toHaveLength(1)
   })
 })

@@ -1,3 +1,4 @@
+import { ArrowLeft } from '@/components/icons/arrows'
 import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
@@ -53,7 +54,7 @@ export default function ThoughtPage({
         to="/#thoughts"
         className="text-meta text-accent underline-offset-4 hover:underline"
       >
-        ← Back to thoughts
+        <ArrowLeft /> Back to thoughts
       </Link>
       <h1
         id={THOUGHT_HEADING_ID}

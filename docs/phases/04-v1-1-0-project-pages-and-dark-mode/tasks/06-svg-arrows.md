@@ -8,7 +8,9 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t06`)
 
-- [ ] R13.8's criterion holds: a scan finds no up-right or right arrow character in `src/` components or CSS
-- [ ] The nudge animation still moves with transform only (existing motion scan passes)
+- [x] R13.8's criterion holds: a scan finds no up-right or right arrow character in `src/` components or CSS
+- [x] The nudge animation still moves with transform only (existing motion scan passes)
 - [ ] On iOS the project and contact arrows render as line icons (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ iOS line-icon rendering of the project and contact arrows: manual check by Budhil

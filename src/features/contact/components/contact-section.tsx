@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@/components/icons/arrows'
 import { buildContactItems } from '@/features/contact/lib/contact-items'
 import { getContact } from '@/features/contact/lib/load-contact'
 import type { Contact } from '@/features/contact/types/contact'
@@ -31,6 +32,7 @@ export function ContactItems({ contact }: { contact: Contact }) {
                 {item.handle}
               </span>
             </span>
+            <ArrowUpRight className="nudge-in nudge-in-contact hidden" />
             {item.external && (
               <span className="sr-only"> (opens in a new tab)</span>
             )}
