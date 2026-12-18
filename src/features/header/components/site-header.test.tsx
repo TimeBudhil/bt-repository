@@ -40,8 +40,8 @@ describe('SiteHeader hide on scroll', () => {
 })
 
 describe('SiteHeader pill (R12.2)', () => {
-  it('uses the glass frosted mode', () => {
+  it('uses liquid glass in the default light theme', () => {
     const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? ''
-    expect(header).toMatch(/<div[^>]*data-glass="frosted"/)
+    expect(header).toMatch(/<div[^>]*data-glass="liquid"/)
   })
 })

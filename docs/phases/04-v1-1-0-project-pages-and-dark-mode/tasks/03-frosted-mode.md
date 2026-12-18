@@ -9,12 +9,12 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t03`)
 
-- [ ] Render test: the header pill and Contact me button use liquid glass in light and the frosted mode in dark (R12.2)
+- [x] Render test: the header pill and Contact me button use liquid glass in light and the frosted mode in dark (R12.2)
 - [x] Render test: the Contact me button holds no arrow (R12.3)
-- [ ] Switching the theme switches the pill and Contact me button between liquid glass and frosted (render test)
+- [x] Switching the theme switches the pill and Contact me button between liquid glass and frosted (render test)
 - [ ] R12.2's criterion holds in Chrome, Safari and Firefox: liquid glass in light, frosted in dark, readable over the blobs (manual)
 - [ ] Resizing the window eases the pill with its fill following, and is instant under reduced motion (manual)
 - [ ] R12.3's criterion holds: clicking lands on Contact, hover lifts 2px, reduced motion jumps instantly (manual)
 - [x] npm run check passes
 
-_Unverified:_ pill resize easing and Contact me click/hover/reduced motion: manual check by Budhil (frosted look in dark confirmed 2026-12-17; light needs re-checking after the amend).
+_Unverified:_ manual check by Budhil: Chrome, Safari and Firefox look in both themes, pill resize easing, and Contact me click, hover and reduced motion.

@@ -53,10 +53,10 @@ describe('Hero Contact me button (R12.3)', () => {
   })
 })
 
-describe('Contact me button frosted mode (R12.2, R12.3)', () => {
+describe('Contact me button (R12.2, R12.3)', () => {
   const html = renderToStaticMarkup(<ContactMeButton />)
-  it('uses the glass frosted mode', () => {
-    expect(html).toMatch(/<div[^>]*data-glass="frosted"/)
+  it('uses liquid glass in the default light theme', () => {
+    expect(html).toMatch(/<div[^>]*data-glass="liquid"/)
   })
   it('holds no arrow or icon', () => {
     expect(html).toMatch(/<button[^>]*>Contact me<\/button>/)
