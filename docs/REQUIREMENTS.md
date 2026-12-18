@@ -130,7 +130,7 @@ _Last updated: 2026-12-17_
 | R12.3 | A "Contact me" glass button (liquid in light, frosted in dark, D67; no arrow in either theme) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `✅` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
-### R13: Micro-animations `🟡`
+### R13: Micro-animations `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -139,7 +139,7 @@ _Last updated: 2026-12-17_
 | R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `✅` |
 | R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `✅` |
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
-| R13.6 | On pointer (non-touch) devices, opening a thought or a project reveals it in a circle growing from the upper left; going back spills the `--spill` colour from the upper left, then reveals home, fast enough to meet N1.6. On touch devices (coarse pointer, no hover) the page switches instantly with no transition, keeping focus and scroll landing | On a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly with no reveal or spill, and going back still lands on Thoughts or Projects | `🟡` |
+| R13.6 | On pointer (non-touch) devices, opening a thought or a project reveals it in a circle growing from the upper left; going back spills the `--spill` colour from the upper left, then reveals home, fast enough to meet N1.6. On touch devices (coarse pointer, no hover) the page switches instantly with no transition, keeping focus and scroll landing | On a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly with no reveal or spill, and going back still lands on Thoughts or Projects | `🔵` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
 | R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `✅` |
 
@@ -243,7 +243,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 | N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `✅` |
 | N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `✅` |
-| N1.6 | Opening a thought or project feels as quick as a typical mobile site: page code is prefetched and the transition is shortened | On a phone (or Chrome mid-tier mobile throttling), the thought's heading is on screen within 300ms of the tap | `🟡` |
+| N1.6 | Opening a thought or project feels as quick as a typical mobile site: page code is prefetched and the transition is shortened | On a phone (or Chrome mid-tier mobile throttling), the thought's heading is on screen within 300ms of the tap | `🔵` |
 | N1.7 | Project images stay light: each ≤ 300 KB, with width and height set and `loading="lazy"` below the fold | A check fails on any image over 300 KB; Lighthouse shows no CLS from project images | `✅` |
 | N1.8 | Project pages load fast on phones, and project code stays out of the main bundle | Lighthouse mobile Performance ≥ 95 on a production project page; N1.2 still passes | `⬜` |
 
