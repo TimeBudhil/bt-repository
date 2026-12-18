@@ -6,5 +6,6 @@ export default {
   tech: ['React', 'TypeScript', 'Python', 'AI Integration', 'Maps APIs'],
   links: {},
   startDate: '2026-10',
+  order: 2,
   featured: true,
 }

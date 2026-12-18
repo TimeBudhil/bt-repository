@@ -14,5 +14,6 @@ export default {
   ],
   links: {},
   startDate: '2026-02',
+  order: 1,
   featured: true,
 }

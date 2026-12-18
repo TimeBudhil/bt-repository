@@ -15,8 +15,7 @@ const folderOf = (path: string) =>
 
 /**
  * Validates every project folder: its `project.ts` against the schema and
- * exactly one of `page.md` / `page.tsx`. Returns projects ordered by folder
- * name, slug = folder name. Throws naming the folder and field.
+ * exactly one of `page.md` / `page.tsx`. Returns projects sorted by `order`, slug = folder name. Throws naming the folder and field.
  */
 export function parseProjectFolders({
   projects,
@@ -43,7 +42,7 @@ export function parseProjectFolders({
     }
   }
 
-  return [...folders.keys()].sort().map((folder) => {
+  const parsed = [...folders.keys()].sort().map((folder) => {
     const dir = `src/content/projects/${folder}`
     const found = pageFiles.get(folder) ?? []
     if (found.length === 0) {
@@ -61,4 +60,16 @@ export function parseProjectFolders({
     })
     return { slug: folder, ...data }
   })
+
+  const seen = new Map<number, string>()
+  for (const project of parsed) {
+    const other = seen.get(project.order)
+    if (other !== undefined) {
+      throw new Error(
+        `Invalid content in src/content/projects/${project.slug}/project.ts:\n  - order: ${project.order} is also used by ${other}`,
+      )
+    }
+    seen.set(project.order, project.slug)
+  }
+  return parsed.sort((a, b) => a.order - b.order)
 }

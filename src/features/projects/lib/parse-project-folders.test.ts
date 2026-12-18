@@ -21,17 +21,29 @@ const only = (...folders: string[]) => ({
 })
 
 describe('parseProjectFolders', () => {
-  it('accepts valid folders, slug from the folder name, in folder-name order', () => {
+  it('accepts valid folders, slug from the folder name, sorted by order', () => {
     const result = parseProjectFolders(only('valid-tsx', 'valid-md'))
     expect(result.map((p) => [p.slug, p.title])).toEqual([
-      ['valid-md', 'Valid Md'],
       ['valid-tsx', 'Valid Tsx'],
+      ['valid-md', 'Valid Md'],
     ])
   })
 
   it('a bad project.ts names the folder and every bad field', () => {
     expect(() => parseProjectFolders(only('bad-field'))).toThrow(
       /bad-field\/project\.ts[\s\S]*- title:[\s\S]*- startDate:/,
+    )
+  })
+
+  it('a missing order fails naming the folder and field', () => {
+    expect(() => parseProjectFolders(only('missing-order'))).toThrow(
+      /missing-order\/project\.ts[\s\S]*- order:/,
+    )
+  })
+
+  it('a duplicate order fails naming the folder and field', () => {
+    expect(() => parseProjectFolders(only('valid-md', 'dup-order'))).toThrow(
+      /valid-md\/project\.ts[\s\S]*- order:[\s\S]*dup-order/,
     )
   })
 

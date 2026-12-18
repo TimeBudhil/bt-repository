@@ -18,6 +18,8 @@ export const projectFileSchema = z.object({
   preview: z.string().min(1).optional(),
   startDate: yearMonth,
   endDate: yearMonth.optional(),
+  /** Position on the main page; lower first, unique across projects. */
+  order: z.number(),
   featured: z.boolean(),
 })
 

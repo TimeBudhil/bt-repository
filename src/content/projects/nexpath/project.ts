@@ -6,5 +6,6 @@ export default {
   tech: ['Java', 'Spring Boot', 'React', 'TypeScript', 'AWS', 'Spring AI'],
   links: {},
   startDate: '2026-08',
+  order: 3,
   featured: true,
 }

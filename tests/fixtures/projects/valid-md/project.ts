@@ -4,5 +4,6 @@ export default {
   tech: ['TypeScript'],
   links: {},
   startDate: '2026-01',
+  order: 2,
   featured: true,
 }

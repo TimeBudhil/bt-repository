@@ -14,6 +14,7 @@ const project = (slug: string, featured = true): Project => ({
   links: {},
   startDate: '2024-01',
   featured,
+  order: 0,
 })
 
 describe('selectFeatured', () => {
@@ -43,11 +44,11 @@ describe('hasFeatured', () => {
 
 // R15.1: the main page lists the same three projects as before the folders.
 describe('getFeaturedProjects', () => {
-  it('lists the three current projects, in folder-name order, no fixtures', () => {
+  it('lists the three current projects, in order, no fixtures', () => {
     expect(getFeaturedProjects().map((p) => [p.slug, p.title])).toEqual([
       ['japanese-dictionary', 'Japanese Dictionary'],
-      ['nexpath', 'NexPath'],
       ['trip-companion', 'Trip Companion'],
+      ['nexpath', 'NexPath'],
     ])
   })
 })
