@@ -6,7 +6,7 @@
 
 **Covers:** R6.6, N2.8 [copy button]
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t07`)
 
 - [x] R6.6's criterion holds in a render test: click calls `clipboard.writeText` with the address and Copied shows in an `aria-live` region
 - [x] A rejected write selects the address (render test)
