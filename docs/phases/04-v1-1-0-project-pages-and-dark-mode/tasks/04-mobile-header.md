@@ -6,11 +6,13 @@
 
 **Covers:** R5.5, N2.8 [menu icon]
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t04`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
-- [ ] Render test: the menu icon has an accessible name and toggles hamburger and X (R5.5, N2.8)
-- [ ] Render test: the glass sheet uses liquid glass in light and the frosted mode in dark
-- [ ] At 639px the icon shows and the links are hidden; at 640px the links show (manual)
+- [x] Render test: the menu icon has an accessible name and toggles hamburger and X (R5.5, N2.8)
+- [x] Render test: the glass sheet uses liquid glass in light and the frosted mode in dark
+- [x] At 639px the icon shows and the links are hidden; at 640px the links show (manual)
 - [ ] At 375px tapping a link closes the sheet and scrolls to its section (manual)
-- [ ] The sheet's links are readable over the blobs in the light and dark theme (manual)
-- [ ] npm run check passes
+- [x] The sheet's links are readable over the blobs in the light and dark theme (manual)
+- [x] npm run check passes
+
+_Unverified:_ tapping a link at 375px closes the sheet and scrolls to its section: manual check by Budhil (icon, breakpoint and readability confirmed 2026-12-17).
