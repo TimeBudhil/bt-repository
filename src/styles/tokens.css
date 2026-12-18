@@ -55,16 +55,17 @@
   --font-body: 'Newsreader', Georgia, serif;
   --font-weight-display: 500;
   --tracking-display: -0.015em;
-  /* Name and project titles are set 1.1x their scale size (R11.2). */
-  --text-name: 4.125rem;
-  --text-tagline: 1.25rem;
-  --text-label: 0.875rem;
-  --text-title: 1.125rem;
-  --text-project-title: 1.2375rem;
-  --text-body: 1.125rem;
-  --text-row: 1rem;
-  --text-meta: 0.875rem;
-  --text-contact-me: 0.9375rem;
+  /* One step up (D66, R11.3); the rail's section label sits 4 steps over the label size. */
+  --text-name: 4.25rem;
+  --text-tagline: 1.3125rem;
+  --text-label: 0.9375rem;
+  --text-section-label: 1.1875rem;
+  --text-title: 1.1875rem;
+  --text-project-title: 1.3125rem;
+  --text-body: 1.1875rem;
+  --text-row: 1.0625rem;
+  --text-meta: 0.9375rem;
+  --text-contact-me: 1rem;
   --lift-contact-me: -2px;
   --line-body: 1.6;
 
@@ -175,6 +176,7 @@
   --text-name: var(--text-name);
   --text-tagline: var(--text-tagline);
   --text-label: var(--text-label);
+  --text-section-label: var(--text-section-label);
   --text-title: var(--text-title);
   --text-project-title: var(--text-project-title);
   --text-body: var(--text-body);
