@@ -13,4 +13,9 @@ describe('Background', () => {
     expect(html).toContain('blur(var(--blob-blur))')
     expect(html).toContain('opacity-blob')
   })
+
+  it('blends every blob through the --blob-blend token (R10.5)', () => {
+    const html = renderToStaticMarkup(<Background />)
+    expect(html.match(/mix-blend-mode:var\(--blob-blend\)/g)).toHaveLength(10)
+  })
 })
