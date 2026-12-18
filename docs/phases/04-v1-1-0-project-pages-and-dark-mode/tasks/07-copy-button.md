@@ -7,7 +7,7 @@
 
 **Covers:** R6.6, N2.8 [copy button]
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t07`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] R6.6's criterion holds in a render test: click calls `clipboard.writeText` with the address, the checkmark replaces the copy icon with the handle text unchanged, and Copied is in an `aria-live` region
 - [x] A rejected write selects the address (render test)
