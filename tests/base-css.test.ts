@@ -20,17 +20,17 @@ describe('horizontal overflow (N3.2)', () => {
   })
 })
 
-describe('first paint before React mounts (R10.8, D70)', () => {
+describe('color scheme per theme (R10.5)', () => {
   const tokens = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8')
-
-  it('paints html with the --bg-top token, so Safari never shows a white canvas', () => {
-    expect(ruleBody('html')).toMatch(/background:\s*var\(--bg-top\)/)
-  })
 
   it('declares color-scheme light on :root and dark in the dark block', () => {
     expect(/^:root\s*\{[^}]*color-scheme:\s*light/m.test(tokens)).toBe(true)
     expect(
       /:root\[data-theme='dark'\]\s*\{[^}]*color-scheme:\s*dark/.test(tokens),
     ).toBe(true)
+  })
+
+  it('leaves html without a background, so the fixed blobs stay visible', () => {
+    expect(ruleBody('html')).not.toMatch(/background/)
   })
 })
