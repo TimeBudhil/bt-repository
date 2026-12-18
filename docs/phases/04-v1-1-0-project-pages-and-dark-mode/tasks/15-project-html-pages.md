@@ -1,0 +1,16 @@
+# 15: Project HTML pages
+
+**What to build:** After the build, a script writes each project's own index.html with its title, description, canonical, og:url and og:image (D63). The CloudFront Function rewrites a project URL to that file, its Vitest test is extended, and the other cases stay unchanged (D44). The deploy guide gets a note to re-paste the function.
+
+**Blocked by:** 09
+
+**Covers:** R18.1, R18.3
+
+**Status:** `⬜` ready
+
+- [ ] R18.1's criterion holds in a build-output test: each project's HTML holds its own title, description, canonical, `og:url` and `og:image`
+- [ ] R18.3's criterion holds: the CloudFront Function test covers the project rewrite and the existing cases
+- [ ] The deploy guide notes the function must be re-pasted
+- [ ] `curl` on a production project URL returns that project's tags (manual)
+- [ ] LinkedIn Post Inspector shows the project's card for its URL (manual)
+- [ ] npm run check passes

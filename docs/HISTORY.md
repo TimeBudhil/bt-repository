@@ -284,3 +284,33 @@ Append-only, newest at bottom. Not read by default; grep by ID.
 - **X4 old text:** Project images or cards: the visual identity is plain text on the band; glass is reserved for the header pill and the Contact me button. Retired: project pages and previews (R15, R16) replace it.
 - **S15, X16, X17:** added. Comments need a backend and moderation (Stretch); a lightbox and search add little for this much content (Out-of-Scope).
 - **O3:** still open, now settled in the D60 round. **O6, O7:** opened for the font and sizes, and the glass sheet fill; R5.7 (a more solid sheet fill) was drafted this session and moved to O7 before it was kept.
+
+## 2026-12-17: Prototype d60-dark-type-glass settled D65, D66, D67 (D65, D66, D67, O3, O6, O7)
+
+- **D65:** Dark palette P1a "dusk" picked (closes O3): Budhil enjoyed P1's tokens-only approach (shipped blobs recoloured, no backdrop component, so R10.5's "no component edits" holds; the only extra is a screen blend on the blob layer, which can be a token) and its dusk take with rose, peach and violet blobs most. Rejected: P1 (G2 fire blobs), P1b midnight gold, P1c mulberry, P1d teal ember, P1e espresso, P2 G2 campfire backdrop, P3 H5 fireflies, P4 G3 starry night. Prototype: `../prototypes/d60-dark-type-glass` (`?theme=dark&palette=P1a&font=F1&size=S1&sheet=G2&label=L4&pill=H2`).
+- **D66:** Font and sizes picked (closes O6): Newsreader kept over Literata, Source Serif 4 and Fraunces; sizes S1 (+1 step) over S0, S2 and S3, so "about two steps larger" became one step, with the section labels raised 4 steps instead. Rejected: labels L0, L3, L4d, B3 and B4 (body-relative, heading-sized). Same prototype.
+- **D67:** Frosted fill picked (closes O7, answer yes): the frosted sheet G2 read best over the blobs, and Budhil wanted the same fill on the header pill (H2) and the Contact me button. This departs from R12.2's liquid glass (bezel refraction, white rim), so R12.2 needs an amend. Rejected: G0 shipped glass, G1 denser glass, G3 solid card, G4 glass plus scrim. Same prototype.
+- **O3, O6, O7:** closed by D65, D66 and D67.
+
+## 2026-12-17: Amended R10.5, R11.3, R12.2, R12.3, R5.5 (R10.5, R11.3, R12.2, R12.3, R5.5)
+
+- **R10.5:** now: One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token. Prototype round D60 settled D65, D66 and D67; the rows now match Budhil's picks.
+- **R10.5 old text:** One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values come from the prototype round (O3)
+- **R11.3:** now: Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | criterion: Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass. Prototype round D60 settled D65, D66 and D67; the rows now match Budhil's picks.
+- **R11.3 old text:** Text sizes go up about two steps across the type scale for readability, and the font is re-picked; exact sizes and font come from the prototype round (O6) | criterion: Body text computes to the picked size at 375px and 1280px; N1.1 and N3.2 still pass
+- **R12.2:** now: The header pill and the Contact me button use the frosted fill of D67 (`--bg-top` at 85% over a 28px backdrop blur, 1px `--rule` border, no refraction or rim); when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | criterion: In Chrome, Safari and Firefox the pill and button render frosted and readable over the blobs with no edge bending; resizing the window animates the pill's size with no stretched or misaligned fill. Prototype round D60 settled D65, D66 and D67; the rows now match Budhil's picks.
+- **R12.2 old text:** The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere, with the thin white rim highlight in every browser; when the window resizes, the pill eases to its new size and its glass follows (instant under reduced motion) | criterion: In Chrome the edge bends, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim; resizing the window animates the pill's size with no stretched or misaligned glass
+- **R12.3:** now: A "Contact me" frosted button (D67, no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover. Prototype round D60 settled D65, D66 and D67; the rows now match Budhil's picks.
+- **R12.3 old text:** A "Contact me" liquid-glass button (no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover
+- **R5.5:** now: Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in a frosted sheet (D53, D67). Prototype round D60 settled D65, D66 and D67; the rows now match Budhil's picks.
+- **R5.5 old text:** Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in a glass sheet (D53)
+
+## 2026-12-17: Decisions for phase 04 (D68, D69, D70, D71, D72, D73, D74)
+
+- **D68:** Test seams for phase 04, the same split as phases 01 and 02 (D12, D22). Budhil does the browser pass. Rejected: fewer render tests (theme switch, copy button and SiteLink only at pure seams).
+- **D69:** Frosted mode added to the shared glass component instead of replacing its internals, so the liquid glass stays available for later. Rejected: replacing the internals and deleting the refraction code.
+- **D70:** localStorage plus an inline head script, the simplest way to apply the theme before paint on a static site. Rejected: a cookie (no server reads it).
+- **D71:** Idle prefetch plus a ~300ms reveal, so a tap with no hover still gets a ready chunk and N1.6's 300ms is reachable. Rejected: prefetch on intent; prefetch with the ~640ms timing kept.
+- **D72:** A Vitest scan of SiteLink literals, in the style of the existing colour and length scans. Rejected: a generated route union type (an extra generated file to keep in sync).
+- **D73:** A Vite plugin with `image-size`, like the thought-meta plugin, so authors never type dimensions. Rejected: width and height written by hand.
+- **D74:** resvg can't read woff2, so a TTF is committed; one script makes every OG card, so the main card (N4.1) is regenerated the same way. Rejected: the main card redone by hand with D49's one-off conversion. D49's method is superseded; amend D49 if its line should say so.
