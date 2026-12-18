@@ -10,14 +10,14 @@ const html = renderToStaticMarkup(<SiteHeader items={items} monogram="JD" />)
 const dialog = html.match(/<dialog[\s\S]*?<\/dialog>/)?.[0] ?? ''
 
 describe('SiteHeader menu', () => {
-  it('shows a menu button only below 768px', () => {
+  it('shows a menu button only below 640px', () => {
     const button = html.match(/<button[^>]*aria-haspopup="dialog"[^>]*>/)?.[0]
     expect(button).toBeDefined()
-    expect(button).toContain('md:hidden')
+    expect(button).toContain('sm:hidden')
   })
 
-  it('shows the link row in the pill only from 768px up', () => {
-    expect(html).toMatch(/<nav[^>]*class="[^"]*\bhidden\b[^"]*\bmd:flex\b/)
+  it('shows the link row in the pill only from 640px up', () => {
+    expect(html).toMatch(/<nav[^>]*class="[^"]*\bhidden\b[^"]*\bsm:flex\b/)
   })
 
   it('holds every nav link in a closed dialog sheet', () => {
