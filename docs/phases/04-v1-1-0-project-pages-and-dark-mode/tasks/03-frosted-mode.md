@@ -17,4 +17,4 @@
 - [ ] R12.3's criterion holds: clicking lands on Contact, hover lifts 2px, reduced motion jumps instantly (manual)
 - [x] npm run check passes
 
-_Unverified:_ manual check by Budhil: Chrome, Safari and Firefox look in both themes, pill resize easing, and Contact me click, hover and reduced motion.
+_Unverified:_ manual check by Budhil: both themes confirmed in Chrome, Dia and Safari on 2026-12-17, Firefox not yet; pill resize easing; Contact me click, hover and reduced motion.
