@@ -151,12 +151,12 @@ _Last updated: 2026-12-17_
 | R14.2 | The deploy guide is gitignored | `git check-ignore docs/DEPLOY.md` prints the path | `✅` |
 | R14.3 | The deploy guide ends with a verification checklist: the `curl` checks of R9.4–R9.8, N4.3, N4.4 and N7.1 | Each check in the list is a copy-pasteable command with its expected result | `✅` |
 
-### R15: Project pages `⬜`
+### R15: Project pages `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `⬜` |
-| R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `⬜` |
+| R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `🟡` |
+| R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `🟡` |
 | R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `⬜` |
 | R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `⬜` |
 | R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `⬜` |
