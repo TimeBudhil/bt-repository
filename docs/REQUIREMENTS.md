@@ -182,9 +182,9 @@ _Last updated: 2026-12-17_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `🔵` |
+| R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `✅` |
 | R18.2 | The project's OG image is `images/og.png` when present (must be 1200×630), otherwise generated at build from an SVG template (project title, summary, name, URL, on sand in Newsreader) (D64) | A project with `og.png` uses it; a wrong-size `og.png` fails the build; a project without one gets a generated 1200×630 PNG | `⬜` |
-| R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `🔵` |
+| R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `✅` |
 
 ## Stretch
 
