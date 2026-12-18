@@ -8,8 +8,10 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t11`)
 
-- [ ] R15.5's criterion holds: fixtures with a missing image and a missing alt each fail naming the file
-- [ ] N1.7's criterion holds: a fixture image over 300 KB fails the check
-- [ ] Render test: Figure and Markdown images carry width, height and `loading="lazy"`
+- [x] R15.5's criterion holds: fixtures with a missing image and a missing alt each fail naming the file
+- [x] N1.7's criterion holds: a fixture image over 300 KB fails the check
+- [x] Render test: Figure and Markdown images carry width, height and `loading="lazy"`
 - [ ] Lighthouse shows no CLS from project images (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ manual check by Budhil: Lighthouse shows no CLS from project images (the real projects have no images yet).

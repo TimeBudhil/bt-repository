@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { projectImages } from './scripts/project-images-plugin.ts'
 import { thoughtMeta } from './scripts/thought-meta-plugin.ts'
 import { profile } from './src/content/profile.ts'
 import { profileDescription, profileTitle } from './src/lib/profile-meta.ts'
@@ -30,7 +31,13 @@ function profileHtml(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [thoughtMeta(), profileHtml(), react(), tailwindcss()],
+  plugins: [
+    thoughtMeta(),
+    projectImages(),
+    profileHtml(),
+    react(),
+    tailwindcss(),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
