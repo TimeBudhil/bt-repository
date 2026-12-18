@@ -82,6 +82,7 @@ export function Background() {
               width: `${size}vw`,
               height: `${size}vw`,
               filter: FILTER,
+              mixBlendMode: 'var(--blob-blend)' as 'normal',
             }}
           />
         )
