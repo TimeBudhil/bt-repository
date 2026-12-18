@@ -293,7 +293,8 @@ body {
 
 /* Project previews (R16, D59): a small inline thumbnail by default; from 640px
    (the sm variant) on devices with a hover pointer the row shows a larger image
-   beside it that fades in on hover and focus (no fade under reduced motion). */
+   at the mouse pointer (beside the row on focus) that fades in and follows the
+   pointer (no fade under reduced motion). */
 .project-thumb {
   display: block;
   width: var(--container-preview-thumb);
@@ -305,17 +306,17 @@ body {
 }
 @media (hover: hover) and (pointer: fine) {
   @variant sm {
-    .project-row {
-      position: relative;
-    }
     .project-thumb {
       display: none;
     }
     .project-hover-preview {
       display: block;
-      position: absolute;
+      /* Moved by transform from a pointermove handler (D19); never takes
+         pointer events, so it can't block a click or shift layout. */
+      --preview-offset: var(--spacing-preview-gap);
+      position: fixed;
       top: 0;
-      left: calc(100% + var(--spacing-preview-gap));
+      left: 0;
       width: var(--container-preview);
       height: auto;
       border-radius: var(--radius-preview);
