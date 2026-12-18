@@ -6,7 +6,7 @@
 
 **Covers:** R11.3
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t05`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Token test: body text and section labels compute to 1.1875rem (R11.3)
 - [x] The section label token sits four steps over the label size (token test)
