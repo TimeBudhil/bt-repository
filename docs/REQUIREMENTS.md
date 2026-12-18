@@ -234,7 +234,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 
 ## Non-functional
 
-### N1: Performance `🟡`
+### N1: Performance `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -245,9 +245,9 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `✅` |
 | N1.6 | Opening a thought or project feels as quick as a typical mobile site: page code is prefetched and the transition is shortened | On a phone (or Chrome mid-tier mobile throttling), the thought's heading is on screen within 300ms of the tap | `✅` |
 | N1.7 | Project images stay light: each ≤ 300 KB, with width and height set and `loading="lazy"` below the fold | A check fails on any image over 300 KB; Lighthouse shows no CLS from project images | `✅` |
-| N1.8 | Project pages load fast on phones, and project code stays out of the main bundle | Lighthouse mobile Performance ≥ 95 on a production project page; N1.2 still passes | `⬜` |
+| N1.8 | Project pages load fast on phones, and project code stays out of the main bundle | Lighthouse mobile Performance ≥ 95 on a production project page; N1.2 still passes | `✅` |
 
-### N2: Accessibility `🟡`
+### N2: Accessibility `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -257,7 +257,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
 | N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `✅` |
 | N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `✅` |
-| N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `⬜` |
+| N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `✅` |
 | N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `✅` |
 
 ### N3: Compatibility `✅`
