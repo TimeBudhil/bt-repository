@@ -16,12 +16,13 @@ export function profileTitle({ name }: Pick<ProfileSummary, 'name'>): string {
   return name
 }
 
-/** Meta description: `<name>: <tagline>`. */
+/** Meta description: the professional summary (N4.1), else `<name>: <tagline>`. */
 export function profileDescription({
   name,
   tagline,
-}: Pick<ProfileSummary, 'name' | 'tagline'>): string {
-  return `${name}: ${tagline}`
+  currentFocus,
+}: ProfileSummary): string {
+  return currentFocus?.trim() ? currentFocus : `${name}: ${tagline}`
 }
 
 /** Header pill monogram: first and last name initials, e.g. `Jane Doe` -> `JD`. */
