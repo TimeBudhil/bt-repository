@@ -26,6 +26,12 @@ const ThoughtPage = lazy(
   () => import('@/features/thoughts/components/thought-page'),
 )
 
+// Likewise the project page, which loads each project's page body on demand
+// (R15.3, N1.8).
+const ProjectRoute = lazy(
+  () => import('@/features/projects/components/project-route'),
+)
+
 /** Skip link, header and `<main>`, shared by every route (D3). */
 function Layout() {
   useHashScroll()
@@ -86,6 +92,14 @@ export function AppRoutes() {
           element={
             <Suspense fallback={null}>
               <ThoughtPage profileTitle={profileTitle(getProfile())} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="projects/:slug"
+          element={
+            <Suspense fallback={null}>
+              <ProjectRoute profileTitle={profileTitle(getProfile())} />
             </Suspense>
           }
         />
