@@ -162,12 +162,12 @@ _Last updated: 2026-12-17_
 | R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `✅` |
 | R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `✅` |
 
-### R16: Project previews `🔵`
+### R16: Project previews `⬜`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R16.1 | On pointer devices from 640px up, hovering or focusing a project row fades in its preview image beside the row (200ms); a project without a preview shows none | Hovering and Tab-focusing a row shows its preview; under reduced motion it appears without a fade | `🔵` |
-| R16.2 | Below 640px or on touch-only devices, each project row shows its preview as a small inline thumbnail (D59) | At 375px each row with a preview shows the thumbnail; no hover is needed | `🔵` |
+| R16.1 | On pointer devices from 640px up, hovering or focusing a project row fades in its preview image beside the row (200ms); a project without a preview shows none | Hovering and Tab-focusing a row shows its preview; under reduced motion it appears without a fade | `⬜` |
+| R16.2 | Below 640px or on touch-only devices, each project row shows its preview as a small inline thumbnail (D59) | At 375px each row with a preview shows the thumbnail; no hover is needed | `⬜` |
 
 ### R17: Site links `✅`
 
