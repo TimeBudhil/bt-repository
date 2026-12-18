@@ -13,5 +13,6 @@
 - [ ] N2.7's criterion holds: Lighthouse Accessibility is 100 on the main page and a project page, in light and dark (manual)
 - [ ] LinkedIn Post Inspector and `curl` on a project URL show that project's tags, covering task 15's moved checks (manual)
 - [ ] Phase acceptance holds: v1.1.0 is live at www.budhilthijm.com, a project page and its preview work, the theme switch flips to the P1a dark theme with no flash (a brief white canvas in Safari is accepted), the pill, Contact me button and menu sheet are liquid glass in light and frosted in dark (manual)
+- [ ] Lighthouse SEO is at least 95 and LinkedIn Post Inspector shows the new card on the main URL, covering task 16's moved check (manual)
 - [ ] Release `v1.1.0` is published
 - [ ] npm run check passes
