@@ -8,10 +8,12 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t02`)
 
-- [ ] Pure theme-resolution test: stored dark gives dark; nothing stored, blocked storage or OS dark gives light (R10.6, R10.8)
-- [ ] R10.7's criterion holds in a render test: click and Enter flip `data-theme` and `aria-pressed` matches
-- [ ] N2.8's criterion holds for the theme switch: it has an accessible name (render test)
+- [x] Pure theme-resolution test: stored dark gives dark; nothing stored, blocked storage or OS dark gives light (R10.6, R10.8)
+- [x] R10.7's criterion holds in a render test: click and Enter flip `data-theme` and `aria-pressed` matches
+- [x] N2.8's criterion holds for the theme switch: it has an accessible name (render test)
 - [ ] A first visit with the OS set to dark renders light (manual)
 - [ ] After choosing dark, a reload renders dark with no flash of light (manual)
 - [ ] The switch shows at 375px and 1280px, on the main page and a thought page (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ manual check by Budhil: first visit with OS dark renders light; reload after choosing dark has no flash; switch visible at 375px and 1280px on main and thought pages. The dark token block comes from another task, so the colours only change once it merges.
