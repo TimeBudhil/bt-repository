@@ -28,3 +28,22 @@ export function applyTheme(theme: Theme) {
     // Storage blocked: the choice lasts for this visit only.
   }
 }
+
+/** The theme on the root right now; light when the attribute is missing (e.g. no document). */
+export function currentTheme(): Theme {
+  return typeof document !== 'undefined' &&
+    document.documentElement.dataset.theme === 'dark'
+    ? 'dark'
+    : 'light'
+}
+
+/** Calls `onChange` whenever `data-theme` on the root changes; returns the unsubscribe. */
+export function subscribeTheme(onChange: () => void): () => void {
+  if (typeof MutationObserver === 'undefined') return () => {}
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  return () => observer.disconnect()
+}

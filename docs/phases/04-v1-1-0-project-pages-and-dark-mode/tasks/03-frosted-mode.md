@@ -1,6 +1,7 @@
 # 03: Frosted mode
 
-**What to build:** Give the shared glass component a frosted mode (D67, D69): the frosted fill of --bg-top at 85% over a 28px blur, saturate 1.2, a 1px rule border, no refraction or rim. The header pill and the Contact me button use it, and the button loses its arrow and still scrolls smoothly to Contact and lifts 2px on hover. The pill's resize easing keeps working, and the liquid-glass code stays in place, unused. R12.2 is still tagged done from phase 02 and must be reset to ready with update-status when this task is claimed.
+
+**What to build:** Give the shared glass component a frosted mode (D67, D69): the frosted fill of --bg-top at 85% over a 28px blur, saturate 1.2, a 1px rule border, no refraction or rim. The header pill and the Contact me button use it in the dark theme and keep the liquid glass in the light theme, switching with the theme (amended 2026-12-17); the button loses its arrow in both and still scrolls smoothly to Contact and lifts 2px on hover. The pill's resize easing keeps working, and the liquid-glass code stays in use for light. R12.2 is still tagged done from phase 02 and must be reset to ready with update-status when this task is claimed.
 
 **Blocked by:** None (can start immediately)
 
@@ -8,12 +9,12 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t03`)
 
-- [x] Render test: the header pill and Contact me button use the frosted mode (R12.2)
+- [x] Render test: the header pill and Contact me button use liquid glass in light and the frosted mode in dark (R12.2)
 - [x] Render test: the Contact me button holds no arrow (R12.3)
-- [x] Liquid-glass code is still present and no component uses it (scan)
-- [x] R12.2's criterion holds in Chrome, Safari and Firefox: frosted, readable over the blobs, no edge bending (manual)
+- [x] Switching the theme switches the pill and Contact me button between liquid glass and frosted (render test)
+- [ ] R12.2's criterion holds in Chrome, Safari and Firefox: liquid glass in light, frosted in dark, readable over the blobs (manual)
 - [ ] Resizing the window eases the pill with its fill following, and is instant under reduced motion (manual)
 - [ ] R12.3's criterion holds: clicking lands on Contact, hover lifts 2px, reduced motion jumps instantly (manual)
 - [x] npm run check passes
 
-_Unverified:_ pill resize easing and Contact me click/hover/reduced motion: manual check by Budhil (frosted look confirmed 2026-12-17).
+_Unverified:_ manual check by Budhil: Chrome, Safari and Firefox look in both themes, pill resize easing, and Contact me click, hover and reduced motion.

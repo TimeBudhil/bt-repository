@@ -9,7 +9,7 @@ v1.0.0 is live, but a project is only a row on the main page: there is nowhere t
 
 ## Solution
 
-Each project gets its own folder and project page at `/projects/:slug`, written in Markdown or TSX from shared page blocks, with its own link preview card, a hover preview (or thumbnail on phones) on the main page, and site links between thoughts and projects. A theme switch in the header pill flips to the P1a dusk dark theme, remembered per visitor and applied before paint. The header pill, Contact me button and glass sheet take the frosted fill; text grows one step and section labels four. Blobs fade in, the email becomes a copy button, every arrow and icon is an SVG, and page transitions get prefetching and a ~300ms timing. The phase ends with release `v1.1.0`.
+Each project gets its own folder and project page at `/projects/:slug`, written in Markdown or TSX from shared page blocks, with its own link preview card, a hover preview (or thumbnail on phones) on the main page, and site links between thoughts and projects. A theme switch in the header pill flips to the P1a dusk dark theme, remembered per visitor and applied before paint. The header pill, Contact me button and glass sheet take the frosted fill in dark and keep the liquid glass in light; text grows one step and section labels four. Blobs fade in, the email becomes a copy button, every arrow and icon is an SVG, and page transitions get prefetching and a ~300ms timing. The phase ends with release `v1.1.0`.
 
 ## User Stories
 
@@ -34,10 +34,10 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 19. As a visitor in the dark theme, I want every text colour readable on every background tone (N2.6).
 20. As a reader, I want body text and section labels one step larger and section labels four steps over the label size, in Newsreader, so that the site is easier to read (R11.3, D66).
 21. As a visitor at 375px, I want the larger name and text to wrap without overflowing (R11.3, N3.2).
-22. As a visitor, I want the header pill and Contact me button in the frosted fill, readable over the blobs in every browser, with no edge bending (R12.2, D67).
+22. As a visitor, I want the header pill and Contact me button in the liquid glass in light and the frosted fill in dark, readable over the blobs in every browser (R12.2, D67).
 23. As a visitor resizing the window, I want the pill to ease to its new size with its fill following, instantly under reduced motion (R12.2).
-24. As a visitor, I want the Contact me button frosted, with no arrow, scrolling smoothly to Contact and lifting 2px on hover (R12.3).
-25. As a phone visitor, I want the glass sheet in the frosted fill, so that its links stay readable over the blobs (R5.5, D67).
+24. As a visitor, I want the Contact me button in the theme's glass, with no arrow, scrolling smoothly to Contact and lifting 2px on hover (R12.3).
+25. As a phone visitor, I want the glass sheet in the same glass as the pill (liquid in light, frosted in dark), with its links readable over the blobs (R5.5, D67).
 26. As a visitor, I want opening a project to reveal it in the circle from the upper left, and going back to spill and reveal the main page at Projects (R13.6, F2.2, F2.5).
 27. As a phone visitor, I want a thought or project heading on screen within 300ms of my tap (N1.6, D71).
 28. As a visitor on iOS, I want arrows and icons drawn as line icons, never emoji (R13.8, D62).
@@ -77,7 +77,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 - **Dark theme (R10.5, D6, D65):** one `[data-theme='dark']` block in the tokens file holds the P1a values, including the blob screen blend as a token (`normal` in light), the nav hover/active, contact hover, band, grain, spill and glass tokens. Components don't change for it. Source of the values: the prototype `../prototypes/d60-dark-type-glass`, P1a plus its shared dark block.
 - **Theme switch and persistence (R10.6–R10.8, D16, D70):** the switch lives at the right end of the header pill, writes `localStorage['theme']` and flips `data-theme` on `<html>`. An inline script in `index.html` applies a stored `dark` before first paint; with nothing stored, or storage blocked, the page is light whatever the OS says.
 - **Type sizes (R11.3, D66):** the `--text-*` tokens take D66's values; the section label gets its own token at 4 steps over the label size; Newsreader and its preload (D15, D24) stay.
-- **Frosted fill (R12.2, R12.3, D25, D67, D69):** the shared glass component gains a frosted mode (`--bg-top` at 85% over a 28px blur, saturate 1.2, 1px `--rule` border, no refraction or rim) used by the header pill, the Contact me button and the glass sheet. The pill's resize easing stays. The liquid-glass code stays in place, unused. The Contact me button loses its arrow.
+- **Frosted fill (R12.2, R12.3, D25, D67, D69):** the shared glass component gains a frosted mode (`--bg-top` at 85% over a 28px blur, saturate 1.2, 1px `--rule` border, no refraction or rim) used by the header pill, the Contact me button and the glass sheet in the dark theme; in the light theme they keep the liquid glass, switching with the theme. The pill's resize easing stays. The Contact me button loses its arrow.
 - **Transitions (R13.6, D23, D26, D27, D71):** the transition kind extends to main page ↔ project page; going back from a project lands on Projects. The spill uses the `--spill` token, so it follows the theme. The circle reveal and spill shorten to about 300ms, and once the main page settles, the thought chunk and each featured project's page chunk are prefetched in idle time.
 - **SVG glyphs (R13.8, D62):** every `↗` and `→`, including the CSS hover-nudge pseudo-element arrows, becomes an inline SVG in the component; the nudge animation keeps its transform-only motion (D19).
 - **Project folders (R15.1, R15.2, D4, D55):** a projects loader discovers folders with `import.meta.glob`, validates each `project.ts` with zod and enforces exactly one page file; the content check (which already runs every loader in `npm run check` and `npm run build`) gets the new loader in place of the old `projects.ts` one, so errors name the folder and field.
@@ -103,7 +103,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
   - R10.6, R10.8: pure test of theme resolution (stored dark → dark; nothing, blocked or OS dark → light); manual reload with no flash.
   - R10.7: render test that clicking or Enter flips `data-theme` and `aria-pressed` matches; manual check at 375px and 1280px.
   - R11.3: token test that body text and section labels compute to 1.1875rem; manual 375px and 1280px check; N1.1 and N3.2 still pass.
-  - R12.2, R12.3: render test that the pill, sheet and Contact me button use the frosted mode and the button holds no arrow; manual check in Chrome, Safari and Firefox and on window resize.
+  - R12.2, R12.3: render test that the pill, sheet and Contact me button use liquid glass in light and the frosted mode in dark, and the button holds no arrow; manual check in Chrome, Safari and Firefox and on window resize.
   - R13.6: pure test that main page ↔ project page gives open and back; manual check of both transitions for a thought and a project.
   - R13.8: scan that finds no `↗` or `→` character in `src/` components or CSS; manual iOS check.
   - R15.1, R15.2, R15.5: content-check tests that each broken fixture fails naming its folder, field or file; the main page lists the same three projects.
@@ -122,7 +122,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
   - N2.8: render test that the theme switch, menu icon and copy button each have an accessible name and "Copied" is in an `aria-live` region.
   - N4.1: manual Lighthouse SEO ≥ 95 and LinkedIn Post Inspector on the main URL.
   - N5.3: manual: following the README adds a project that renders, shows when featured and passes `npm run check`.
-- **Acceptance for the phase:** `v1.1.0` is live at www.budhilthijm.com: a project page and its preview work, the theme switch flips to the P1a dark theme with no flash, the pill, Contact me button and menu sheet are frosted, and Lighthouse Accessibility is 100 on the main page and a project page in both themes.
+- **Acceptance for the phase:** `v1.1.0` is live at www.budhilthijm.com: a project page and its preview work, the theme switch flips to the P1a dark theme with no flash, the pill, Contact me button and menu sheet are liquid glass in light and frosted in dark, and Lighthouse Accessibility is 100 on the main page and a project page in both themes.
 - **Prior art:** the colour and length scans and token tests in `tests/`; the content-check and build-output tests; the thought loader and thought page tests; the transition-kind, updraft and header-visibility pure tests; the CloudFront Function test; the existing contrast test (N2.1).
 
 ## Out of Scope

@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { drawGlassImages, type GlassImages } from './glass-canvas'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
+import { useTheme } from '@/lib/use-theme'
 import { parseDuration, sizeAt, type Size } from './glass-resize'
 import { FROSTED, GLASS } from './glass-settings'
 
@@ -121,9 +122,9 @@ function GlassFilter({
 
 /**
  * The one shared glass surface (D25) for the header pill, the mobile sheet and the Contact me
- * button. `frosted` (the default, D67, D69) is `--bg-top` at 85% over a 28px blur with a 1px
- * `--rule` border: no refraction, rim or clip. `liquid` keeps the refracting glass below,
- * unused for now. Either way it measures itself and redraws on resize.
+ * button. By default it follows the theme (D67, D69): `liquid` in light, `frosted` in dark,
+ * switching live. `frosted` is `--bg-top` at 85% over a 28px blur with a 1px `--rule` border:
+ * no refraction, rim or clip. Either way it measures itself and redraws on resize.
  * Liquid: it draws its bend map for that size and redraws on resize.
  * Pass `radius` for a sheet; otherwise it is a capsule. With `animateResize` the box eases to
  * each new content size (R12.2) and its clip, bend map and rim are redrawn every frame at that
@@ -134,7 +135,7 @@ export function Glass({
   children,
   radius,
   animateResize = false,
-  mode = 'frosted',
+  mode,
   style,
   ...rest
 }: ComponentPropsWithoutRef<'div'> & {
@@ -142,7 +143,9 @@ export function Glass({
   animateResize?: boolean
   mode?: 'frosted' | 'liquid'
 }) {
-  const frosted = mode === 'frosted'
+  const theme = useTheme()
+  const resolved = mode ?? (theme === 'dark' ? 'frosted' : 'liquid')
+  const frosted = resolved === 'frosted'
   const id = `glass-${useId().replace(/:/g, '')}`
   const ref = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -244,7 +247,7 @@ export function Glass({
         ref={ref}
         className="relative isolate min-w-0"
         style={glassStyle}
-        data-glass={mode}
+        data-glass={resolved}
         {...rest}
       >
         {/* The layers sit on the clipped, backdrop-filtered box itself, never inside the
