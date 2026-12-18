@@ -8,6 +8,7 @@ import Markdown from 'react-markdown'
 import { markdownComponents } from '@/components/markdown-components'
 import { figureImageClass } from '@/features/projects/components/figure'
 import { ProjectPage } from '@/features/projects/components/project-page'
+import type { ImageMeta } from '@/features/projects/types/image-meta'
 import type { Project } from '@/features/projects/types/project'
 
 export type ProjectPageProps = { project: Project }
@@ -20,22 +21,22 @@ export type ProjectPageGlobs = {
     string,
     () => Promise<{ default: ComponentType<ProjectPageProps> }>
   >
-  images: Record<string, string>
+  images: Record<string, ImageMeta>
 }
 
 const folderOf = (path: string) =>
   /\/([^/]+)\/page\.(?:md|tsx)$/.exec(path)?.[1]
 
-/** The URL of a folder's relative image (`images/x.png`); other sources are left alone. */
+/** The URL and size of a folder's relative image (`images/x.png`); other sources are left alone. */
 function resolveImage(
   slug: string,
   src: string | undefined,
-  images: Record<string, string>,
+  images: Record<string, ImageMeta>,
 ) {
-  if (!src || /^([a-z]+:|\/)/i.test(src)) return src
+  if (!src || /^([a-z]+:|\/)/i.test(src)) return { src }
   const rel = src.replace(/^\.\//, '')
   const key = Object.keys(images).find((k) => k.endsWith(`/${slug}/${rel}`))
-  return key ? images[key] : src
+  return key ? images[key] : { src }
 }
 
 /**
@@ -58,13 +59,20 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
               <Markdown
                 components={{
                   ...markdownComponents,
-                  img: ({ src, alt }) => (
-                    <img
-                      src={resolveImage(slug, src, images)}
-                      alt={alt}
-                      className={figureImageClass}
-                    />
-                  ),
+                  img: ({ src, alt }) => {
+                    const image = resolveImage(slug, src, images)
+                    return (
+                      <img
+                        src={image.src}
+                        alt={alt}
+                        width={'width' in image ? image.width : undefined}
+                        height={'height' in image ? image.height : undefined}
+                        loading="lazy"
+                        decoding="async"
+                        className={figureImageClass}
+                      />
+                    )
+                  },
                 }}
               >
                 {body}
@@ -79,8 +87,20 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
     const slug = folderOf(path)
     if (slug) pages.set(slug, lazy(load))
   }
-  return (slug: string, project: Project): ReactElement | undefined => {
+  const getPage = (
+    slug: string,
+    project: Project,
+  ): ReactElement | undefined => {
     const Page = pages.get(slug)
     return Page && <Page project={project} />
   }
+  // Fetches a page's chunk ahead of its first render (D71); the module cache
+  // makes the later lazy load instant.
+  getPage.preload = async (slug: string) => {
+    const mdPath = Object.keys(md).find((p) => folderOf(p) === slug)
+    const tsxPath = Object.keys(tsx).find((p) => folderOf(p) === slug)
+    if (mdPath) await md[mdPath]()
+    else if (tsxPath) await tsx[tsxPath]()
+  }
+  return getPage
 }

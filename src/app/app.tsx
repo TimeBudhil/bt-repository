@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import {
   BrowserRouter,
   Outlet,
@@ -14,6 +14,14 @@ import { Background } from '@/features/background/components/background'
 import { SiteHeader } from '@/features/header/components/site-header'
 import { Hero } from '@/features/hero/components/hero'
 import { useRouteTransitions } from '@/features/transitions/hooks/use-route-transitions'
+import {
+  getFeaturedProjects,
+  getProjects,
+} from '@/features/projects/lib/load-projects'
+import {
+  prefetchLoaders,
+  prefetchWhenIdle,
+} from '@/features/transitions/lib/prefetch'
 import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { profileMonogram, profileTitle } from '@/lib/profile-meta'
@@ -58,6 +66,23 @@ function Layout() {
 }
 
 function HomePage() {
+  // Once the main page has settled, fetch the page chunks it can open (D71).
+  useEffect(() => {
+    prefetchWhenIdle(
+      prefetchLoaders(
+        {
+          thought: () => import('@/features/thoughts/components/thought-page'),
+          project: async (slug) => {
+            await import('@/features/projects/components/project-route')
+            const { getProjectPage } =
+              await import('@/features/projects/lib/load-project-pages')
+            await getProjectPage.preload(slug)
+          },
+        },
+        getFeaturedProjects().map((project) => project.slug),
+      ),
+    )
+  }, [])
   return (
     <Band>
       <Hero {...getProfile()} />
@@ -70,9 +95,11 @@ function HomePage() {
   )
 }
 
-/** Pages that play page transitions (D27): the main page and a known thought. */
+/** Pages that play page transitions (D27): the main page, a known thought and a known project. */
 function isTransitionPath(pathname: string) {
   if (pathname === '/') return true
+  const project = /^\/projects\/([^/]+)$/.exec(pathname)?.[1]
+  if (project) return getProjects().some((p) => p.slug === project)
   const slug = /^\/thoughts\/([^/]+)$/.exec(pathname)?.[1]
   return slug !== undefined && getThoughtList().some((t) => t.slug === slug)
 }
