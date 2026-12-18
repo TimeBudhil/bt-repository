@@ -66,7 +66,7 @@ _Last updated: 2026-12-17_
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
-| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `⬜` |
+| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `🟡` |
 
 ### R7: Routing `✅`
 
