@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import {
   BrowserRouter,
   Outlet,
@@ -26,19 +26,8 @@ import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { useHashScroll } from '@/hooks/use-hash-scroll'
 import { profileMonogram, profileTitle } from '@/lib/profile-meta'
 import { NotFoundPage } from '@/components/not-found-page'
+import { ProjectRoute, ThoughtPage } from '@/app/lazy-pages'
 import { sectionNavItems, sections } from '@/app/sections/sections'
-
-// The thought page pulls in every thought body and the Markdown renderer, so
-// it gets its own chunk (R7.4).
-const ThoughtPage = lazy(
-  () => import('@/features/thoughts/components/thought-page'),
-)
-
-// Likewise the project page, which loads each project's page body on demand
-// (R15.3, N1.8).
-const ProjectRoute = lazy(
-  () => import('@/features/projects/components/project-route'),
-)
 
 /** Skip link, header and `<main>`, shared by every route (D3). */
 function Layout() {
@@ -71,9 +60,9 @@ function HomePage() {
     prefetchWhenIdle(
       prefetchLoaders(
         {
-          thought: () => import('@/features/thoughts/components/thought-page'),
+          thought: () => ThoughtPage.preload(),
           project: async (slug) => {
-            await import('@/features/projects/components/project-route')
+            await ProjectRoute.preload()
             const { getProjectPage } =
               await import('@/features/projects/lib/load-project-pages')
             await getProjectPage.preload(slug)

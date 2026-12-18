@@ -1,18 +1,14 @@
-import {
-  lazy,
-  type ComponentType,
-  type LazyExoticComponent,
-  type ReactElement,
-} from 'react'
+import { type ComponentType, type ReactElement } from 'react'
 import Markdown from 'react-markdown'
 import { markdownComponents } from '@/components/markdown-components'
 import { figureImageClass } from '@/features/projects/components/figure'
 import { ProjectPage } from '@/features/projects/components/project-page'
 import type { ImageMeta } from '@/features/projects/types/image-meta'
 import type { Project } from '@/features/projects/types/project'
+import { lazyComponent } from '@/lib/lazy-component'
 
 export type ProjectPageProps = { project: Project }
-type PageComponent = LazyExoticComponent<ComponentType<ProjectPageProps>>
+type PageComponent = ReturnType<typeof lazyComponent<ProjectPageProps>>
 
 /** Lazy globs of the project folders' page files, and their image URLs. */
 export type ProjectPageGlobs = {
@@ -51,7 +47,7 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
     if (!slug) continue
     pages.set(
       slug,
-      lazy(async () => {
+      lazyComponent<ProjectPageProps>(async () => {
         const body = await load()
         return {
           default: ({ project }: ProjectPageProps) => (
@@ -85,7 +81,7 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
   }
   for (const [path, load] of Object.entries(tsx)) {
     const slug = folderOf(path)
-    if (slug) pages.set(slug, lazy(load))
+    if (slug) pages.set(slug, lazyComponent(load))
   }
   const getPage = (
     slug: string,
@@ -94,13 +90,10 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
     const Page = pages.get(slug)
     return Page && <Page project={project} />
   }
-  // Fetches a page's chunk ahead of its first render (D71); the module cache
-  // makes the later lazy load instant.
+  // Fetches a page's chunk ahead of its first render (D71); once it is in, the
+  // page renders in place, with no Suspense fallback to hold it back (N1.6).
   getPage.preload = async (slug: string) => {
-    const mdPath = Object.keys(md).find((p) => folderOf(p) === slug)
-    const tsxPath = Object.keys(tsx).find((p) => folderOf(p) === slug)
-    if (mdPath) await md[mdPath]()
-    else if (tsxPath) await tsx[tsxPath]()
+    await pages.get(slug)?.preload()
   }
   return getPage
 }
