@@ -11,6 +11,7 @@ const base: Project = {
   tech: [],
   links: { demo: 'https://example.com' },
   startDate: '2025-01',
+  order: 1,
   featured: true,
 }
 const projects: Project[] = [

@@ -1,20 +1,5 @@
-import { projects as rawProjects } from '@/content/projects'
-import { parseContent } from '@/lib/parse-content'
-import {
-  projectListSchema,
-  type Project,
-} from '@/features/projects/types/project'
-
-/**
- * Validates raw project content, in content order. Throws naming every
- * invalid field, e.g. `projects[1].title`.
- */
-export function parseProjects(raw: unknown): Project[] {
-  return parseContent(projectListSchema, raw, {
-    file: 'src/content/projects.ts',
-    root: 'projects',
-  })
-}
+import { parseProjectFolders } from './parse-project-folders'
+import type { Project } from '@/features/projects/types/project'
 
 /** Only projects flagged `featured`, in content order (D8). */
 export function selectFeatured(projects: readonly Project[]): Project[] {
@@ -28,8 +13,24 @@ export function hasFeatured(projects: readonly Project[]): boolean {
 
 let cached: Project[] | undefined
 
-/** The featured projects (`@/content/projects`), validated once. */
-export function getFeaturedProjects(): Project[] {
-  cached ??= selectFeatured(parseProjects(rawProjects))
+/**
+ * Every project folder in `src/content/projects/`, validated once, by folder
+ * name. The page files are globbed lazily (paths only), so no page body reaches the main bundle; `project.ts` files
+ * are small and eager. `scripts/check-content.ts` runs this in `npm run check`
+ * and before every build.
+ */
+export function getProjects(): Project[] {
+  cached ??= parseProjectFolders({
+    projects: import.meta.glob('@/content/projects/*/project.ts', {
+      import: 'default',
+      eager: true,
+    }),
+    pages: Object.keys(import.meta.glob('@/content/projects/*/page.{md,tsx}')),
+  })
   return cached
+}
+
+/** The featured projects, validated once. */
+export function getFeaturedProjects(): Project[] {
+  return selectFeatured(getProjects())
 }

@@ -86,8 +86,8 @@ Content lives in `src/content/`. Each feature reads its file through a loader in
 
 - `parseX(raw)`: pure. Validates with the feature's zod schema via
   `parseContent` (`src/lib/parse-content.ts`) and throws one error naming the file
-  and every bad field, e.g. `Invalid content in src/content/projects.ts:` then
-  `  - projects[1].title: …`.
+  and every bad field, e.g. `Invalid content in src/content/projects/<slug>/project.ts:` then
+  `  - title: …`.
 - `getX()`: calls `parseX` on the content file once and caches the result.
 
 Thoughts are files, not a list: `src/features/thoughts/lib/load-thoughts.ts`
