@@ -6,7 +6,7 @@
 
 **Covers:** R18.1, R18.3
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t15`)
 
 - [ ] R18.1's criterion holds in a build-output test: each project's HTML holds its own title, description, canonical, `og:url` and `og:image`
 - [ ] R18.3's criterion holds: the CloudFront Function test covers the project rewrite and the existing cases
