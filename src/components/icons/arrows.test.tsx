@@ -12,7 +12,7 @@ describe('arrow icons', () => {
     expect(html).toContain('aria-hidden="true"')
     expect(html).toContain('stroke="currentColor"')
     expect(html).toContain('fill="none"')
-    expect(html).toContain('class="x"')
+    expect(html).toContain('class="arrow-icon x"')
     expect(html).not.toMatch(/[^ -~]/)
   })
 })
