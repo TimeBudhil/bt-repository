@@ -2,7 +2,9 @@
 // through its loader (via Vite, see import-from-src.ts). The first invalid file
 // throws the loader's error, naming the file and every bad field, and fails
 // `npm run check` and `npm run build`.
-import { importFromSrc } from './import-from-src.ts'
+import { join } from 'node:path'
+import { importFromSrc, root } from './import-from-src.ts'
+import { assertProjectImages } from './project-images.ts'
 
 type ContentLoader = { loader: string; getter: string }
 
@@ -36,6 +38,7 @@ export async function checkContent(): Promise<void> {
     const module = await importFromSrc<Record<string, () => unknown>>(loader)
     module[getter]()
   }
+  assertProjectImages(join(root, 'src/content/projects'))
 }
 
 if (import.meta.main) {

@@ -1,6 +1,7 @@
 // The valid project fixtures (tests/fixtures/projects/valid-*), shaped like the
 // real loaders, for tests that render project pages without the real content.
 import type { ComponentType } from 'react'
+import type { ImageMeta } from '@/features/projects/types/image-meta'
 import {
   createProjectPages,
   type ProjectPageProps,
@@ -31,8 +32,8 @@ export const fixtureProjectPage = createProjectPages({
   tsx: import.meta.glob<{ default: ComponentType<ProjectPageProps> }>(
     '/tests/fixtures/projects/*/page.tsx',
   ),
-  images: import.meta.glob<string>('/tests/fixtures/projects/*/images/*', {
-    query: '?url',
+  images: import.meta.glob<ImageMeta>('/tests/fixtures/projects/*/images/*', {
+    query: '?image-meta',
     import: 'default',
     eager: true,
   }),

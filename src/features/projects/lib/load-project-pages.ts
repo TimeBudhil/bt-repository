@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import type { ImageMeta } from '@/features/projects/types/image-meta'
 import {
   createProjectPages,
   type ProjectPageProps,
@@ -17,8 +18,8 @@ export const getProjectPage = createProjectPages({
   tsx: import.meta.glob<{ default: ComponentType<ProjectPageProps> }>(
     '@/content/projects/*/page.tsx',
   ),
-  images: import.meta.glob<string>('@/content/projects/*/images/*', {
-    query: '?url',
+  images: import.meta.glob<ImageMeta>('@/content/projects/*/images/*', {
+    query: '?image-meta',
     import: 'default',
     eager: true,
   }),
