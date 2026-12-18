@@ -139,7 +139,7 @@ _Last updated: 2026-12-17_
 | R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `✅` |
 | R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `✅` |
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
-| R13.6 | Opening a thought or a project reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home, fast enough to meet N1.6 | Opening and leaving a thought and a project shows both transitions | `🟡` |
+| R13.6 | On pointer (non-touch) devices, opening a thought or a project reveals it in a circle growing from the upper left; going back spills the `--spill` colour from the upper left, then reveals home, fast enough to meet N1.6. On touch devices (coarse pointer, no hover) the page switches instantly with no transition, keeping focus and scroll landing | On a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly with no reveal or spill, and going back still lands on Thoughts or Projects | `🟡` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
 | R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `✅` |
 
@@ -329,7 +329,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D24:** Newsreader's Latin variable woff2 files (roman and italic) are committed under `public/` at a fixed path and preloaded from `index.html`.
 - **D25:** One shared liquid-glass component serves the header pill, the mobile glass sheet and the Contact me button.
 - **D26:** Going back from a thought moves keyboard focus to the Thoughts section; opening a thought moves it to the thought's heading.
-- **D27:** Page transitions play on in-app navigation and browser Back/Forward between the main page and a thought; not on first load, refresh or the 404.
+- **D27:** Page transitions play on in-app navigation and browser Back/Forward between the main page and a thought or project, on pointer (non-touch) devices only; not on touch devices, first load, refresh or the 404.
 - **D28:** Contact logos are inline Simple Icons SVG paths in the contact feature, coloured by `--ink-strong`; no icon dependency.
 - **D29:** The band is a shared component used on the main page only; thought pages and the 404 have no band.
 - **D30:** budhilthijm.com isn't registered yet; phase 03 registers it in Route 53, which also creates its hosted zone.

@@ -4,6 +4,7 @@ _Written 2026-12-17 · closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8
 
 
 
+
 ## Problem Statement
 
 v1.0.0 is live, but a project is only a row on the main page: there is nowhere to show how it was built, and a shared project link previews as the site-wide card. The site has one light theme, so a visitor reading at night has no dark option. On phones the menu is a text button, its liquid-glass sheet is hard to read over the moving blobs, and text is on the small side. Blobs pop in at full strength at the bottom edge, the email item opens a mail client, arrows can render as emoji on iOS, and opening a thought feels slow on mobile.
@@ -39,7 +40,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 23. As a visitor resizing the window, I want the pill to ease to its new size with its fill following, instantly under reduced motion (R12.2).
 24. As a visitor, I want the Contact me button in the theme's glass, with no arrow, scrolling smoothly to Contact and lifting 2px on hover (R12.3).
 25. As a phone visitor, I want the glass sheet in the same glass as the pill (liquid in light, frosted in dark), with its links readable over the blobs (R5.5, D67).
-26. As a visitor, I want opening a project to reveal it in the circle from the upper left, and going back to spill and reveal the main page at Projects (R13.6, F2.2, F2.5).
+26. As a desktop visitor, I want opening a project to reveal it in the circle from the upper left, and going back to spill and reveal the main page at Projects; as a phone visitor, I want pages to switch instantly with no transition (R13.6, D27, F2.2, F2.5).
 27. As a phone visitor, I want a thought or project heading on screen within 300ms of my tap (N1.6, D71).
 28. As a visitor on iOS, I want arrows and icons drawn as line icons, never emoji (R13.8, D62).
 29. As Budhil, I want each project in its own folder with a typed `project.ts`, so that adding one is self-contained (R15.1, D55, F3.1, F3.2).
@@ -79,7 +80,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 - **Theme switch and persistence (R10.6–R10.8, D16, D70):** the switch lives at the right end of the header pill, writes `localStorage['theme']` and flips `data-theme` on `<html>`. An inline script in `index.html` applies a stored `dark` before first paint; with nothing stored, or storage blocked, the page is light whatever the OS says.
 - **Type sizes (R11.3, D66):** the `--text-*` tokens take D66's values; the section label gets its own token at 4 steps over the label size; Newsreader and its preload (D15, D24) stay.
 - **Frosted fill (R12.2, R12.3, D25, D67, D69):** the shared glass component gains a frosted mode (`--bg-top` at 85% over a 28px blur, saturate 1.2, 1px `--rule` border, no refraction or rim) used by the header pill, the Contact me button and the glass sheet in the dark theme; in the light theme they keep the liquid glass, switching with the theme. The pill's resize easing stays. The Contact me button loses its arrow.
-- **Transitions (R13.6, D23, D26, D27, D71):** the transition kind extends to main page ↔ project page; going back from a project lands on Projects. The spill uses the `--spill` token, so it follows the theme. The circle reveal and spill shorten to about 300ms, and once the main page settles, the thought chunk and each featured project's page chunk are prefetched in idle time.
+- **Transitions (R13.6, D23, D26, D27, D71):** the transition kind extends to main page ↔ project page; going back from a project lands on Projects. On touch devices (coarse pointer, no hover) no page transition plays: the page switches instantly, with the same focus and scroll landing (D27). The spill uses the `--spill` token, so it follows the theme. The circle reveal and spill shorten to about 300ms, and once the main page settles, the thought chunk and each featured project's page chunk are prefetched in idle time.
 - **SVG glyphs (R13.8, D62):** every `↗` and `→`, including the CSS hover-nudge pseudo-element arrows, becomes an inline SVG in the component; the nudge animation keeps its transform-only motion (D19).
 - **Project folders (R15.1, R15.2, D4, D55):** a projects loader discovers folders with `import.meta.glob`, validates each `project.ts` with zod and enforces exactly one page file; the content check (which already runs every loader in `npm run check` and `npm run build`) gets the new loader in place of the old `projects.ts` one, so errors name the folder and field.
 - **Project page (R15.3–R15.6, D29, D47, D54, D56, D58):** `/projects/:slug` renders `page.md` through the existing Markdown renderer with relative images resolved from the folder, or lazy-loads `page.tsx`, passing it the parsed project. `ProjectPage` draws the shared header for both. Like thought pages, it has no band (D29). It sets the tab title on open and restores it on leaving (D47), adds no `noindex` (D58), and links back to `/#projects`.
@@ -138,6 +139,6 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 ## Further Notes
 
 - R12.2 is still tagged `✅` from phase 02 (liquid glass); its row now describes the frosted fill, so reset it to `⬜` with update-status before building it.
-- R13.6's text still names terracotta `#f07533` for the spill; build it on the `--spill` token, which is terracotta in light and `#c0518f` in dark (D65).
+- The spill uses the `--spill` token, which is terracotta in light and `#c0518f` in dark (D65).
 - D49's method is superseded by D74; amend D49 if its line should say so.
 - The prototype `../prototypes/d60-dark-type-glass` holds the picked values; `git diff b9d2602` there shows the dark block, sizes and frosted styles to port. Its CSS overrides are prototype shortcuts, not the build (D69 asks for a real frosted mode).
