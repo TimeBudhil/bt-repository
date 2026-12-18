@@ -100,7 +100,7 @@ _Last updated: 2026-12-17_
 | R9.7 | Uploaded files carry Cache-Control by type: hashed `/assets/*` one year immutable, `index.html` no-cache, `/fonts/*` one week | `curl -I` on production shows `max-age=31536000, immutable`, `no-cache` and `max-age=604800` on those three | `✅` |
 | R9.8 | A missing file returns 404, not 403 | `curl -I https://www.budhilthijm.com/assets/nope.js` returns 404 | `✅` |
 
-### R10: Dark theme `🟡`
+### R10: Dark theme `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -108,7 +108,7 @@ _Last updated: 2026-12-17_
 | R10.2 | _Retired 2026-12-07: moved to S9._ | With the OS set to dark, a first visit renders light | `⬜` |
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
-| R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `🟡` |
+| R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `🔵` |
 | R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `🔵` |
 | R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `🔵` |
 | R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `🔵` |
@@ -256,7 +256,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
 | N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
 | N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `✅` |
-| N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `🟡` |
+| N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `🔵` |
 | N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `⬜` |
 | N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `⬜` |
 
