@@ -6,7 +6,7 @@
 
 **Covers:** R16.1, R16.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t12`)
 
 - [x] Render test: a row with a preview names it and a row without one renders nothing extra
 - [ ] R16.1's criterion holds: hover and Tab focus show the preview, and reduced motion shows it without a fade (manual)
