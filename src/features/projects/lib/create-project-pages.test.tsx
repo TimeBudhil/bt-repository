@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
+import { createProjectPages } from './create-project-pages'
 import {
   fixtureProjectPage,
   fixtureProjects,
@@ -28,10 +29,48 @@ describe('project page', () => {
     expect(html).toContain('A paragraph of the fixture project.')
   })
 
-  it('keeps each image sized and lazy', async () => {
-    await fixtureProjectPage.preload('valid-md')
-    expect(render()).toMatch(/<img[^>]*loading="lazy"[^>]*/)
-    expect(render()).toMatch(/<img[^>]*width="\d+"/)
-    expect(render()).toMatch(/<img[^>]*height="\d+"/)
+  it('keeps each image sized, with the first eager and the rest lazy', async () => {
+    const page = createProjectPages({
+      md: {
+        '/c/p/page.md': async () =>
+          '![One](images/a.jpg)\n\n![Two](images/b.jpg)\n\n![Three](images/c.jpg)',
+      },
+      tsx: {},
+      images: Object.fromEntries(
+        ['a', 'b', 'c'].map((n) => [
+          `/c/p/images/${n}.jpg`,
+          {
+            src: `/${n}.jpg`,
+            width: 1600,
+            height: 900,
+            srcSet: `/${n}-640.webp 640w, /${n}.webp 1600w`,
+            sizes: '90vw',
+          },
+        ]),
+      ),
+    })
+    await page.preload('p')
+    const html = renderToString(
+      <MemoryRouter>
+        <Suspense fallback="FALLBACK">{page('p', project)}</Suspense>
+      </MemoryRouter>,
+    )
+    const tags = html.match(/<img[^>]*>/g) ?? []
+    expect(tags).toHaveLength(3)
+    expect(tags[0]).toContain('loading="eager"')
+    expect(tags[0]).toMatch(/fetchpriority="high"/i)
+    for (const tag of tags.slice(1)) {
+      expect(tag).toContain('loading="lazy"')
+      expect(tag).not.toMatch(/fetchpriority/i)
+    }
+    for (const tag of tags) {
+      expect(tag).toContain('width="1600"')
+      expect(tag).toContain('height="900"')
+      expect(tag).toContain('decoding="async"')
+      expect(tag).toMatch(
+        /srcSet="\/[abc]-640\.webp 640w, \/[abc]\.webp 1600w"/,
+      )
+      expect(tag).toContain('sizes="90vw"')
+    }
   })
 })

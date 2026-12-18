@@ -1,7 +1,7 @@
 import { type ComponentType, type ReactElement } from 'react'
 import Markdown from 'react-markdown'
 import { markdownComponents } from '@/components/markdown-components'
-import { figureImageClass } from '@/features/projects/components/figure'
+import { ProjectImage } from '@/features/projects/components/figure'
 import { ProjectPage } from '@/features/projects/components/project-page'
 import type { ImageMeta } from '@/features/projects/types/image-meta'
 import type { Project } from '@/features/projects/types/project'
@@ -49,6 +49,7 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
       slug,
       lazyComponent<ProjectPageProps>(async () => {
         const body = await load()
+        const firstSrc = /!\[[^\]]*\]\(\s*<?([^)\s>]*)/.exec(body)?.[1]
         return {
           default: ({ project }: ProjectPageProps) => (
             <ProjectPage project={project}>
@@ -58,14 +59,14 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
                   img: ({ src, alt }) => {
                     const image = resolveImage(slug, src, images)
                     return (
-                      <img
+                      <ProjectImage
                         src={image.src}
                         alt={alt}
                         width={'width' in image ? image.width : undefined}
                         height={'height' in image ? image.height : undefined}
-                        loading="lazy"
-                        decoding="async"
-                        className={figureImageClass}
+                        srcSet={'srcSet' in image ? image.srcSet : undefined}
+                        sizes={'sizes' in image ? image.sizes : undefined}
+                        priority={src === firstSrc}
                       />
                     )
                   },
