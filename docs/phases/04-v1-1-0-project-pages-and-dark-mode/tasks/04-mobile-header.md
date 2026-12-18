@@ -6,7 +6,7 @@
 
 **Covers:** R5.5, N2.8 [menu icon]
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t04`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Render test: the menu icon has an accessible name and toggles hamburger and X (R5.5, N2.8)
 - [x] Render test: the glass sheet uses liquid glass in light and the frosted mode in dark

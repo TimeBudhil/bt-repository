@@ -46,7 +46,7 @@ _Last updated: 2026-12-17_
 | R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `✅` |
 | R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `✅` |
 
-### R5: Layout and chrome `🟡`
+### R5: Layout and chrome `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -54,7 +54,7 @@ _Last updated: 2026-12-17_
 | R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `✅` |
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
-| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in the glass sheet, liquid glass in light and frosted in dark (D53, D67) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `🟡` |
+| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in the glass sheet, liquid glass in light and frosted in dark (D53, D67) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `🔵` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `✅` |
 
 ### R6: Sections `🟡`
@@ -258,7 +258,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `✅` |
 | N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `✅` |
 | N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `⬜` |
-| N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `🟡` |
+| N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `🔵` |
 
 ### N3: Compatibility `✅`
 
