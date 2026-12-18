@@ -1,5 +1,7 @@
 /* Anchor scrolling and keyboard focus (D9, N2.3). */
 html {
+  /* Paints the canvas before React mounts, so reload never flashes white (R10.8, D70). */
+  background: var(--bg-top);
   scroll-behavior: smooth;
   scroll-padding-top: var(--space-scroll-offset);
   /* A non-visible html stops body's overflow propagating to the viewport, so

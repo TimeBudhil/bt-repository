@@ -10,6 +10,24 @@ export type HeaderVisibilityInput = {
   viewportHeight: number
   menuOpen: boolean
   focusInside: boolean
+  /** Whether the visitor has used wheel, touch, keys or pointer since load. */
+  userInteracted: boolean
+  /** Where the current scroll direction began; the threshold counts from here. */
+  anchorY: number
+}
+
+/** Pixels to move in a new direction before the pill toggles; Safari's scroll restore jitters by less. */
+export const DIRECTION_THRESHOLD = 8
+
+/** Whether the page is scrolled past the Hero (or 60% of the viewport when there is none). */
+export function isPastHero(
+  scrollY: number,
+  heroBottom: number | null,
+  viewportHeight: number,
+): boolean {
+  return heroBottom === null
+    ? scrollY > viewportHeight * 0.6
+    : scrollY > heroBottom
 }
 
 /**
@@ -20,16 +38,18 @@ export type HeaderVisibilityInput = {
 export function nextHeaderHidden({
   hidden,
   scrollY,
-  prevY,
   heroBottom,
   viewportHeight,
   menuOpen,
   focusInside,
+  userInteracted,
+  anchorY,
 }: HeaderVisibilityInput): boolean {
   if (menuOpen) return false
-  const pastHero =
-    heroBottom === null ? scrollY > viewportHeight * 0.6 : scrollY > heroBottom
-  if (scrollY < prevY) return false
-  if (scrollY > prevY && pastHero && !focusInside) return true
+  if (!userInteracted) return hidden
+  const pastHero = isPastHero(scrollY, heroBottom, viewportHeight)
+  if (scrollY <= anchorY - DIRECTION_THRESHOLD) return false
+  if (scrollY >= anchorY + DIRECTION_THRESHOLD && pastHero && !focusInside)
+    return true
   return hidden
 }
