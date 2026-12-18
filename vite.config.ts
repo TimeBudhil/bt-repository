@@ -38,6 +38,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    // post-build reads the manifest to preload each project page's chunks.
+    manifest: true,
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

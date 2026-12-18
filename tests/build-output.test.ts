@@ -115,6 +115,53 @@ describe('built project page chunks (R15.3, N1.8)', () => {
   })
 })
 
+describe('built project page preloads (N1.6, N1.8)', () => {
+  const projectsDir = join(root, 'src/content/projects')
+  const slugs = readdirSync(projectsDir).filter((f) => !f.startsWith('.'))
+  const html = (slug: string) =>
+    readFileSync(built(`projects/${slug}/index.html`), 'utf8')
+  const preloads = (slug: string) =>
+    [
+      ...html(slug).matchAll(
+        /<link[^>]*rel="modulepreload"[^>]*href="([^"]+)"/g,
+      ),
+    ].map((m) => m[1])
+  const holds = (file: string, text: string) =>
+    readFileSync(built(file.replace(/^\//, '')), 'utf8').includes(text)
+
+  // Without these a cold open walks entry, route, loader, then page body one
+  // round trip at a time before the heading can render.
+  it.each(slugs)(
+    '%s preloads its route, loader, renderer and page body chunks',
+    (slug) => {
+      const links = preloads(slug)
+      const marker = readFileSync(join(projectsDir, slug, 'page.md'), 'utf8')
+        .split('\n')[0]
+        .slice(0, 40)
+      expect(links.some((l) => /\/project-route-/.test(l))).toBe(true)
+      expect(links.some((l) => /\/load-project-pages-/.test(l))).toBe(true)
+      expect(links.some((l) => /\/prose-/.test(l))).toBe(true)
+      expect(links.filter((l) => holds(l, marker))).toHaveLength(1)
+    },
+  )
+
+  it.each(slugs)('%s does not preload images or other projects', (slug) => {
+    const links = preloads(slug)
+    expect(links.some((l) => /\.(jpe?g|png|webp)$/.test(l))).toBe(false)
+    const others = slugs.filter((s) => s !== slug)
+    for (const other of others) {
+      const marker = readFileSync(join(projectsDir, other, 'page.md'), 'utf8')
+        .split('\n')[0]
+        .slice(0, 40)
+      expect(links.some((l) => holds(l, marker))).toBe(false)
+    }
+  })
+
+  it('leaves the manifest out of the deployed files', () => {
+    expect(existsSync(built('.vite'))).toBe(false)
+  })
+})
+
 describe('built robots.txt', () => {
   const groups = () =>
     readFileSync(built('robots.txt'), 'utf8')
