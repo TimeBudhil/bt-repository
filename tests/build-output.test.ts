@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import { root } from '../scripts/import-from-src.ts'
+import { importFromSrc, root } from '../scripts/import-from-src.ts'
 import { buildTo, pngSize } from './helpers/build.ts'
 
 let buildDir = ''
@@ -13,6 +13,18 @@ const built = (rel: string) => join(buildDir, rel)
 beforeAll(() => {
   buildDir = buildTo('bt-build-out-')
 }, 120000)
+
+describe('built OG cards', () => {
+  const slugs = readdirSync(join(root, 'src/content/projects'))
+
+  it('writes a 1200x630 og.png for every project', () => {
+    expect(slugs.length).toBeGreaterThan(0)
+    for (const slug of slugs) {
+      const png = readFileSync(built(`projects/${slug}/og.png`))
+      expect(pngSize(png)).toEqual({ width: 1200, height: 630 })
+    }
+  })
+})
 
 describe('built index.html head', () => {
   const indexHtml = () => readFileSync(built('index.html'), 'utf8')
@@ -38,6 +50,15 @@ describe('built index.html head', () => {
     expect(html).toContain(`property="og:title" content="${title}"`)
     expect(html).toContain(`property="og:description" content="${description}"`)
     expect(html).toMatch(/property="og:type"\s+content="website"/)
+  })
+
+  it('sets og:description to the professional summary (N4.1)', async () => {
+    const { profile } = await importFromSrc<{
+      profile: { currentFocus: string }
+    }>('src/content/profile.ts')
+    expect(indexHtml()).toContain(
+      `property="og:description" content="${profile.currentFocus}"`,
+    )
   })
 
   it('points og:image at the card by absolute URL, and the card is in the output', () => {
