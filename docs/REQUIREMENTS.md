@@ -66,7 +66,7 @@ _Last updated: 2026-12-17_
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
-| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `⬜` |
+| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `🟡` |
 
 ### R7: Routing `✅`
 
@@ -85,7 +85,7 @@ _Last updated: 2026-12-17_
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
 | R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `✅` |
-| R8.5 | Blobs fade in from 0 to their full opacity over their first ~1.5s of travel, both on page load and each time one re-enters from below, so none pops in | Vitest: the pure blob function's opacity is 0 at entry and full after 1.5s; a slowed recording shows no blob appearing at full opacity at the bottom edge | `⬜` |
+| R8.5 | Blobs fade in from 0 to their full opacity over their first ~1.5s of travel, both on page load and each time one re-enters from below, so none pops in | Vitest: the pure blob function's opacity is 0 at entry and full after 1.5s; a slowed recording shows no blob appearing at full opacity at the bottom edge | `🟡` |
 
 ### R9: Build, CI and deploy `✅`
 
@@ -141,7 +141,7 @@ _Last updated: 2026-12-17_
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
 | R13.6 | Opening a thought or a project reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home, fast enough to meet N1.6 | Opening and leaving a thought and a project shows both transitions | `⬜` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
-| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `⬜` |
+| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `🟡` |
 
 ### R14: Deploy guide `✅`
 
@@ -151,12 +151,12 @@ _Last updated: 2026-12-17_
 | R14.2 | The deploy guide is gitignored | `git check-ignore docs/DEPLOY.md` prints the path | `✅` |
 | R14.3 | The deploy guide ends with a verification checklist: the `curl` checks of R9.4–R9.8, N4.3, N4.4 and N7.1 | Each check in the list is a copy-pasteable command with its expected result | `✅` |
 
-### R15: Project pages `⬜`
+### R15: Project pages `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `⬜` |
-| R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `⬜` |
+| R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `🟡` |
+| R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `🟡` |
 | R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `⬜` |
 | R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `⬜` |
 | R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `⬜` |
