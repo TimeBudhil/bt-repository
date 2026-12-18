@@ -66,7 +66,7 @@ _Last updated: 2026-12-17_
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
-| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `✅` |
+| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and swaps the copy icon for an SVG checkmark for 2s while the handle text and the button's width stay the same; "Copied" is announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address, shows the checkmark icon in place of the copy icon with the handle text unchanged, and puts "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `🔵` |
 
 ### R7: Routing `✅`
 
@@ -182,9 +182,9 @@ _Last updated: 2026-12-17_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `🟡` |
+| R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `🔵` |
 | R18.2 | The project's OG image is `images/og.png` when present (must be 1200×630), otherwise generated at build from an SVG template (project title, summary, name, URL, on sand in Newsreader) (D64) | A project with `og.png` uses it; a wrong-size `og.png` fails the build; a project without one gets a generated 1200×630 PNG | `⬜` |
-| R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `🟡` |
+| R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `🔵` |
 
 ## Stretch
 

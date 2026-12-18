@@ -59,4 +59,32 @@ describe('CloudFront viewer-request function', () => {
     expect(res.statusCode).toBeUndefined()
     expect(res.uri).toBe('/assets/nope.js')
   })
+
+  // R18.3, D44
+  it("rewrites a project path to that project's own index.html", () => {
+    const res = call('www.budhilthijm.com', '/projects/nexpath')
+    expect(res.statusCode).toBeUndefined()
+    expect(res.uri).toBe('/projects/nexpath/index.html')
+  })
+
+  it('rewrites a project path with a trailing slash the same way', () => {
+    expect(call('www.budhilthijm.com', '/projects/nexpath/').uri).toBe(
+      '/projects/nexpath/index.html',
+    )
+  })
+
+  it('leaves /projects and files under a project folder alone', () => {
+    expect(call('www.budhilthijm.com', '/projects').uri).toBe('/index.html')
+    expect(call('www.budhilthijm.com', '/projects/nexpath/og.png').uri).toBe(
+      '/projects/nexpath/og.png',
+    )
+  })
+
+  it('still redirects the apex host for a project path', () => {
+    const res = call('budhilthijm.com', '/projects/nexpath')
+    expect(res.statusCode).toBe(301)
+    expect(res.headers.location.value).toBe(
+      'https://www.budhilthijm.com/projects/nexpath',
+    )
+  })
 })

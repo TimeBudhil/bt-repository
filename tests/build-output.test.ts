@@ -63,6 +63,28 @@ describe('built index.html head', () => {
   })
 })
 
+describe('built project pages (R18.1, D63)', () => {
+  const page = (slug: string) =>
+    readFileSync(built(`projects/${slug}/index.html`), 'utf8')
+
+  it.each(['nexpath', 'japanese-dictionary', 'trip-companion'])(
+    '%s has its own title, description, canonical, og:url and og:image',
+    (slug) => {
+      const html = page(slug)
+      const url = `https://www.budhilthijm.com/projects/${slug}`
+      expect(html).toMatch(/<title>[^<]+ · Budhil Thijm<\/title>/)
+      expect(html).toContain(`rel="canonical" href="${url}"`)
+      expect(html).toContain(`property="og:url" content="${url}"`)
+      expect(html).toMatch(
+        new RegExp(`property="og:image"\\s+content="${url}/og.png"`),
+      )
+      expect(html).toMatch(/name="description"\s+content="[^"]{20,}/)
+      expect(html).toContain('<div id="root">')
+      expect(html).toContain('type="module"')
+    },
+  )
+})
+
 describe('built robots.txt', () => {
   const groups = () =>
     readFileSync(built('robots.txt'), 'utf8')

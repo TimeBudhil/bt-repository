@@ -23,24 +23,33 @@ const Logo = ({ path }: { path: string }) => (
   </svg>
 )
 
+const actionIconProps = {
+  viewBox: '0 0 24 24',
+  className: 'text-ink-muted size-5 shrink-0',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const
+
 /** Two overlapping squares, drawn in the current text colour. */
 const CopyIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="text-ink-muted size-5 shrink-0"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-  >
+  <svg data-icon="copy" {...actionIconProps}>
     <rect x="9" y="9" width="12" height="12" rx="2" />
     <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
   </svg>
 )
 
-/** The email item: copies the address, shows Copied for 2s, selects it if the clipboard is blocked (D61). */
+/** Checkmark in the copy icon's box, shown in its place after a copy. */
+const CheckIcon = () => (
+  <svg data-icon="check" {...actionIconProps}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+)
+
+/** The email item: copies the address, swaps to a checkmark for 2s, selects it if the clipboard is blocked (D61). */
 function CopyEmailItem({ item }: { item: ContactItem }) {
   const [copied, setCopied] = useState(false)
   const handle = useRef<HTMLSpanElement>(null)
@@ -74,13 +83,15 @@ function CopyEmailItem({ item }: { item: ContactItem }) {
         <span className="font-medium">{item.name}</span>
         <span
           ref={handle}
-          aria-live="polite"
           className="text-ink-muted text-sm break-all select-text"
         >
-          {copied ? 'Copied' : item.handle}
+          {item.handle}
         </span>
       </span>
-      <CopyIcon />
+      {copied ? <CheckIcon /> : <CopyIcon />}
+      <span aria-live="polite" className="sr-only">
+        {copied ? 'Copied' : ''}
+      </span>
     </button>
   )
 }

@@ -7,7 +7,7 @@ import { expect } from 'vitest'
 
 import { root } from '../../scripts/import-from-src.ts'
 
-// Runs a production build into a fresh temp dir and returns its path.
+// Runs a production build and the post-build script into a fresh temp dir and returns its path.
 // --bypass-lock: the build must run even while another vite build holds the lock.
 export function buildTo(prefix: string): string {
   const outDir = mkdtempSync(join(tmpdir(), prefix))
@@ -17,6 +17,11 @@ export function buildTo(prefix: string): string {
     { cwd: root, encoding: 'utf8' },
   )
   expect(run.status, run.stderr + run.stdout).toBe(0)
+  const post = spawnSync('node', ['scripts/post-build.ts', outDir], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  expect(post.status, post.stderr + post.stdout).toBe(0)
   return outDir
 }
 
