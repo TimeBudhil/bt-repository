@@ -8,9 +8,11 @@
 
 **Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t04`)
 
-- [ ] Render test: the menu icon has an accessible name and toggles hamburger and X (R5.5, N2.8)
-- [ ] Render test: the glass sheet uses liquid glass in light and the frosted mode in dark
+- [x] Render test: the menu icon has an accessible name and toggles hamburger and X (R5.5, N2.8)
+- [x] Render test: the glass sheet uses liquid glass in light and the frosted mode in dark
 - [ ] At 639px the icon shows and the links are hidden; at 640px the links show (manual)
 - [ ] At 375px tapping a link closes the sheet and scrolls to its section (manual)
 - [ ] The sheet's links are readable over the blobs in the light and dark theme (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ manual check by Budhil: the 639px/640px switch, tapping a link at 375px, and sheet link readability over the blobs in light and dark (iPhone and Mac).
