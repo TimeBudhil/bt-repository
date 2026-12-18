@@ -10,7 +10,7 @@ import {
 import { drawGlassImages, type GlassImages } from './glass-canvas'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { parseDuration, sizeAt, type Size } from './glass-resize'
-import { GLASS } from './glass-settings'
+import { FROSTED, GLASS } from './glass-settings'
 
 const fallbackBlur = `blur(${GLASS.blur}px) saturate(${GLASS.saturate}) brightness(${GLASS.brightness})`
 
@@ -22,6 +22,8 @@ function supportsRefraction() {
     CSS.supports?.('backdrop-filter', 'url(#a)')
   )
 }
+
+const frostedBlur = `blur(${FROSTED.blur}px) saturate(${FROSTED.saturate})`
 
 const mixWhite = (share: number) =>
   `color-mix(in srgb, var(--glass-light) ${share * 100}%, transparent)`
@@ -118,8 +120,11 @@ function GlassFilter({
 }
 
 /**
- * Liquid glass (D25): the one shared surface for the header pill, the mobile sheet and the
- * Contact me button. It measures itself, draws its bend map for that size and redraws on resize.
+ * The one shared glass surface (D25) for the header pill, the mobile sheet and the Contact me
+ * button. `frosted` (the default, D67, D69) is `--bg-top` at 85% over a 28px blur with a 1px
+ * `--rule` border: no refraction, rim or clip. `liquid` keeps the refracting glass below,
+ * unused for now. Either way it measures itself and redraws on resize.
+ * Liquid: it draws its bend map for that size and redraws on resize.
  * Pass `radius` for a sheet; otherwise it is a capsule. With `animateResize` the box eases to
  * each new content size (R12.2) and its clip, bend map and rim are redrawn every frame at that
  * size (at 1x while moving); reduced motion snaps.
@@ -129,12 +134,15 @@ export function Glass({
   children,
   radius,
   animateResize = false,
+  mode = 'frosted',
   style,
   ...rest
 }: ComponentPropsWithoutRef<'div'> & {
   radius?: number
   animateResize?: boolean
+  mode?: 'frosted' | 'liquid'
 }) {
+  const frosted = mode === 'frosted'
   const id = `glass-${useId().replace(/:/g, '')}`
   const ref = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
@@ -188,26 +196,39 @@ export function Glass({
   }, [animateResize])
 
   const images: GlassImages | null = useMemo(() => {
-    if (!size || size.w === 0 || size.h === 0) return null
+    if (frosted || !size || size.w === 0 || size.h === 0) return null
     const r = Math.min(radius ?? size.h / 2, size.h / 2, size.w / 2)
     return drawGlassImages(
       { w: size.w, h: size.h, r },
       GLASS,
       moving ? 1 : undefined,
     )
-  }, [size, radius, moving])
+  }, [frosted, size, radius, moving])
 
   const refract = images !== null && supportsRefraction()
-  const glassStyle: CSSProperties = {
-    // Until the first measure, a plain capsule so nothing flashes square.
-    ...(images ? { clipPath: images.clip } : { borderRadius: 9999 }),
-    backdropFilter: refract ? `url(#${id})` : fallbackBlur,
-    WebkitBackdropFilter: fallbackBlur,
-    background: mixWhite(GLASS.tint),
-    // The box eases through explicit sizes; the content keeps its natural size inside.
+  const frostedStyle: CSSProperties = {
+    borderRadius: radius ?? 9999,
+    backdropFilter: frostedBlur,
+    WebkitBackdropFilter: frostedBlur,
+    background: `color-mix(in srgb, var(--bg-top) ${FROSTED.fill}%, transparent)`,
+    border: 'var(--border-glass) solid var(--rule)',
+    // Content-box, so the eased width and height stay the content's size inside the border.
+    boxSizing: 'content-box',
     ...(animateResize && size ? { width: size.w, height: size.h } : {}),
     ...style,
   }
+  const glassStyle: CSSProperties = frosted
+    ? frostedStyle
+    : {
+        // Until the first measure, a plain capsule so nothing flashes square.
+        ...(images ? { clipPath: images.clip } : { borderRadius: 9999 }),
+        backdropFilter: refract ? `url(#${id})` : fallbackBlur,
+        WebkitBackdropFilter: fallbackBlur,
+        background: mixWhite(GLASS.tint),
+        // The box eases through explicit sizes; the content keeps its natural size inside.
+        ...(animateResize && size ? { width: size.w, height: size.h } : {}),
+        ...style,
+      }
 
   return (
     <>
@@ -223,6 +244,7 @@ export function Glass({
         ref={ref}
         className="relative isolate min-w-0"
         style={glassStyle}
+        data-glass={mode}
         {...rest}
       >
         {/* The layers sit on the clipped, backdrop-filtered box itself, never inside the

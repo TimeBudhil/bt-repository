@@ -31,4 +31,7 @@ export const GLASS = {
   sheetRadius: 28,
 } as const
 
+/** The frosted mode (D67): `--bg-top` at `fill` percent over a blur, no refraction. */
+export const FROSTED = { fill: 85, blur: 28, saturate: 1.2 } as const
+
 export type GlassSettings = typeof GLASS
