@@ -6,13 +6,15 @@ _Last updated: 2026-12-17_
 
 ## Next
 
-- **All planned phases are `✅`** (01 Local deployment, 02 Refinement, 03 Domain and AWS launch; 03 archived, `v1.0.0` live at https://www.budhilthijm.com). The next phase is new and not yet in REQUIREMENTS or PLAN. See [PLAN.md](PLAN.md).
-- **Next action:** run `/budhilthijm-skills:grill-requirements` to scope the new phase from scratch; it covers new features and more, not only deployment refinements. Known inputs to the grill: the mobile menu is hard to see (accessibility and visibility pass, checkable in the macOS/iOS simulators); mobile arrows render as an emoji instead of the plain text arrow (no emoji, and arrows visible by default on touch, since there's no hover); the phase ends with a new release. Then `to-plan`. Lighthouse checks are done by Budhil on pagespeed.web.dev; OG checks on LinkedIn Post Inspector, also by Budhil.
-- **After that:** `to-plan` adds the phase to PLAN; nothing runs in parallel. The Stretch items under "Not planned" in [PLAN.md](PLAN.md) need `/amend` to join a phase.
+- **All planned phases are `✅`** (01 Local deployment, 02 Refinement, 03 Domain and AWS launch; `v1.0.0` live at https://www.budhilthijm.com). The grill for the next phase is written into [REQUIREMENTS.md](REQUIREMENTS.md) (R15–R17 and new rows under R5, R6, R8, R10–R13), not yet committed and not yet in [PLAN.md](PLAN.md).
+- **Next action:** prototyping. Run `/budhilthijm-skills:prototype` for the D60 round in `../prototypes`: the dark palette (O3), the font and text sizes about two steps larger (O6) and the glass sheet fill (O7). Record each pick as a D-id and close O3, O6 and O7.
+- **After that:** `to-plan` adds the new phase to PLAN (it ends with release `v1.1.0`); nothing runs in parallel.
 
 ## Open questions
 
-None blocking.
+- [O3](REQUIREMENTS.md#open-questions): dark-theme palette; blocks R10.5 and N2.6.
+- [O6](REQUIREMENTS.md#open-questions): font and text sizes; blocks R11.3.
+- [O7](REQUIREMENTS.md#open-questions): glass sheet fill; blocks the menu-visibility fix.
 
 ## Read rules
 

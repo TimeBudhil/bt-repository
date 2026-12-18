@@ -1,12 +1,12 @@
 # bt-portfolio: Requirements
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-17_
 
 ## Summary
 
 **Problem:** The first portfolio (`../portfolio`) doesn't show who Budhil is or what they've built quickly enough. bt-portfolio rebuilds it in the A8 Sand rail visual identity (`docs/VISUAL-IDENTITY.md`) on an architecture that stays modular, so new sections, content and themes are cheap to add.
 **Users:** Recruiters and hiring managers who skim it in under a minute, often on a phone.
-**Success looks like:** Live at https://www.budhilthijm.com, scoring Lighthouse 95+ on every category, where adding a section, editing content or swapping the palette each touch one folder or file.
+**Success looks like:** Live at https://www.budhilthijm.com, scoring Lighthouse 95+ on every category, where adding a section, a project, editing content or swapping the palette each touch one folder or file. Release v1.1.0 ships project pages, dark mode, site links and the mobile fixes with Lighthouse still 95+.
 **Constraints:** Solo developer, no launch date. React 19 + Vite + TypeScript + Tailwind v4 (D2). Hosted on AWS (S3 + CloudFront), with the domain in Route 53 (D7). Under $2/month apart from the domain fee (N6.1).
 
 **Status tags:** `⬜` new · `🟡` partial · `🔵` built, not verified · `✅` verified.
@@ -46,7 +46,7 @@ _Last updated: 2026-12-09_
 | R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `✅` |
 | R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `✅` |
 
-### R5: Layout and chrome `✅`
+### R5: Layout and chrome `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -54,18 +54,19 @@ _Last updated: 2026-12-09_
 | R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `✅` |
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
-| R5.5 | Below 768px the pill shows BT plus a menu button that opens the nav links in a glass sheet | At 375px the links are reachable via the menu; tapping one closes the sheet and scrolls to its section | `✅` |
+| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in a glass sheet (D53) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `⬜` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `✅` |
 
-### R6: Sections `✅`
+### R6: Sections `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `✅` |
-| R6.2 | Projects: featured projects only, in content order; title links to demo else repo with ↗, period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a project without a demo links to its repo | `✅` |
+| R6.2 | Projects: featured projects only, in content order; title links to its project page `/projects/:slug`; repo and demo, when present, are small ↗ links in the row; period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a title's href is `/projects/<slug>`; a project without links shows no ↗ link | `⬜` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
+| R6.6 | The email item is a button with a copy icon (two overlapping squares), not a link: clicking copies the address and shows "Copied" in place of the handle for 2s, announced to screen readers; if the clipboard is blocked, the address is selected instead; no `mailto:`, no new tab (D61) | Vitest: clicking calls `clipboard.writeText` with the address and shows "Copied" in an `aria-live` region; a rejected write selects the address; the item has no `href` | `⬜` |
 
 ### R7: Routing `✅`
 
@@ -76,7 +77,7 @@ _Last updated: 2026-12-09_
 | R7.3 | Unknown paths and unknown slugs show a 404 page with a link home | `/nope` and `/thoughts/nope` both show the 404 | `✅` |
 | R7.4 | Thought pages are lazy-loaded so thought bodies stay out of the main bundle | Build output puts thought bodies in a separate chunk | `✅` |
 
-### R8: Background motion `✅`
+### R8: Background motion `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -84,6 +85,7 @@ _Last updated: 2026-12-09_
 | R8.2 | Under reduced motion the blobs freeze completely and smooth scroll is off | With the OS setting on, blobs don't move on time or scroll and anchor jumps are instant | `✅` |
 | R8.3 | Grain overlay sits above the blobs | Overlay visible and `pointer-events: none` | `✅` |
 | R8.4 | Blobs use the tuned look: 50% of the M4 size, blur 65px, opacity 0.6, hue −5°, saturation 1.5; blobs 5–10 reuse the four colours in turn | Computed `filter` and `opacity` on a blob match these values | `✅` |
+| R8.5 | Blobs fade in from 0 to their full opacity over their first ~1.5s of travel, both on page load and each time one re-enters from below, so none pops in | Vitest: the pure blob function's opacity is 0 at entry and full after 1.5s; a slowed recording shows no blob appearing at full opacity at the bottom edge | `⬜` |
 
 ### R9: Build, CI and deploy `✅`
 
@@ -106,24 +108,29 @@ _Last updated: 2026-12-09_
 | R10.2 | _Retired 2026-12-07: moved to S9._ | With the OS set to dark, a first visit renders light | `⬜` |
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
+| R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values come from the prototype round (O3) | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `⬜` |
+| R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `⬜` |
+| R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `⬜` |
+| R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 
-### R11: Typography `✅`
+### R11: Typography `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `✅` |
 | R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
+| R11.3 | Text sizes go up about two steps across the type scale for readability, and the font is re-picked; exact sizes and font come from the prototype round (O6) | Body text computes to the picked size at 375px and 1280px; N1.1 and N3.2 still pass | `⬜` |
 
-### R12: Band and glass `✅`
+### R12: Band and glass `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `✅` |
 | R12.2 | The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere, with the thin white rim highlight in every browser; when the window resizes, the pill eases to its new size and its glass follows (instant under reduced motion) | In Chrome the edge bends, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim; resizing the window animates the pill's size with no stretched or misaligned glass | `✅` |
-| R12.3 | A "Contact me →" liquid-glass button under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; under reduced motion the jump is instant | `✅` |
+| R12.3 | A "Contact me" liquid-glass button (no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `⬜` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
-### R13: Micro-animations `✅`
+### R13: Micro-animations `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -132,8 +139,9 @@ _Last updated: 2026-12-09_
 | R13.3 | A dot under the active nav item slides between items as the active section changes | Scrolling from Projects to Thoughts slides the dot across, not jumping | `✅` |
 | R13.4 | Clicking anywhere draws a thin ring that expands from the click point and fades | Clicking empty space shows the ring at the pointer, gone within 600ms | `✅` |
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
-| R13.6 | Opening a thought reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home (~640ms) | Opening and leaving a thought shows both transitions | `✅` |
+| R13.6 | Opening a thought or a project reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home, fast enough to meet N1.6 | Opening and leaving a thought and a project shows both transitions | `⬜` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
+| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `⬜` |
 
 ### R14: Deploy guide `✅`
 
@@ -142,6 +150,41 @@ _Last updated: 2026-12-09_
 | R14.1 | `docs/DEPLOY.md` walks Budhil through the AWS console in order: register the domain in Route 53, ACM certificate, S3 bucket, CloudFront distribution (Free plan, origin access control, CloudFront Function, headers policies), DNS records, GitHub OIDC provider and deploy role, repo variables, AWS Budget, first release, rollback | Following it step by step on the existing account ends with R9.3–R9.8 passing; each step names the console page and the exact values, with `<PLACEHOLDER>` for account-specific ones | `✅` |
 | R14.2 | The deploy guide is gitignored | `git check-ignore docs/DEPLOY.md` prints the path | `✅` |
 | R14.3 | The deploy guide ends with a verification checklist: the `curl` checks of R9.4–R9.8, N4.3, N4.4 and N7.1 | Each check in the list is a copy-pasteable command with its expected result | `✅` |
+
+### R15: Project pages `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `⬜` |
+| R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `⬜` |
+| R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `⬜` |
+| R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `⬜` |
+| R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `⬜` |
+| R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `⬜` |
+
+### R16: Project previews `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R16.1 | On pointer devices from 640px up, hovering or focusing a project row fades in its preview image beside the row (200ms); a project without a preview shows none | Hovering and Tab-focusing a row shows its preview; under reduced motion it appears without a fade | `⬜` |
+| R16.2 | Below 640px or on touch-only devices, each project row shows its preview as a small inline thumbnail (D59) | At 375px each row with a preview shows the thumbnail; no hover is needed | `⬜` |
+
+### R17: Site links `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R17.1 | In thoughts and `page.md`, a Markdown link to a site path (`/thoughts/<slug>`, `/projects/<slug>`, `/#<section>`) opens in the same tab with the page transition (D57) | Vitest: a rendered internal link is a router link with no `target`; clicking it plays the circle reveal | `⬜` |
+| R17.2 | A link to a full `https://` URL opens in a new tab with `rel="noreferrer"` and an SVG ↗ | Vitest: an external link has `target="_blank"`, `rel="noreferrer"` and the ↗ icon | `⬜` |
+| R17.3 | `<SiteLink to>` in `page.tsx` behaves exactly like R17.1 and R17.2 | Vitest covers `SiteLink` with an internal and an external `to` | `⬜` |
+| R17.4 | A site link to a thought, project or section that doesn't exist fails the check | A Markdown link to `/thoughts/nope` fails `npm run build`; a `<SiteLink to="/projects/nope">` fails `npm run check` | `⬜` |
+
+### R18: Project link previews `⬜`
+
+| ID | Requirement | Acceptance criterion | Status |
+|----|-------------|----------------------|--------|
+| R18.1 | After `vite build`, a script writes `dist/projects/<slug>/index.html` per project with its own title, description, canonical, `og:url` and `og:image` (D63) | The built file for each project holds its own tags; LinkedIn Post Inspector shows the project's card for its URL | `⬜` |
+| R18.2 | The project's OG image is `images/og.png` when present (must be 1200×630), otherwise generated at build from an SVG template (project title, summary, name, URL, on sand in Newsreader) (D64) | A project with `og.png` uses it; a wrong-size `og.png` fails the build; a project without one gets a generated 1200×630 PNG | `⬜` |
+| R18.3 | The CloudFront Function rewrites `/projects/<slug>` to `/projects/<slug>/index.html`; other paths behave as before; the deploy guide says to re-paste it | Its Vitest test covers the project rewrite and the existing cases; `curl` on a production project URL returns that project's tags | `⬜` |
 
 ## Stretch
 
@@ -152,13 +195,14 @@ _Last updated: 2026-12-09_
 - **S5: RSS feed for thoughts**: _Why stretch:_ few readers would subscribe at launch.
 - **S6: Visit analytics**: cookieless visit counts on AWS (for example CloudFront's built-in reports or standard logs). _Why stretch:_ nice to know, not needed to launch.
 - **S7: Interaction sounds**: soft click and tap sounds on links and buttons. _Why stretch:_ Budhil wants it later, after the visual refinement.
-- **S8: Dark theme tokens**: One `[data-theme='dark']` token block (R4.2) recolours the whole page with no component edits; its values come from a prototype round (O3). _Why stretch:_ dark mode was put off from phase 02.
-- **S9: Light by default**: The site loads in the light theme whatever the OS colour-scheme setting. _Why stretch:_ dark mode was put off from phase 02.
-- **S10: Theme toggle**: A keyboard-operable header toggle switches light and dark and exposes its state with `aria-pressed`. _Why stretch:_ dark mode was put off from phase 02.
-- **S11: Remembered theme**: The visitor's theme choice is remembered and applied before first paint, with no flash. _Why stretch:_ dark mode was put off from phase 02.
-- **S12: Dark-theme contrast**: Every dark-theme text token passes WCAG AA (4.5:1) on every dark background tone. _Why stretch:_ dark mode was put off from phase 02.
+- **S8: Dark theme tokens**: _Retired 2026-12-17: moved to R10.5._
+- **S9: Light by default**: _Retired 2026-12-17: moved to R10.6._
+- **S10: Theme toggle**: _Retired 2026-12-17: moved to R10.7._
+- **S11: Remembered theme**: _Retired 2026-12-17: moved to R10.8._
+- **S12: Dark-theme contrast**: _Retired 2026-12-17: moved to N2.6._
 - **S13: Click animation toggle**: The visitor can switch between click-anywhere animations (ring, sparkle, confetti, splash, stars, off). _Why stretch:_ Budhil added it after the O5 round; the site ships with ring (D19).
 - **S14: Hidden achievements and easter eggs**: Hidden achievements and easter eggs a visitor can discover on the site. _Why stretch:_ Budhil added it after the O5 round as a later extra; not needed to launch.
+- **S15: Comments on thoughts and projects**: visitors can comment on a thought or project page. _Why stretch:_ needs a backend and moderation; not for this phase.
 
 ## Ideas to consider / tasks for me to do
 
@@ -173,7 +217,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 - **X1: Browser tests (Playwright/axe)**: Vitest only (D5); accessibility and visuals are checked by hand with Lighthouse.
 - **X2: Headless CMS**: content lives in the repo (D4).
 - **X3: Overview/splash page and project archive route**: the site is one main page plus thought pages (D3).
-- **X4: Project images or cards**: the visual identity is plain text on the band; glass is reserved for the header pill and the Contact me button.
+- **X4: Project images or cards**: _Retired 2026-12-17: replaced by R15 and R16 (project pages and previews)._
 - **X5: Contact form**: contact is links only, so there is no backend or spam handling.
 - **X6: Multiple languages**: English only; the audience reads English.
 - **X7: Email at the domain**: Budhil already has a professional email.
@@ -185,10 +229,12 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 - **X13: Per-thought link previews**: prerendering thought pages with their own tags conflicts with keeping them out of search (D39, D43).
 - **X14: Release notes automation**: releases are rare; notes are written by hand.
 - **X15: Infrastructure as code**: AWS resources are made by hand from the deploy guide (D32).
+- **X16: Image lightbox or zoom**: project images show inline at page width; a lightbox adds weight for little gain.
+- **X17: Search on thoughts and projects**: too little content to need it.
 
 ## Non-functional
 
-### N1: Performance `✅`
+### N1: Performance `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -197,8 +243,11 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N1.3 | Blob loop doesn't jank scrolling | No long task over 50ms from the loop in a 10s scroll trace (Chrome Performance panel) | `✅` |
 | N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `✅` |
 | N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `✅` |
+| N1.6 | Opening a thought or project feels as quick as a typical mobile site: page code is prefetched and the transition is shortened | On a phone (or Chrome mid-tier mobile throttling), the thought's heading is on screen within 300ms of the tap | `⬜` |
+| N1.7 | Project images stay light: each ≤ 300 KB, with width and height set and `loading="lazy"` below the fold | A check fails on any image over 300 KB; Lighthouse shows no CLS from project images | `⬜` |
+| N1.8 | Project pages load fast on phones, and project code stays out of the main bundle | Lighthouse mobile Performance ≥ 95 on a production project page; N1.2 still passes | `⬜` |
 
-### N2: Accessibility `✅`
+### N2: Accessibility `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -207,6 +256,9 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N2.3 | Fully usable by keyboard | Tab reaches the skip link, every nav link, the mobile menu and every content link, with visible focus | `✅` |
 | N2.4 | _Retired 2026-12-07: moved to S12._ | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
 | N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `✅` |
+| N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `⬜` |
+| N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `⬜` |
+| N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `⬜` |
 
 ### N3: Compatibility `✅`
 
@@ -216,21 +268,22 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N3.2 | No horizontal scroll from 360px up | At 360px `document.documentElement.scrollWidth` equals the viewport width | `✅` |
 | N3.3 | Glass header falls back to blur where SVG refraction isn't supported | In Safari and Firefox the pill renders blurred and readable | `✅` |
 
-### N4: SEO and crawlers `✅`
+### N4: SEO and crawlers `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the OG card for the main URL; a thought page's tab shows its title | `✅` |
+| N4.1 | `index.html` carries a title, meta description, canonical URL and Open Graph tags with a 1200×630 OG card showing the name, the tagline ("Engineering Meaningful Digital Experiences"), the professional summary (`currentFocus`, about two lines), a drawn "Contact me" glass button and the URL; `og:description` is the same summary; thought pages set their own title in JavaScript | Lighthouse SEO ≥ 95 on the main page; LinkedIn Post Inspector shows the new card for the main URL; a thought page's tab shows its title | `⬜` |
 | N4.2 | The site has a favicon | `curl -I` on the favicon on production returns 200; the browser tab shows the BT icon | `✅` |
 | N4.3 | robots.txt lets search engines crawl and tells known AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot and similar) to stay out | Production `/robots.txt` has `Disallow: /` for each listed AI crawler and none for Googlebot or Bingbot | `✅` |
 | N4.4 | Thought pages are kept out of search results by a robots `noindex` meta tag the thought page adds | On production, an open `/thoughts/<slug>` has `<meta name="robots" content="noindex">` in its head (devtools, or Search Console URL inspection); the main page has none | `✅` |
 
-### N5: Maintainability `✅`
+### N5: Maintainability `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `✅` |
 | N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `✅` |
+| N5.3 | README explains adding a project: the folder, `project.ts`, `page.md` or `page.tsx`, images, the optional `og.png`, and site links | Following it adds a project that renders, appears on the main page when featured, and passes `npm run check` | `⬜` |
 
 ### N6: Cost `✅`
 
@@ -252,14 +305,14 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 
 - **D1:** Fresh repo that ports `../portfolio`'s architecture (layers, section registry, content loaders, ESLint boundaries) and content, with the A8 UI built on top.
 - **D2:** Stack is React 19 + Vite + TypeScript + Tailwind v4, built as a static SPA.
-- **D3:** Pages are one main page, `/thoughts/:slug` and a 404.
+- **D3:** _Retired 2026-12-17: replaced by D54._
 - **D4:** Content lives in the repo as TS files and Markdown/txt thoughts, validated with zod.
 - **D5:** Tests are Vitest only; no browser tests.
 - **D6:** All visual values are design tokens (CSS custom properties mapped into Tailwind `@theme`); a dark theme would be one more token block (S8).
 - **D7:** Hosted on AWS: a private S3 bucket behind CloudFront (origin access control), TLS from ACM, domain and DNS in Route 53; canonical URL https://www.budhilthijm.com.
 - **D8:** The main page shows only featured projects, in content order.
 - **D9:** Under reduced motion the blobs freeze completely.
-- **D10:** Below 768px the header pill collapses to BT plus a menu button opening a glass sheet.
+- **D10:** _Retired 2026-12-17: replaced by D53._
 - **D11:** GitHub Actions runs `npm run check` on every PR; a `main` branch ruleset requires the `check` job with no bypass, so every change, phase branches included, reaches `main` through a PR; a deploy job on a published GitHub Release builds and publishes to S3 + CloudFront (D34).
 - **D12:** Phase 01 tests run at pure-function seams, plus a few component render smoke tests (app, routes, rail, hero, site header); the rest of rendered behaviour is checked by a manual end-to-end pass after the build.
 - **D13:** Section entries hold their component directly (eager on the main page); only thought pages are lazy-loaded.
@@ -292,17 +345,31 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D40:** CloudFront's managed SecurityHeadersPolicy is attached to the default cache behaviour, the only one.
 - **D41:** A failed deploy is reported only by GitHub's failed-workflow email; no uptime monitoring.
 - **D42:** The bucket lives in `us-east-1` (where CloudFront's ACM certificate must be); the role ARN, bucket name and distribution ID are GitHub repo secrets, not variables; the deploy job runs `npm run build` only, since `main` already passed `check`.
-- **D43:** One static 1200×630 OG card in `public/` and site-wide OG and canonical tags in `index.html`; thought pages set `document.title` in JavaScript; no prerendering.
+- **D43:** _Retired 2026-12-17: replaced by D63._
 - **D44:** The CloudFront Function's source is one committed JS file written for the CloudFront Functions runtime, with a Vitest test of its handler; the deploy guide says to paste it into the console.
 - **D45:** The deploy job uploads hashed `/assets` and `/fonts` first, then `index.html` and the other root files, and deletes stale files last.
-- **D46:** All Open Graph and canonical tags live in `index.html`; the site URL is written there directly, and `og:title`/`og:description` reuse the profile placeholders.
+- **D46:** _Retired 2026-12-17: replaced by D63._
 - **D47:** A thought page's tab title is `<thought title> · <profile name>`; leaving it restores the profile title.
 - **D48:** The favicon is `favicon.svg` (BT monogram on sand) plus a 180×180 `apple-touch-icon.png`.
 - **D49:** The OG card is made from a committed SVG source (name and tagline in Newsreader on sand), converted once to PNG with an npx tool; no new dependency.
 - **D50:** Deploys run from a separate `deploy.yml` with inline steps: `aws-actions/configure-aws-credentials` for OIDC and the runner's AWS CLI.
 - **D51:** Phase 03 tasks land `🔵` while Budhil troubleshoots the deployment by hand; the automated tests and the verification pass (release, curl checklist, Lighthouse) are one final task run after the site is live, started only after Budhil confirms.
 - **D52:** Only one deploy runs at a time (a second release waits); root files other than `index.html` (robots.txt, favicons, OG card) are uploaded with `no-cache`.
+- **D53:** Below 640px the header pill collapses to BT, the theme switch and a menu icon opening a glass sheet.
+- **D54:** Pages are one main page, `/thoughts/:slug`, `/projects/:slug` and a 404.
+- **D55:** Each project is a folder `src/content/projects/<slug>/` with a typed `project.ts` for its metadata, exactly one of `page.md` or `page.tsx`, and `images/`; the central `projects.ts` goes away.
+- **D56:** `page.tsx` is built from shared blocks (`ProjectPage`, `Step`, `Figure`, `SiteLink`), is lazy-loaded and receives the parsed project.
+- **D57:** Site links are plain Markdown links in thoughts and `page.md` and `<SiteLink to>` in TSX: site paths stay in the tab with the transition, full URLs open a new tab with ↗, and a link to a missing page fails the check.
+- **D58:** Project pages are indexable (no `noindex`); only thought pages stay out of search (D39).
+- **D59:** The project preview shows on hover and focus for pointer devices from 640px up, and as a small inline thumbnail below 640px or on touch-only devices.
+- **D60:** One prototype round in `../prototypes` picks the dark palette (O3), the font and the larger text sizes (O6), and whether the glass sheet gets a more solid fill (O7), before the rows they block are built.
+- **D61:** The Contact email is a copy button with a copy icon, never a `mailto:` link.
+- **D62:** Arrows and icons are inline SVGs, never text glyphs.
+- **D63:** The main page and thought pages keep the site-wide OG card and tags in `index.html`; a post-build script writes `/projects/<slug>/index.html` per project with its own title, description, canonical and OG tags, served through the CloudFront Function rewrite; no full prerendering.
+- **D64:** A project's OG image is its `images/og.png` when present, otherwise generated at build from an SVG template with `@resvg/resvg-js` (a dev dependency).
 
 ## Open Questions
 
-- **O3:** Dark-theme palette: deferred with dark mode (S8–S12). Prototype rounds 5–7 in `../prototypes` got as far as G2 (campfire under twilight), with fireflies (H5) as an option; no pick was made. No longer blocks phase 02.
+- **O3:** Dark-theme palette: picked in the D60 prototype round (G2 campfire under twilight is the leading candidate, fireflies H5 an option): blocks R10.5 and N2.6.
+- **O6:** Font and text sizes (about two steps larger): picked in the D60 prototype round, Budhil decides: blocks R11.3.
+- **O7:** Glass sheet fill: does the mobile menu's glass sheet need a more solid fill to stay readable over the blobs? Picked in the D60 prototype round, Budhil decides: blocks the menu-visibility fix (a new R5 row if yes).
