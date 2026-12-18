@@ -141,7 +141,7 @@ _Last updated: 2026-12-17_
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
 | R13.6 | Opening a thought or a project reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home, fast enough to meet N1.6 | Opening and leaving a thought and a project shows both transitions | `⬜` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
-| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `⬜` |
+| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `🟡` |
 
 ### R14: Deploy guide `✅`
 
