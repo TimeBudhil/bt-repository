@@ -7,6 +7,7 @@ import { useActiveSection } from '@/features/header/hooks/use-active-section'
 import { useHeaderVisibility } from '@/features/header/hooks/use-header-visibility'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
 import { navDotPlacement } from '@/features/header/lib/nav-dot'
+import { ThemeSwitch } from '@/components/theme-switch'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }
@@ -131,6 +132,7 @@ export function SiteHeader({
         >
           Menu
         </button>
+        <ThemeSwitch />
       </Glass>
       <dialog
         ref={dialogRef}
