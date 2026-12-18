@@ -47,9 +47,7 @@ describe('ContactItems', () => {
     expect(button).not.toContain('href')
     expect(button).toContain('type="button"')
     expect(button).toMatch(/aria-label="Copy email address[^"]*"/)
-    expect(button).toMatch(
-      /<span[^>]*aria-live="polite"[^>]*>jane@example.com</,
-    )
+    expect(button).toMatch(/<span[^>]*aria-live="polite"[^>]*sr-only/)
     expect(html.match(/<a /g)).toHaveLength(1)
   })
 })
