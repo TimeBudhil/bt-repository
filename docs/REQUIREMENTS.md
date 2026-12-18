@@ -62,7 +62,7 @@ _Last updated: 2026-12-17_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `✅` |
-| R6.2 | Projects: featured projects only, in content order; title links to its project page `/projects/:slug`; repo and demo, when present, are small ↗ links in the row; period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a title's href is `/projects/<slug>`; a project without links shows no ↗ link | `⬜` |
+| R6.2 | Projects: featured projects only, in content order; title links to its project page `/projects/:slug`; repo and demo, when present, are small ↗ links in the row; period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a title's href is `/projects/<slug>`; a project without links shows no ↗ link | `🟡` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
@@ -157,10 +157,10 @@ _Last updated: 2026-12-17_
 |----|-------------|----------------------|--------|
 | R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `✅` |
 | R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `✅` |
-| R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `⬜` |
-| R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `⬜` |
+| R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `🟡` |
+| R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `🟡` |
 | R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `⬜` |
-| R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `⬜` |
+| R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `🟡` |
 
 ### R16: Project previews `⬜`
 
