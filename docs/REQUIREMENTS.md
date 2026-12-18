@@ -54,7 +54,7 @@ _Last updated: 2026-12-17_
 | R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `✅` |
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
-| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in a glass sheet (D53) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `⬜` |
+| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in a frosted sheet (D53, D67) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `⬜` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `✅` |
 
 ### R6: Sections `🟡`
@@ -108,7 +108,7 @@ _Last updated: 2026-12-17_
 | R10.2 | _Retired 2026-12-07: moved to S9._ | With the OS set to dark, a first visit renders light | `⬜` |
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
-| R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values come from the prototype round (O3) | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `⬜` |
+| R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `⬜` |
 | R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `⬜` |
 | R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `⬜` |
 | R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `⬜` |
@@ -119,15 +119,15 @@ _Last updated: 2026-12-17_
 |----|-------------|----------------------|--------|
 | R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `✅` |
 | R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
-| R11.3 | Text sizes go up about two steps across the type scale for readability, and the font is re-picked; exact sizes and font come from the prototype round (O6) | Body text computes to the picked size at 375px and 1280px; N1.1 and N3.2 still pass | `⬜` |
+| R11.3 | Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass | `⬜` |
 
 ### R12: Band and glass `🟡`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `✅` |
-| R12.2 | The header pill and the Contact me button use the liquid glass of VISUAL-IDENTITY § Liquid glass: refraction only in the edge bezel in Chromium, blur only elsewhere, with the thin white rim highlight in every browser; when the window resizes, the pill eases to its new size and its glass follows (instant under reduced motion) | In Chrome the edge bends, the centre doesn't and the white rim shows; in Safari and Firefox it renders blurred and readable with the rim; resizing the window animates the pill's size with no stretched or misaligned glass | `✅` |
-| R12.3 | A "Contact me" liquid-glass button (no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `⬜` |
+| R12.2 | The header pill and the Contact me button use the frosted fill of D67 (`--bg-top` at 85% over a 28px backdrop blur, 1px `--rule` border, no refraction or rim); when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render frosted and readable over the blobs with no edge bending; resizing the window animates the pill's size with no stretched or misaligned fill | `✅` |
+| R12.3 | A "Contact me" frosted button (D67, no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `⬜` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
 ### R13: Micro-animations `🟡`
@@ -367,9 +367,17 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D62:** Arrows and icons are inline SVGs, never text glyphs.
 - **D63:** The main page and thought pages keep the site-wide OG card and tags in `index.html`; a post-build script writes `/projects/<slug>/index.html` per project with its own title, description, canonical and OG tags, served through the CloudFront Function rewrite; no full prerendering.
 - **D64:** A project's OG image is its `images/og.png` when present, otherwise generated at build from an SVG template with `@resvg/resvg-js` (a dev dependency).
+- **D65:** The dark theme is palette P1a "dusk": the G2 twilight page (`--bg-top` #121a33, `--bg-mid` #1f2147, `--bg-bottom` #3b2547), the shipped updraft blobs recoloured rose #ff7aa8, peach #ffb89a, violet #a78bfa and #5b2a8a at opacity 0.42 with a screen blend, accent #f7c9b0, decor #e07aa0, spill #c0518f, glass tint #4a3a7a; the full token block is in the prototype's `src/prototype/styles/palettes.css` (P1a plus the shared dark block). No backdrop component.
+- **D66:** Newsreader stays; text sizes go up one step (×1.067): name 4.25rem, tagline 1.3125rem, title and body 1.1875rem, project title 1.3125rem, row 1.0625rem, meta and label 0.9375rem, contact-me 1rem; the rail's section labels go 4 steps over the label size (1.1875rem).
+- **D67:** The mobile menu sheet, the header pill and the Contact me button use a frosted fill instead of the refracting liquid glass: `--bg-top` at 85% over a 28px backdrop blur (saturate 1.2), a 1px `--rule` border, no refraction or rim layers; the sheet keeps its 28px radius, the pill and button stay pill-shaped.
+- **D68:** Phase 04 tests run at pure-function and loader seams, the repo-level `tests/` scans and content/build-output checks, and render smoke tests (theme switch, copy button, SiteLink, menu icon, a Markdown and a TSX project page); looks, motion, Lighthouse, LinkedIn Post Inspector and curl are Budhil's manual pass.
+- **D69:** The shared glass component (D25) gains a frosted mode (D67) used by the header pill, the Contact me button and the glass sheet; the liquid-glass code stays, unused.
+- **D70:** The theme choice is stored in `localStorage` under `theme`; an inline script in `index.html` sets `data-theme` before first paint, and blocked storage falls back to light.
+- **D71:** Once the main page settles, the thought page chunk and each featured project's page chunk are prefetched in idle time; the circle reveal and the spill shorten to about 300ms.
+- **D72:** A `SiteLink`'s `to` must be a string literal; a Vitest scan checks every one in `page.tsx` files against the thought slugs, project slugs and section ids.
+- **D73:** A Vite plugin reads each project image's width and height at build with `image-size` (a dev dependency), passes them to `Figure` and Markdown images, and fails on an image over 300 KB.
+- **D74:** Newsreader's Latin TTF is committed for build-time use; one resvg script renders the project OG cards and regenerates the main OG card from its SVG source, replacing D49's one-off conversion.
 
 ## Open Questions
 
-- **O3:** Dark-theme palette: picked in the D60 prototype round (G2 campfire under twilight is the leading candidate, fireflies H5 an option): blocks R10.5 and N2.6.
-- **O6:** Font and text sizes (about two steps larger): picked in the D60 prototype round, Budhil decides: blocks R11.3.
-- **O7:** Glass sheet fill: does the mobile menu's glass sheet need a more solid fill to stay readable over the blobs? Picked in the D60 prototype round, Budhil decides: blocks the menu-visibility fix (a new R5 row if yes).
+_None._

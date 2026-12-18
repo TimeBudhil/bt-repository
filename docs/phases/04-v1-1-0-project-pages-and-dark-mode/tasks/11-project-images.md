@@ -1,0 +1,15 @@
+# 11: Project images
+
+**What to build:** Add a Vite plugin using image-size (D73) that reads each project image's width and height and fails the build on a missing image file, a missing alt text or a file over 300 KB, naming the file. Figure and Markdown images render with those sizes and lazy loading below the fold.
+
+**Blocked by:** 10
+
+**Covers:** R15.5, N1.7
+
+**Status:** `⬜` ready
+
+- [ ] R15.5's criterion holds: fixtures with a missing image and a missing alt each fail naming the file
+- [ ] N1.7's criterion holds: a fixture image over 300 KB fails the check
+- [ ] Render test: Figure and Markdown images carry width, height and `loading="lazy"`
+- [ ] Lighthouse shows no CLS from project images (manual)
+- [ ] npm run check passes

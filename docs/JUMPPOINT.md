@@ -6,15 +6,13 @@ _Last updated: 2026-12-17_
 
 ## Next
 
-- **All planned phases are `✅`** (01 Local deployment, 02 Refinement, 03 Domain and AWS launch; `v1.0.0` live at https://www.budhilthijm.com). The grill for the next phase is written into [REQUIREMENTS.md](REQUIREMENTS.md) (R15–R17 and new rows under R5, R6, R8, R10–R13), not yet committed and not yet in [PLAN.md](PLAN.md).
-- **Next action:** prototyping. Run `/budhilthijm-skills:prototype` for the D60 round in `../prototypes`: the dark palette (O3), the font and text sizes about two steps larger (O6) and the glass sheet fill (O7). Record each pick as a D-id and close O3, O6 and O7.
-- **After that:** `to-plan` adds the new phase to PLAN (it ends with release `v1.1.0`); nothing runs in parallel.
+- **Phase 04: v1.1.0: Project pages and dark mode:** `⬜`, blocked by nothing (03 is `✅`; v1.0.0 is live at https://www.budhilthijm.com). Closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18, and checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3. Ends with release `v1.1.0`. See [PLAN.md § 04](PLAN.md#04-v110-project-pages-and-dark-mode).
+- **Next action:** `/budhilthijm-skills:implement-phase 04`. Frontier (no blockers): tasks 01, 02, 03, 05, 06, 07, 08, 09 of 18, all `⬜`. Before task 03 is built, reset R12.2 from `✅` to `⬜` with update-status (it is tagged `✅` from phase 02 but now describes the frosted fill). Context: [phases/04-v1-1-0-project-pages-and-dark-mode/phase.md](phases/04-v1-1-0-project-pages-and-dark-mode/phase.md).
+- **After that:** nothing is planned after 04; it is the only open phase, so no parallel work. S15 (comments) would get a new phase after 04 if promoted with `/amend`. The phase 04 REQUIREMENTS, PLAN, HISTORY, VISUAL-IDENTITY and GLOSSARY edits and its phase folder are not committed yet.
 
 ## Open questions
 
-- [O3](REQUIREMENTS.md#open-questions): dark-theme palette; blocks R10.5 and N2.6.
-- [O6](REQUIREMENTS.md#open-questions): font and text sizes; blocks R11.3.
-- [O7](REQUIREMENTS.md#open-questions): glass sheet fill; blocks the menu-visibility fix.
+None blocking. (O3, O6 and O7 were closed by D65-D67 in the D60 prototype round.)
 
 ## Read rules
 
@@ -49,4 +47,4 @@ Bump `_Last updated_` in each doc you change.
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
 | [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. No phase folders now (03 archived) |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 04 only: phase doc and 18 tasks, all `⬜` ready |

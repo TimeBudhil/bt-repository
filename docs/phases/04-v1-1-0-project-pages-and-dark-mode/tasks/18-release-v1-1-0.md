@@ -1,0 +1,17 @@
+# 18: v1.1.0 release and verification
+
+**What to build:** Close the phase: confirm project code stays out of the main bundle, run Budhil's manual pass, and publish release v1.1.0 (D34), which deploys production.
+
+**Blocked by:** 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17
+
+**Covers:** N1.8, N2.7
+
+**Status:** `⬜` ready
+
+- [ ] Build-output test: project code is in separate chunks outside the main bundle, and N1.2 still passes (N1.8)
+- [ ] Lighthouse mobile Performance is at least 95 on a production project page (manual)
+- [ ] N2.7's criterion holds: Lighthouse Accessibility is 100 on the main page and a project page, in light and dark (manual)
+- [ ] LinkedIn Post Inspector and `curl` on a project URL show that project's tags (manual)
+- [ ] Phase acceptance holds: v1.1.0 is live at www.budhilthijm.com, a project page and its preview work, the theme switch flips to the P1a dark theme with no flash, the pill, Contact me button and menu sheet are frosted (manual)
+- [ ] Release `v1.1.0` is published
+- [ ] npm run check passes

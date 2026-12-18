@@ -13,7 +13,7 @@ _Last updated: 2026-12-17_
 | Blob | One of ten blurred colour shapes rising behind the page (D20) | orb, bubble |
 | Circle reveal | Opening a thought: the page appears in a circle growing from the upper left | |
 | Click ring | Thin ring that expands and fades wherever the visitor clicks | click burst |
-| Contact me button | Liquid-glass button under the status line that scrolls to Contact; no arrow | CTA |
+| Contact me button | Frosted button under the status line that scrolls to Contact; no arrow | CTA |
 | Content loader | A feature's `lib/load-<content>.ts`, exporting pure `parseX(raw)` and cached `getX()` | data fetcher |
 | Copy button | The Contact email item: copies the address and shows "Copied"; never a mailto link (D61) | email link |
 | Dark theme | The dark palette, one `[data-theme='dark']` token block (R10.5); light stays the default | dark mode, Dusk theme |
@@ -24,12 +24,13 @@ _Last updated: 2026-12-17_
 | Feature | One folder in `src/features/<name>/` owning a section's components, loader and types | module |
 | Featured project | A project with `featured: true`; only these show on the main page | |
 | Free plan | CloudFront's flat-rate $0/month pricing plan, with no overage charges (D38) | free tier |
-| Glass header pill | The sticky, centred liquid-glass nav bar | navbar, header bar |
-| Glass sheet | The glass panel the menu icon opens below 640px | drawer |
+| Frosted fill | `--bg-top` at 85% over a 28px backdrop blur with a 1px rule border and no refraction; the surface of the header pill, Contact me button and glass sheet (D67) | frosted glass, liquid glass |
+| Glass header pill | The sticky, centred nav bar, in the frosted fill (D67) | navbar, header bar |
+| Glass sheet | The frosted panel the menu icon opens below 640px (D67) | drawer |
 | Grain overlay | The SVG noise layer above the blobs | |
 | Hero | Top block: name, tagline and status line | |
 | Kind words | The section listing endorsements | testimonials |
-| Liquid glass | The edge-refracting glass of VISUAL-IDENTITY; only on the header pill and Contact me button | frosted glass |
+| Liquid glass | The edge-refracting glass the header pill and Contact me button shipped with in v1.0.0; replaced by the frosted fill (D67) | |
 | Main page | The single scroll page at `/` holding every section | explore, home |
 | Menu icon | Hamburger in the header pill below 640px that opens the glass sheet; ✕ while open | menu button |
 | Nav dot | Small dot under the active nav item that slides between items | indicator |
