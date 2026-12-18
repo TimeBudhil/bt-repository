@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
     <title>%PROFILE_TITLE%</title>
     <meta name="description" content="%PROFILE_DESCRIPTION%" />
     <link rel="canonical" href="https://www.budhilthijm.com/" />

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   BLOB_COUNT,
   MAX_MULTIPLIER,
+  FADE_SECONDS,
+  RISE_SPEED,
   blobLayout,
+  blobOpacity,
   frozenTransform,
   speedStep,
   updraftPosition,
@@ -69,6 +72,48 @@ describe('updraftPosition', () => {
   it('spreads the blobs across the width, not in a column', () => {
     const xs = Array.from({ length: BLOB_COUNT }, (_, i) => blobLayout(i).cx)
     expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(60)
+  })
+})
+
+describe('blobOpacity (R8.5)', () => {
+  const lapStart = (i: number) => {
+    const { period, offset } = blobLayout(i)
+    return (1 - offset) * period
+  }
+  const fadeClock = FADE_SECONDS * RISE_SPEED // clock seconds in 1.5s at 1x
+
+  it('is 0 at entry and full after 1.5s', () => {
+    for (let i = 0; i < BLOB_COUNT; i++) {
+      expect(blobOpacity(i, lapStart(i))).toBeCloseTo(0, 5)
+      expect(blobOpacity(i, lapStart(i) + fadeClock)).toBeCloseTo(1, 5)
+      expect(blobOpacity(i, lapStart(i) + fadeClock * 3)).toBe(1)
+    }
+  })
+
+  it('ramps up in between, never decreasing', () => {
+    let prev = -1
+    for (let s = 0; s <= 10; s++) {
+      const o = blobOpacity(2, lapStart(2) + (fadeClock * s) / 10)
+      expect(o).toBeGreaterThanOrEqual(prev)
+      prev = o
+    }
+    const mid = blobOpacity(2, lapStart(2) + fadeClock / 2)
+    expect(mid).toBeGreaterThan(0.1)
+    expect(mid).toBeLessThan(0.9)
+  })
+
+  it('restarts at 0 on re-entry from below, on every lap', () => {
+    const { period } = blobLayout(3)
+    for (const lap of [1, 2, 5]) {
+      const entry = lapStart(3) + lap * period
+      expect(blobOpacity(3, entry - 0.01)).toBe(1)
+      expect(blobOpacity(3, entry + 0.001)).toBeLessThan(0.01)
+      expect(blobOpacity(3, entry + fadeClock)).toBeCloseTo(1, 5)
+    }
+  })
+
+  it('also fades in from 0 at the entry when the clock runs backwards', () => {
+    expect(blobOpacity(4, lapStart(4) - 0.001)).toBe(1)
   })
 })
 

@@ -41,9 +41,31 @@ describe('Newsreader typography', () => {
     expect(tokens).toContain('font-family: var(--font-body)')
   })
 
-  it('sets the name 1.1x larger, with display weight 500 and -0.015em tracking', () => {
-    expect(tokens).toMatch(/--text-name:\s*4\.125rem;/)
-    expect(tokens).toMatch(/--text-project-title:\s*1\.2375rem;/)
+  it('computes body text and section labels to 1.1875rem, with D66 sizes elsewhere (R11.3)', () => {
+    const size = (n: string) =>
+      tokens.match(new RegExp(`--text-${n}:\\s*([\\d.]+)rem;`))?.[1]
+    expect(size('body')).toBe('1.1875')
+    expect(size('title')).toBe('1.1875')
+    expect(size('section-label')).toBe('1.1875')
+    expect(size('name')).toBe('4.25')
+    expect(size('tagline')).toBe('1.3125')
+    expect(size('project-title')).toBe('1.3125')
+    expect(size('row')).toBe('1.0625')
+    expect(size('meta')).toBe('0.9375')
+    expect(size('label')).toBe('0.9375')
+    expect(size('contact-me')).toBe('1')
+  })
+
+  it('puts the section label four 0.0625rem steps over the label size', () => {
+    const rem = (n: string) =>
+      Number(tokens.match(new RegExp(`--text-${n}:\\s*([\\d.]+)rem;`))?.[1])
+    expect(rem('section-label') - rem('label')).toBeCloseTo(4 * 0.0625)
+    expect(read('src/components/rail.tsx')).toMatch(/text-section-label/)
+  })
+
+  it('sets the name and project titles at their D66 size, with display weight 500 and -0.015em tracking', () => {
+    expect(tokens).toMatch(/--text-name:\s*4\.25rem;/)
+    expect(tokens).toMatch(/--text-project-title:\s*1\.3125rem;/)
     expect(tokens).toMatch(/--font-weight-display:\s*500;/)
     expect(tokens).toMatch(/--tracking-display:\s*-0\.015em;/)
     expect(read('src/features/hero/components/hero.tsx')).toMatch(

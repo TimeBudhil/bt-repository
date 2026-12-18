@@ -6,10 +6,12 @@
 
 **Covers:** R11.3
 
-**Status:** `⬜` ready
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
-- [ ] Token test: body text and section labels compute to 1.1875rem (R11.3)
-- [ ] The section label token sits four steps over the label size (token test)
-- [ ] Newsreader and its preload are unchanged (existing font and preload tests pass)
+- [x] Token test: body text and section labels compute to 1.1875rem (R11.3)
+- [x] The section label token sits four steps over the label size (token test)
+- [x] Newsreader and its preload are unchanged (existing font and preload tests pass)
 - [ ] No horizontal overflow at 375px and 1280px, and N1.1 and N3.2 still pass (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ the 375px and 1280px no-overflow check (with N1.1 and N3.2) is a manual check by Budhil.
