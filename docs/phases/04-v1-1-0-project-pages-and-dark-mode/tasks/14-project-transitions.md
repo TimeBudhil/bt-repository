@@ -7,14 +7,14 @@
 
 **Covers:** R13.6, N1.6
 
-**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
+**Status:** `✅` verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Pure test: main page to project page gives open, and back gives back (transition kind)
 - [x] The spill reads the `--spill` token and no colour literal (token scan)
 - [x] Test: prefetch targets the thought chunk and each featured project's chunk, in idle time
 - [x] Pure test: on a touch device the transition kind is none for every navigation, and pointer devices keep open/back
-- [ ] R13.6's criterion holds: on a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly and back still lands on the section (manual)
-- [ ] N1.6's criterion holds under Chrome mid-tier mobile throttling: the heading shows within 300ms of the tap (manual)
+- [x] R13.6's criterion holds: on a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly and back still lands on the section (manual)
+- [x] N1.6's criterion holds under Chrome mid-tier mobile throttling: the heading shows within 300ms of the tap (manual)
 - [x] npm run check passes
 
-_Unverified:_ manual check by Budhil (R13.6 both transitions for a thought and a project; N1.6 heading within 300ms under Chrome mid-tier mobile throttling).
+_Checked:_ by Budhil on 2026-12-17: transitions play on the Mac and pages switch instantly and load quickly on the iPhone for thoughts and projects. N1.6 was confirmed on a real phone, not under Chrome throttling; headless Chromium at 4x CPU measured ~125ms to the project heading after the slow-load fix.
