@@ -113,13 +113,13 @@ _Last updated: 2026-12-17_
 | R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `🟡` |
 | R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `🟡` |
 
-### R11: Typography `🟡`
+### R11: Typography `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R11.1 | Newsreader, self-hosted (variable `opsz` and `wght`, roman and italic, Latin subset only), sets all text; fallback `Georgia, serif` | Build output holds the woff2 files; no request goes to a font CDN; body and name compute to Newsreader | `✅` |
 | R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
-| R11.3 | Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass | `🟡` |
+| R11.3 | Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass | `🔵` |
 
 ### R12: Band and glass `🟡`
 
