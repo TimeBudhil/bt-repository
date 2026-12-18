@@ -6,7 +6,7 @@
 
 **Covers:** R12.2, R12.3
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t03`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Render test: the header pill and Contact me button use the frosted mode (R12.2)
 - [x] Render test: the Contact me button holds no arrow (R12.3)
