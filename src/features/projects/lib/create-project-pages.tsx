@@ -85,8 +85,20 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
     const slug = folderOf(path)
     if (slug) pages.set(slug, lazy(load))
   }
-  return (slug: string, project: Project): ReactElement | undefined => {
+  const getPage = (
+    slug: string,
+    project: Project,
+  ): ReactElement | undefined => {
     const Page = pages.get(slug)
     return Page && <Page project={project} />
   }
+  // Fetches a page's chunk ahead of its first render (D71); the module cache
+  // makes the later lazy load instant.
+  getPage.preload = async (slug: string) => {
+    const mdPath = Object.keys(md).find((p) => folderOf(p) === slug)
+    const tsxPath = Object.keys(tsx).find((p) => folderOf(p) === slug)
+    if (mdPath) await md[mdPath]()
+    else if (tsxPath) await tsx[tsxPath]()
+  }
+  return getPage
 }
