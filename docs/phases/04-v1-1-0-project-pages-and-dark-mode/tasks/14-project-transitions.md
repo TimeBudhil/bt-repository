@@ -12,7 +12,7 @@
 - [x] Pure test: main page to project page gives open, and back gives back (transition kind)
 - [x] The spill reads the `--spill` token and no colour literal (token scan)
 - [x] Test: prefetch targets the thought chunk and each featured project's chunk, in idle time
-- [ ] Pure test: on a touch device the transition kind is none for every navigation, and pointer devices keep open/back
+- [x] Pure test: on a touch device the transition kind is none for every navigation, and pointer devices keep open/back
 - [ ] R13.6's criterion holds: on a desktop, opening and leaving a thought and a project shows both transitions; on a phone they switch instantly and back still lands on the section (manual)
 - [ ] N1.6's criterion holds under Chrome mid-tier mobile throttling: the heading shows within 300ms of the tap (manual)
 - [x] npm run check passes

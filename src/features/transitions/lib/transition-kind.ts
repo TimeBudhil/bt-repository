@@ -12,7 +12,12 @@ export function transitionKind(
   isTransitionPath: (pathname: string) => boolean,
   { touch = false }: { touch?: boolean } = {},
 ): TransitionKind | null {
-  if (touch || from === to || !isTransitionPath(from) || !isTransitionPath(to)) {
+  if (
+    touch ||
+    from === to ||
+    !isTransitionPath(from) ||
+    !isTransitionPath(to)
+  ) {
     return null
   }
   if (from === '/') return 'open'
