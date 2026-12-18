@@ -15,13 +15,6 @@ _Last updated: 2026-12-17_
 
 **Parallel:** none; 02 refines the finished site from 01, 03 launches only after refinement (Budhil, 2026-12-07), and 04 is one phase on top of the live site (Budhil, 2026-12-17).
 
-## 04: v1.1.0: Project pages and dark mode
-
-- **Closes:** R5.5 mobile menu icon and frosted sheet; R6.2 project rows link to project pages; R6.6 copy-email button; R8.5 blob fade-in; R10.5–R10.8 dark theme (P1a tokens, light by default, theme switch, remembered choice); R11.3 one-step larger text and labels; R12.2, R12.3 frosted pill and Contact me button; R13.6 circle transition for projects; R13.8 SVG arrows and icons; R15 project pages; R16 project previews; R17 site links; R18 project link previews (OG pages).
-- **Why here:** builds on the live v1.0.0 site from 03 and ends with release `v1.1.0`. R5.5, R6.2, R8.5, R11.3, R12.2, R12.3 and R13.6 rework rows built in 01 and 02, so they are re-planned here while those frozen phases keep their capabilities. The D60 prototype round settled its look (D65–D67).
-- **Done when:** `v1.1.0` is live at www.budhilthijm.com: a project page and its preview work, the theme switch flips to the P1a dark theme with no flash, the pill, Contact me button and menu sheet are frosted, and Lighthouse Accessibility is 100 on the main page and a project page in both themes.
-- **Phase doc:** [phases/04-v1-1-0-project-pages-and-dark-mode/phase.md](phases/04-v1-1-0-project-pages-and-dark-mode/phase.md) · [18 tasks](phases/04-v1-1-0-project-pages-and-dark-mode/tasks/)
-
 ## Not planned
 
 - **S4** background warm-up, **S7** interaction sounds: wait until refinement (02) is done; either joins a new phase when promoted with `/amend`.
