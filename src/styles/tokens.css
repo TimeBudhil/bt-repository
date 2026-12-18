@@ -15,6 +15,7 @@
   --blob-opacity: 0.6;
   --blob-hue: -5deg;
   --blob-saturate: 1.5;
+  --blob-blend: normal;
   --spill: #f07533;
   --grain-opacity: 0.12;
 
@@ -115,12 +116,47 @@
   --duration-ring: 560ms;
   --ring-size: 64px;
   --ring-border: 2px;
+  --border-glass: 1px;
   --ring-from-scale: 0.15;
   --ring-from-opacity: 0.9;
   --ring-colour: var(--accent-decor);
   --z-click-ring: 9997;
   --z-overlay: 45;
   --z-spill: 9996;
+}
+
+/* Dark theme (R10.5, D65): P1a dusk palette plus the shared dark inversions.
+   Setting data-theme='dark' on <html> recolours every page with no component edits.
+   Values from prototype d60-dark-type-glass. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-top: #121a33;
+  --bg-mid: #1f2147;
+  --bg-bottom: #3b2547;
+  --ink-strong: #f6efe6;
+  --ink: #e2dbd3;
+  --ink-soft: #bdb7cb;
+  --ink-muted: #cdb89e;
+  --accent: #f7c9b0;
+  --accent-decor: #e07aa0;
+  --rule: rgb(246 239 230 / 0.13);
+  --blob-terracotta: #ff7aa8;
+  --blob-gold: #ffb89a;
+  --blob-sunset: #a78bfa;
+  --blob-sand: #5b2a8a;
+  --blob-opacity: 0.42;
+  --blob-saturate: 1.25;
+  --blob-hue: 0deg;
+  --blob-blend: screen;
+  --spill: #c0518f;
+  --grain-opacity: 0.1;
+  --band-opacity: 0.4;
+  --nav-active: rgb(255 255 255 / 0.15);
+  --nav-hover: rgb(255 255 255 / 0.07);
+  --contact-hover-tint: rgb(255 255 255 / 0.07);
+  --contact-hover-bright: 0.9;
+  --glass-light: #4a3a7a;
+  --glass-mask: #000;
 }
 
 @theme inline {
@@ -150,6 +186,7 @@
   --hue-rotate-blob: var(--blob-hue);
   --saturate-blob: var(--blob-saturate);
   --opacity-grain: var(--grain-opacity);
+  --blend-blob: var(--blob-blend);
 
   --opacity-band: var(--band-opacity);
   --spacing-band-overhang: var(--band-overhang);
@@ -221,6 +258,7 @@
   --scale-ring-from: var(--ring-from-scale);
   --spacing-ring-size: var(--ring-size);
   --spacing-ring-border: var(--ring-border);
+  --spacing-border-glass: var(--border-glass);
   --color-ring: var(--ring-colour);
   --z-index-click-ring: var(--z-click-ring);
   --z-index-overlay: var(--z-overlay);

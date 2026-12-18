@@ -6,10 +6,12 @@
 
 **Covers:** R8.5
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t08`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
-- [ ] R8.5's criterion holds in a pure test: opacity is 0 at entry and full after 1.5s
-- [ ] The same ramp holds on re-entry from below (pure test)
-- [ ] Reduced motion still gives the frozen frame (existing test passes)
+- [x] R8.5's criterion holds in a pure test: opacity is 0 at entry and full after 1.5s
+- [x] The same ramp holds on re-entry from below (pure test)
+- [x] Reduced motion still gives the frozen frame (existing test passes)
 - [ ] A slowed recording shows no blob appearing at full opacity at the bottom edge (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ the slowed-recording item is a manual check by Budhil.

@@ -4,6 +4,7 @@ import {
   BLOB_COUNT,
   RISE_SPEED,
   blobLayout,
+  blobOpacityCss,
   blobTransform,
   frozenTransform,
   speedStep,
@@ -52,6 +53,7 @@ export function Background() {
         const el = refs.current[i]
         if (!el) continue
         el.style.transform = blobTransform(i, clock, now / 1000)
+        el.style.opacity = blobOpacityCss(i, clock)
       }
       raf = requestAnimationFrame(tick)
     }
@@ -80,6 +82,7 @@ export function Background() {
               width: `${size}vw`,
               height: `${size}vw`,
               filter: FILTER,
+              mixBlendMode: 'var(--blob-blend)' as 'normal',
             }}
           />
         )
