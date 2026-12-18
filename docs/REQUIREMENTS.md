@@ -126,8 +126,8 @@ _Last updated: 2026-12-17_
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `✅` |
-| R12.2 | The header pill and the Contact me button use the frosted fill of D67 (`--bg-top` at 85% over a 28px backdrop blur, 1px `--rule` border, no refraction or rim); when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render frosted and readable over the blobs with no edge bending; resizing the window animates the pill's size with no stretched or misaligned fill | `✅` |
-| R12.3 | A "Contact me" frosted button (D67, no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `⬜` |
+| R12.2 | The header pill and the Contact me button use the frosted fill of D67 (`--bg-top` at 85% over a 28px backdrop blur, 1px `--rule` border, no refraction or rim); when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render frosted and readable over the blobs with no edge bending; resizing the window animates the pill's size with no stretched or misaligned fill | `🟡` |
+| R12.3 | A "Contact me" frosted button (D67, no arrow) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `🟡` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
 ### R13: Micro-animations `🟡`
