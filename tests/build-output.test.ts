@@ -1,9 +1,10 @@
 // N4.1, N4.2, N4.3: seam is the real build output.
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { beforeAll, describe, expect, it } from 'vitest'
 
+import { root } from '../scripts/import-from-src.ts'
 import { buildTo, pngSize } from './helpers/build.ts'
 
 let buildDir = ''
@@ -83,6 +84,35 @@ describe('built project pages (R18.1, D63)', () => {
       expect(html).toContain('type="module"')
     },
   )
+})
+
+describe('built project page chunks (R15.3, N1.8)', () => {
+  const projectsDir = join(root, 'src/content/projects')
+  const slugs = readdirSync(projectsDir).filter((f) => !f.startsWith('.'))
+  const assets = () =>
+    readdirSync(built('assets'))
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => ({
+        file: f,
+        code: readFileSync(built(`assets/${f}`), 'utf8'),
+      }))
+  // A distinctive line of the page body, plain enough to survive bundling.
+  const marker = (slug: string) =>
+    readFileSync(join(projectsDir, slug, 'page.md'), 'utf8')
+      .split('\n')[0]
+      .slice(0, 40)
+  const entry = () => {
+    const src = /<script[^>]*src="\/assets\/([^"]+\.js)"/.exec(
+      readFileSync(built('index.html'), 'utf8'),
+    )?.[1]
+    return src ?? ''
+  }
+
+  it.each(slugs)('%s body is in a chunk of its own, not the entry', (slug) => {
+    const holders = assets().filter((a) => a.code.includes(marker(slug)))
+    expect(holders.map((h) => h.file)).toHaveLength(1)
+    expect(holders[0].file).not.toBe(entry())
+  })
 })
 
 describe('built robots.txt', () => {

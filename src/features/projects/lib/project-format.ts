@@ -7,8 +7,3 @@ export function projectPeriod({
 }: Pick<Project, 'startDate' | 'endDate'>): string {
   return `${startDate} – ${endDate ?? 'now'}`
 }
-
-/** The title link target: the demo, else the repo, else none. */
-export function projectLink(links: Project['links']): string | undefined {
-  return links.demo ?? links.repo
-}

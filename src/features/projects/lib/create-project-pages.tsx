@@ -1,0 +1,84 @@
+import {
+  lazy,
+  type ComponentType,
+  type LazyExoticComponent,
+  type ReactElement,
+} from 'react'
+import Markdown from 'react-markdown'
+import { figureImageClass } from '@/features/projects/components/figure'
+import { ProjectPage } from '@/features/projects/components/project-page'
+import type { Project } from '@/features/projects/types/project'
+
+export type ProjectPageProps = { project: Project }
+type PageComponent = LazyExoticComponent<ComponentType<ProjectPageProps>>
+
+/** Lazy globs of the project folders' page files, and their image URLs. */
+export type ProjectPageGlobs = {
+  md: Record<string, () => Promise<string>>
+  tsx: Record<
+    string,
+    () => Promise<{ default: ComponentType<ProjectPageProps> }>
+  >
+  images: Record<string, string>
+}
+
+const folderOf = (path: string) =>
+  /\/([^/]+)\/page\.(?:md|tsx)$/.exec(path)?.[1]
+
+/** The URL of a folder's relative image (`images/x.png`); other sources are left alone. */
+function resolveImage(
+  slug: string,
+  src: string | undefined,
+  images: Record<string, string>,
+) {
+  if (!src || /^([a-z]+:|\/)/i.test(src)) return src
+  const rel = src.replace(/^\.\//, '')
+  const key = Object.keys(images).find((k) => k.endsWith(`/${slug}/${rel}`))
+  return key ? images[key] : src
+}
+
+/**
+ * Builds the page lookup over the globbed page files: each slug maps to a
+ * lazy component, returned as an element for the parsed project, so no page body is loaded until
+ * its project opens (R15.3, D56). `page.md` is wrapped in the shared header.
+ */
+export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
+  const pages = new Map<string, PageComponent>()
+  for (const [path, load] of Object.entries(md)) {
+    const slug = folderOf(path)
+    if (!slug) continue
+    pages.set(
+      slug,
+      lazy(async () => {
+        const body = await load()
+        return {
+          default: ({ project }: ProjectPageProps) => (
+            <ProjectPage project={project}>
+              <Markdown
+                components={{
+                  img: ({ src, alt }) => (
+                    <img
+                      src={resolveImage(slug, src, images)}
+                      alt={alt}
+                      className={figureImageClass}
+                    />
+                  ),
+                }}
+              >
+                {body}
+              </Markdown>
+            </ProjectPage>
+          ),
+        }
+      }),
+    )
+  }
+  for (const [path, load] of Object.entries(tsx)) {
+    const slug = folderOf(path)
+    if (slug) pages.set(slug, lazy(load))
+  }
+  return (slug: string, project: Project): ReactElement | undefined => {
+    const Page = pages.get(slug)
+    return Page && <Page project={project} />
+  }
+}

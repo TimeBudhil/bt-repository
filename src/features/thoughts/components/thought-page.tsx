@@ -2,6 +2,7 @@ import { ArrowLeft } from '@/components/icons/arrows'
 import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
+import { Prose } from '@/components/prose'
 import { NotFoundPage } from '@/components/not-found-page'
 import { getThoughts } from '@/features/thoughts/lib/load-thought-bodies'
 import { toParagraphs } from '@/features/thoughts/lib/paragraphs'
@@ -69,7 +70,7 @@ export default function ThoughtPage({
       >
         {formatThoughtDate(thought.date, 'long')}
       </time>
-      <div className="text-body text-ink mt-8 space-y-4 [&_a]:text-accent [&_a]:underline [&_code]:text-ink-strong">
+      <Prose>
         {thought.format === 'md' ? (
           <Markdown>{thought.body}</Markdown>
         ) : (
@@ -79,7 +80,7 @@ export default function ThoughtPage({
             </p>
           ))
         )}
-      </div>
+      </Prose>
     </article>
   )
 }
