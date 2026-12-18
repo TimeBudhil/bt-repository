@@ -6,9 +6,9 @@ _Last updated: 2026-12-17_
 
 ## Next
 
-- **Phase 04: v1.1.0: Project pages and dark mode:** `⬜`, blocked by nothing (03 is `✅`; v1.0.0 is live at https://www.budhilthijm.com). Closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18, and checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3. Ends with release `v1.1.0`. See [PLAN.md § 04](PLAN.md#04-v110-project-pages-and-dark-mode).
-- **Next action:** `/budhilthijm-skills:implement-phase 04`. Frontier (no blockers): tasks 01, 02, 03, 05, 06, 07, 08, 09 of 18, all `⬜`. Before task 03 is built, reset R12.2 from `✅` to `⬜` with update-status (it is tagged `✅` from phase 02 but now describes the frosted fill). Context: [phases/04-v1-1-0-project-pages-and-dark-mode/phase.md](phases/04-v1-1-0-project-pages-and-dark-mode/phase.md).
-- **After that:** nothing is planned after 04; it is the only open phase, so no parallel work. S15 (comments) would get a new phase after 04 if promoted with `/amend`. The phase 04 REQUIREMENTS, PLAN, HISTORY, VISUAL-IDENTITY and GLOSSARY edits and its phase folder are not committed yet.
+- **Phase 04: v1.1.0: Project pages and dark mode:** `🟡`, blocked by nothing (03 is `✅`; v1.0.0 is live at https://www.budhilthijm.com). Tasks 01-17 are `✅` on branch `phase/04-v1-1-0-project-pages-and-dark-mode` (not yet merged to main; merge mode is by hand, D21); task 18 is the only one left. Closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18, and checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3. See [PLAN.md § 04](PLAN.md#04-v110-project-pages-and-dark-mode).
+- **Next action:** release v1.1.0, then Budhil's end-to-end review. In order: (1) run `npm run check` on the phase branch; (2) run review-phase on the branch and fix findings; (3) Budhil merges the phase branch into main by hand, after `python3 /Users/budhilscomputer/repos/budhil-thijm-skills/skills/implement-phase/scripts/check_attribution.py --branch phase/04-v1-1-0-project-pages-and-dark-mode --base main`; (4) he publishes release `v1.1.0` and re-pastes the CloudFront Function (note in the untracked `docs/DEPLOY.md`); (5) he does task 18's live checks: PageSpeed performance >= 95 on a project page, accessibility 100 in light and dark, SEO >= 95; curl and LinkedIn Post Inspector on a project URL and the main URL (tasks 15 and 16's moved checks); the acceptance look; (6) mark 18 `✅`, archive phase 04, refresh JUMPPOINT. Context: [phases/04-v1-1-0-project-pages-and-dark-mode/phase.md](phases/04-v1-1-0-project-pages-and-dark-mode/phase.md), [task 18](phases/04-v1-1-0-project-pages-and-dark-mode/tasks/18-v1-1-0-release-and-verification.md).
+- **After that:** nothing is planned after 04; it is the only open phase, so no parallel work. Further performance work (e.g. preloading `page.tsx` project chunks, preview image variants) is deferred to a later phase by Budhil's call. S15 (comments) would get a new phase if promoted with `/amend`.
 
 ## Open questions
 
@@ -47,4 +47,4 @@ Bump `_Last updated_` in each doc you change.
 | [HISTORY.md](HISTORY.md) | Append-only: decision reasons, superseded text, finished phases |
 | [flows/INDEX.md](flows/INDEX.md) | One line per flow (F-id, kind, file, purpose), or `_None._`; flows in `flows/<kind>-<slug>.md` |
 | [VISUAL-IDENTITY.md](VISUAL-IDENTITY.md) | Principles, tokens, layout, how it was picked (≤ 60 lines). Only when it exists |
-| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 04 only: phase doc and 18 tasks, all `⬜` ready |
+| `phases/NN-slug/` | One folder per phase: `phase.md` + `tasks/NN-slug.md`. Phase 04 only: phase doc and 18 tasks; 01-17 `✅`, 18 `⬜` |
