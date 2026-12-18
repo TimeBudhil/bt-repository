@@ -6,7 +6,7 @@
 
 **Covers:** R10.5, N2.6
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t01`)
 
 - [ ] R10.5's criterion holds: a scan finds the dark token block and no colour literal outside the tokens file
 - [ ] The blob blend token is `normal` in light and the P1a screen blend in dark (token test)
