@@ -113,6 +113,15 @@ export default defineConfig([
     },
   },
   {
+    // A project's `page.tsx` is content that is built from the project blocks
+    // (features) and its own `./images/`, so it may import both.
+    files: ['src/content/projects/*/page.tsx'],
+    rules: {
+      'import-x/no-restricted-paths': 'off',
+      'no-restricted-imports': 'off',
+    },
+  },
+  {
     // No barrel index files inside features.
     files: ['src/features/**/*.{ts,tsx}'],
     rules: {

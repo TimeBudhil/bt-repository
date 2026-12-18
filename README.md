@@ -157,6 +157,102 @@ The section renders in the rail under its label, appears in the header nav and
 is reachable at `/#talks`. To park it, add `hidden: true` to the entry. To
 reorder sections, reorder the list. Run `npm run check`.
 
+## Adding a project
+
+Each project is a folder in `src/content/projects/`; the folder name is the slug
+and the page is `/projects/<slug>`. Example: `japanese-dictionary/`.
+
+```
+src/content/projects/japanese-dictionary/
+  project.ts
+  page.md              (or page.tsx; exactly one of the two)
+  images/
+    home.jpg
+    search-options.jpg
+    og.png             (optional)
+```
+
+1. **`project.ts`.** A default export, validated by zod. Every field is required
+   unless marked optional:
+
+   ```ts
+   export default {
+     title: 'Japanese Dictionary',
+     summary: 'A Japanese-English dictionary built for language learners.',
+     tech: ['React', 'TypeScript', 'Spring Boot'],
+     links: {}, // optional repo and demo, full https URLs
+     preview: 'search-options.jpg', // optional, a file in images/
+     startDate: '2026-02', // YYYY-MM
+     endDate: '2026-09', // optional; leave out for ongoing work
+     order: 1, // position on the main page, lowest first, unique
+     featured: true, // false keeps it off the main page (its page still exists)
+   }
+   ```
+
+   `preview` is the image that fades in when you hover the project's row on the
+   main page; without it, no image shows.
+
+2. **The page: `page.md` or `page.tsx`.** Exactly one; none or both fails the
+   check, naming the folder.
+   - `page.md` is Markdown. Images use paths relative to the folder
+     (`![alt](images/home.jpg)`). The title, dates, tech and links header is added
+     for you.
+   - `page.tsx` is for a page that needs more than Markdown. Default-export a
+     component that takes the parsed project and wraps its content in
+     `ProjectPage`. The blocks:
+     - `ProjectPage`: the shared header (title, dates, tech, repo and demo links)
+       and the container for everything below.
+     - `Step title="…"`: a titled section.
+     - `Figure`: an image with required `alt` and optional `caption`.
+     - `SiteLink to="…"`: a link to another page of the site or to a full URL.
+
+   ```tsx
+   import { Figure } from '@/features/projects/components/figure'
+   import { ProjectPage } from '@/features/projects/components/project-page'
+   import { SiteLink } from '@/features/projects/components/site-link'
+   import { Step } from '@/features/projects/components/step'
+   import type { Project } from '@/features/projects/types/project'
+   import home from './images/home.jpg?image-meta'
+
+   export default function Page({ project }: { project: Project }) {
+     return (
+       <ProjectPage project={project}>
+         <Step title="Search">
+           <Figure {...home} alt="The home page with its search box" caption="Home." />
+           <p>
+             More in <SiteLink to="/thoughts/first-note">a thought</SiteLink>.
+           </p>
+         </Step>
+       </ProjectPage>
+     )
+   }
+   ```
+
+   The `?image-meta` import gives `Figure` the image's URL, size and responsive
+   variants.
+
+3. **Images.** Put them in the folder's `images/`. Every image needs alt text
+   (`![alt](…)` or `alt=`), must exist, and must weigh at most 300 KB; a missing
+   file, missing alt or oversize image fails the check naming the file. The
+   build makes smaller WebP size variants of each image, and the first image of a
+   page loads eagerly; the rest load lazily.
+
+4. **Link preview.** The page's link preview (LinkedIn, Slack and so on) uses
+   `images/og.png` when present; it must be exactly 1200×630 or the build fails.
+   Without one, the build generates a card from the title and summary.
+
+5. **Site links.** In `page.md` (and in thoughts) a Markdown link to a site path
+   (`/thoughts/<slug>`, `/projects/<slug>`, `/#<section>`) opens in the same tab
+   with the page transition; a full `https://` link opens in a new tab with an
+   ↗. In `page.tsx`, `SiteLink to` does the same, and `to` must be a string
+   literal so the check can read it. A link to a thought, project or section that
+   doesn't exist fails `npm run check` and `npm run build`.
+
+6. **Check it.** Run `npm run check`, then `npm run build`. The build writes
+   `dist/projects/<slug>/index.html` and `dist/projects/<slug>/og.png`. Look at
+   the page with `npm run dev` (`/projects/<slug>`), and at the main page if the
+   project is featured.
+
 ## Editing content
 
 All content is in `src/content/`. Edit, then run `npm run dev` (or
@@ -165,7 +261,7 @@ All content is in `src/content/`. Edit, then run `npm run dev` (or
 | File              | Shows up as                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
 | `profile.ts`      | Hero (name, tagline, `currentFocus`), About (bio paragraphs, skill groups), the header monogram (initials), the tab title and meta description. |
-| `projects.ts`     | Projects. Only `featured: true` entries, in file order. Title links to `links.demo`, else `links.repo`. Leave `endDate` out for ongoing work ("YYYY-MM – now"). |
+| `projects/`       | Projects, one folder each; see Adding a project.                                                         |
 | `endorsements.ts` | Kind words. `role` is optional. Delete every entry to hide the section and its nav link.                  |
 | `contact.ts`      | Contact sentence. Leave `linkedin` or `github` blank to drop that link.                                   |
 | `thoughts/`       | Thoughts, newest first, each with its own page.                                                           |

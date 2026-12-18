@@ -44,8 +44,13 @@ describe('hasFeatured', () => {
 
 // R15.1: the main page lists the same three projects as before the folders.
 describe('getFeaturedProjects', () => {
-  it('lists the three current projects, in order, no fixtures', () => {
-    expect(getFeaturedProjects().map((p) => [p.slug, p.title])).toEqual([
+  it('lists the three original projects, in order, no fixtures', () => {
+    const original = ['japanese-dictionary', 'trip-companion', 'nexpath']
+    // A project added later shows beside them; these three keep their order.
+    const featured = getFeaturedProjects().filter((p) =>
+      original.includes(p.slug),
+    )
+    expect(featured.map((p) => [p.slug, p.title])).toEqual([
       ['japanese-dictionary', 'Japanese Dictionary'],
       ['trip-companion', 'Trip Companion'],
       ['nexpath', 'NexPath'],

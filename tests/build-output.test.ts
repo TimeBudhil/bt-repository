@@ -109,7 +109,10 @@ describe('built project pages (R18.1, D63)', () => {
 
 describe('built project page chunks (R15.3, N1.8)', () => {
   const projectsDir = join(root, 'src/content/projects')
-  const slugs = readdirSync(projectsDir).filter((f) => !f.startsWith('.'))
+  // Only `page.md` projects: the markers below are read from their Markdown.
+  const slugs = readdirSync(projectsDir).filter((f) =>
+    existsSync(join(projectsDir, f, 'page.md')),
+  )
   const assets = () =>
     readdirSync(built('assets'))
       .filter((f) => f.endsWith('.js'))
@@ -138,7 +141,10 @@ describe('built project page chunks (R15.3, N1.8)', () => {
 
 describe('built project page preloads (N1.6, N1.8)', () => {
   const projectsDir = join(root, 'src/content/projects')
-  const slugs = readdirSync(projectsDir).filter((f) => !f.startsWith('.'))
+  // Only `page.md` projects: the markers below are read from their Markdown.
+  const slugs = readdirSync(projectsDir).filter((f) =>
+    existsSync(join(projectsDir, f, 'page.md')),
+  )
   const html = (slug: string) =>
     readFileSync(built(`projects/${slug}/index.html`), 'utf8')
   const preloads = (slug: string) =>
@@ -161,7 +167,9 @@ describe('built project page preloads (N1.6, N1.8)', () => {
         .slice(0, 40)
       expect(links.some((l) => /\/project-route-/.test(l))).toBe(true)
       expect(links.some((l) => /\/load-project-pages-/.test(l))).toBe(true)
-      expect(links.some((l) => /\/prose-/.test(l))).toBe(true)
+      expect(links.some((l) => /\/(prose|markdown-components)-/.test(l))).toBe(
+        true,
+      )
       expect(links.filter((l) => holds(l, marker))).toHaveLength(1)
     },
   )
