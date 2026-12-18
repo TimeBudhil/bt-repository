@@ -46,7 +46,7 @@ _Last updated: 2026-12-17_
 | R4.1 | Every colour, type size and spacing value from VISUAL-IDENTITY is a CSS custom property mapped into Tailwind `@theme`; components use tokens only | A check script finds no hex/rgb colour literal in `src/` outside the tokens file | `✅` |
 | R4.2 | An alternate theme is one token block under `[data-theme=…]`, with no component edits | Adding a test token block and setting the attribute recolours the whole page | `✅` |
 
-### R5: Layout and chrome `🔵`
+### R5: Layout and chrome `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -54,15 +54,15 @@ _Last updated: 2026-12-17_
 | R5.2 | Header highlights the section in view (IntersectionObserver) | Scrolling to Projects marks "Projects" active | `✅` |
 | R5.3 | Rail layout: `180px \| 1fr`, sticky section label; below 768px the label stacks above content and isn't sticky | Checked at 1280px and 375px widths | `✅` |
 | R5.4 | Hero shows name, tagline and status line from the profile | Editing `profile.ts` changes the hero | `✅` |
-| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in the glass sheet, liquid glass in light and frosted in dark (D53, D67) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `🔵` |
+| R5.5 | Below 640px the pill shows BT, the theme switch and a menu icon (hamburger, ✕ while open, with an accessible name) that opens the nav links in the glass sheet, liquid glass in light and frosted in dark (D53, D67) | At 639px the icon shows and the links are hidden, at 640px the links show; at 375px tapping a link closes the sheet and scrolls to its section | `✅` |
 | R5.6 | The header pill hides on scrolling down past the hero and reappears on any scroll up; it never hides while the menu is open or focus is inside it, and shows or hides instantly under reduced motion | Scrolling down past the hero hides it; scrolling up 1px shows it; with the menu open or focus in the pill it stays | `✅` |
 
-### R6: Sections `🔵`
+### R6: Sections `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R6.1 | About: bio paragraphs plus a 3-column Languages / Frameworks / Tools list | Renders from `profile.ts` | `✅` |
-| R6.2 | Projects: featured projects only, in content order; title links to its project page `/projects/:slug`; repo and demo, when present, are small ↗ links in the row; period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a title's href is `/projects/<slug>`; a project without links shows no ↗ link | `🔵` |
+| R6.2 | Projects: featured projects only, in content order; title links to its project page `/projects/:slug`; repo and demo, when present, are small ↗ links in the row; period right-aligned, summary, tech list joined with " · " | Vitest: non-featured projects are excluded; a title's href is `/projects/<slug>`; a project without links shows no ↗ link | `✅` |
 | R6.3 | Kind words: each endorsement as a quote with "— Name, Role" | Renders from `endorsements.ts` | `✅` |
 | R6.4 | Thoughts: every thought, newest first; title links to `/thoughts/:slug`, date right-aligned | Vitest asserts newest-first order; clicking a title opens that thought | `✅` |
 | R6.5 | Contact: three items in a row (Gmail, LinkedIn, GitHub), each a 28px logo with its name and handle; a blank link is omitted | Vitest: three items render from `profile.ts`; a blank GitHub value renders no GitHub item | `✅` |
@@ -157,10 +157,10 @@ _Last updated: 2026-12-17_
 |----|-------------|----------------------|--------|
 | R15.1 | Projects are discovered from `src/content/projects/<slug>/` folders, each with a typed `project.ts` (title, summary, tech, dates, featured, links, preview) validated by zod; `src/content/projects.ts` is removed and the three projects move into folders (D55) | `npm run build` fails naming the folder and field for a bad `project.ts`; the main page lists the same three projects as before | `✅` |
 | R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `✅` |
-| R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `🔵` |
-| R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `🔵` |
+| R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `✅` |
+| R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `✅` |
 | R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `⬜` |
-| R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `🔵` |
+| R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `✅` |
 
 ### R16: Project previews `⬜`
 
@@ -258,7 +258,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N2.5 | After a page transition, keyboard focus lands on the new page's heading | After opening a thought, the next Tab starts inside the thought page | `✅` |
 | N2.6 | Every dark-theme text token passes WCAG AA on every dark background tone | Vitest contrast test: each text token ≥ 4.5:1 on each dark-theme background token | `✅` |
 | N2.7 | Accessibility holds in both themes and on project pages | Lighthouse Accessibility = 100 on the main page and a project page, in light and dark | `⬜` |
-| N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `🔵` |
+| N2.8 | The theme switch, menu icon and copy button each have an accessible name; the copy result is announced | Vitest: each has an accessible name; "Copied" sits in an `aria-live` region | `✅` |
 
 ### N3: Compatibility `✅`
 
