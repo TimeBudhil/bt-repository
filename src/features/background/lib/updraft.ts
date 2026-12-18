@@ -8,6 +8,9 @@ export const RISE_SPEED = 4
 /** Fastest rise multiplier while scrolling down (and, negated, up). */
 export const MAX_MULTIPLIER = 9
 
+/** Seconds, at 1x, for a blob to fade from 0 to full after entering (R8.5). */
+export const FADE_SECONDS = 1.5
+
 const LAP_TRAVEL_VH = 130
 const START_CENTRE_VH = 105
 const BREATHE = 0.08
@@ -69,6 +72,22 @@ export function updraftPosition(index: number, clock: number, t: number) {
     scale: 1 + Math.sin(t * w * 0.6 + b.phase) * BREATHE,
   }
 }
+
+/**
+ * Fade-in factor, 0..1, of blob `index` at rise clock `clock` (R8.5): 0 as a lap
+ * begins below the fold, full after FADE_SECONDS of travel at 1x, and again from 0
+ * at every re-entry. Multiply it into the blob's full opacity.
+ */
+export function blobOpacity(index: number, clock: number) {
+  const b = LAYOUT[index]
+  const lap = (((clock / b.period + b.offset) % 1) + 1) % 1
+  const elapsed = lap * b.period // clock seconds since the lap began
+  return Math.min(1, elapsed / (FADE_SECONDS * RISE_SPEED))
+}
+
+/** CSS opacity for blob `index`: the token's full opacity scaled by the fade-in. */
+export const blobOpacityCss = (index: number, clock: number) =>
+  `calc(var(--opacity-blob) * ${blobOpacity(index, clock).toFixed(3)})`
 
 /** CSS transform for blob `index` at rise clock `clock` and wall time `t`. */
 export function blobTransform(index: number, clock: number, t: number) {
