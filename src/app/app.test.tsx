@@ -7,10 +7,7 @@ import { getProfile } from '@/features/about/lib/load-profile'
 import { getContact } from '@/features/contact/lib/load-contact'
 import { getEndorsements } from '@/features/endorsements/lib/load-endorsements'
 import { getFeaturedProjects } from '@/features/projects/lib/load-projects'
-import {
-  projectLink,
-  projectPeriod,
-} from '@/features/projects/lib/project-format'
+import { projectPeriod } from '@/features/projects/lib/project-format'
 
 // Expected values come from the content files, so editing content never
 // breaks these tests; they check that the content renders, not what it says.
@@ -83,10 +80,9 @@ describe('App', () => {
       if (project.tech.length > 0) {
         expect(projects).toContain(escape(project.tech.join(' · ')))
       }
-      const href = projectLink(project.links)
-      if (href) {
-        expect(projects).toContain(`href="${escape(href)}"`)
-        expect(projects).toContain('↗')
+      expect(projects).toContain(`href="/projects/${project.slug}"`)
+      for (const href of [project.links.repo, project.links.demo]) {
+        if (href) expect(projects).toContain(`href="${escape(href)}"`)
       }
     }
   })
@@ -97,7 +93,8 @@ describe('App', () => {
     const section = match![0]
     expect(section.match(/<svg/g)?.length).toBeGreaterThanOrEqual(1)
     const { email, github, linkedin } = getContact()
-    expect(section).toContain(`href="mailto:${escape(email)}"`)
+    expect(section).not.toContain('mailto:')
+    expect(section).toContain(escape(email))
     if (github) expect(section).toContain(`href="${escape(github)}"`)
     if (linkedin) expect(section).toContain(`href="${escape(linkedin)}"`)
   })

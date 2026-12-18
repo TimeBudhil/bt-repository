@@ -3,7 +3,8 @@ import type { Contact } from '@/features/contact/types/contact'
 export type ContactItem = {
   name: 'Gmail' | 'LinkedIn' | 'GitHub'
   handle: string
-  href: string
+  /** Absent for the email item, which is a copy button, not a link (D61). */
+  href?: string
   external: boolean
   /** Simple Icons path, 24x24 viewBox. */
   iconPath: string
@@ -27,7 +28,6 @@ export function buildContactItems(contact: Contact): ContactItem[] {
     {
       name: 'Gmail',
       handle: contact.email,
-      href: `mailto:${contact.email}`,
       external: false,
       iconPath: GMAIL,
     },

@@ -19,3 +19,18 @@ describe('horizontal overflow (N3.2)', () => {
     expect(ruleBody('body')).toMatch(/overflow-x:\s*clip/)
   })
 })
+
+describe('color scheme per theme (R10.5)', () => {
+  const tokens = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8')
+
+  it('declares color-scheme light on :root and dark in the dark block', () => {
+    expect(/^:root\s*\{[^}]*color-scheme:\s*light/m.test(tokens)).toBe(true)
+    expect(
+      /:root\[data-theme='dark'\]\s*\{[^}]*color-scheme:\s*dark/.test(tokens),
+    ).toBe(true)
+  })
+
+  it('leaves html without a background, so the fixed blobs stay visible', () => {
+    expect(ruleBody('html')).not.toMatch(/background/)
+  })
+})

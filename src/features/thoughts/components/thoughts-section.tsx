@@ -1,3 +1,4 @@
+import { ArrowRight } from '@/components/icons/arrows'
 import { Link } from 'react-router-dom'
 import { getThoughtList } from '@/features/thoughts/lib/load-thoughts'
 import { thoughtHref } from '@/features/thoughts/lib/parse-thoughts'
@@ -17,6 +18,7 @@ export function ThoughtsSection() {
             className="text-row text-ink hover:text-accent underline-offset-4 hover:underline"
           >
             {title}
+            <ArrowRight className="nudge-in hidden" />
           </Link>
           <time
             dateTime={date}

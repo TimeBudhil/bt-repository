@@ -6,10 +6,10 @@
 
 **Covers:** R15.1, R15.2
 
-**Status:** `⬜` ready
+**Status:** `✅` verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
-- [ ] R15.1's criterion holds: a bad `project.ts` fixture fails the content check naming the folder and field
-- [ ] R15.2's criterion holds: fixtures with neither and with both page files fail naming the folder
-- [ ] The old central projects file is gone and the content check runs the new loader
-- [ ] Loader test: the main page lists the same three featured projects, in content order
-- [ ] npm run check passes
+- [x] R15.1's criterion holds: a bad `project.ts` fixture fails the content check naming the folder and field
+- [x] R15.2's criterion holds: fixtures with neither and with both page files fail naming the folder
+- [x] The old central projects file is gone and the content check runs the new loader
+- [x] Loader test: the main page lists the same three featured projects, in content order
+- [x] npm run check passes

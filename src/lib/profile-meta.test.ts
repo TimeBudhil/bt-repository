@@ -11,7 +11,15 @@ describe('profile metadata', () => {
   it('titles the tab with the name', () => {
     expect(profileTitle(profile)).toBe('Ada Lovelace')
   })
-  it('describes the page as "<name>: <tagline>"', () => {
+  it('describes the page with the professional summary when there is one (N4.1)', () => {
+    expect(
+      profileDescription({
+        ...profile,
+        currentFocus: 'Builds careful things.',
+      }),
+    ).toBe('Builds careful things.')
+  })
+  it('falls back to "<name>: <tagline>" without a summary', () => {
     expect(profileDescription(profile)).toBe(
       'Ada Lovelace: Writes the first programs.',
     )

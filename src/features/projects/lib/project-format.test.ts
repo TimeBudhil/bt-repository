@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { projectLink, projectPeriod } from './project-format'
+import { projectPeriod } from './project-format'
 
 describe('projectPeriod', () => {
   it('renders YYYY-MM – YYYY-MM for a finished project', () => {
@@ -10,22 +10,5 @@ describe('projectPeriod', () => {
 
   it('renders YYYY-MM – now for an ongoing project', () => {
     expect(projectPeriod({ startDate: '2025-02' })).toBe('2025-02 – now')
-  })
-})
-
-describe('projectLink', () => {
-  const repo = 'https://example.com/repo'
-  const demo = 'https://example.com/demo'
-
-  it('prefers the demo', () => {
-    expect(projectLink({ repo, demo })).toBe(demo)
-  })
-
-  it('falls back to the repo when there is no demo', () => {
-    expect(projectLink({ repo })).toBe(repo)
-  })
-
-  it('is undefined with neither', () => {
-    expect(projectLink({})).toBeUndefined()
   })
 })

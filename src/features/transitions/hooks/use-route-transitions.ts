@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { Location } from 'react-router-dom'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
-import { focusAfter } from '@/features/transitions/lib/focus-after'
+import { focusAfter, pageKindOf } from '@/features/transitions/lib/focus-after'
+import { isTouchDevice } from '@/features/transitions/lib/touch-device'
 import { whenPresent } from '@/features/transitions/lib/when-present'
 import { runReveal, runSpill } from '@/features/transitions/lib/run-transition'
 import {
@@ -18,8 +19,8 @@ const PAGE_WAIT_MS = 10_000
  * back from a thought keeps the old page on screen until the Terracotta spill
  * covers it, and opening one keeps the main page on screen (`underlay`) while
  * the Circle reveal grows over it (D23). Browser Back/Forward goes through the same path (D27).
- * First load, refresh and the 404 never transition. Reduced motion swaps
- * instantly (R13.7). Focus moves after each transition (D26, N2.5).
+ * First load, refresh and the 404 never transition. Reduced motion and touch devices swap
+ * instantly (R13.7, D27). Focus moves after each transition (D26, N2.5).
  */
 export function useRouteTransitions(
   location: Location,
@@ -36,14 +37,16 @@ export function useRouteTransitions(
     const kind: TransitionKind | null =
       busy.current || prefersReducedMotion()
         ? null
-        : transitionKind(shown.pathname, location.pathname, isTransitionPath)
+        : transitionKind(shown.pathname, location.pathname, isTransitionPath, {
+            touch: isTouchDevice(),
+          })
     if (kind === 'back') {
       busy.current = true
       void runSpill(() => flushSync(() => setShown(location)))
         .catch(() => setShown(location))
         .finally(() => {
           busy.current = false
-          focusAfter('back', document)
+          focusAfter('back', document, pageKindOf(shown.pathname))
         })
       return
     }
@@ -58,7 +61,14 @@ export function useRouteTransitions(
         isTransitionPath,
       )
       if (instant === 'open') pendingOpen.current = 'focus'
-      else if (instant) queueMicrotask(() => focusAfter(instant, document))
+      else if (instant)
+        queueMicrotask(() =>
+          focusAfter(
+            instant,
+            document,
+            pageKindOf(instant === 'back' ? shown.pathname : location.pathname),
+          ),
+        )
     }
   }, [location, shown, isTransitionPath])
 
@@ -83,7 +93,7 @@ export function useRouteTransitions(
         return
       }
       if (pending === 'focus') {
-        focusAfter('open', document)
+        focusAfter('open', document, pageKindOf(shown.pathname))
         return
       }
       busy.current = true
@@ -100,7 +110,7 @@ export function useRouteTransitions(
         // The page stays visible; only the effect is lost.
       } finally {
         busy.current = false
-        focusAfter('open', document)
+        focusAfter('open', document, pageKindOf(shown.pathname))
       }
     })
   }, [shown])

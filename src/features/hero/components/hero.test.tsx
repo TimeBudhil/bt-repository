@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { HERO_SELECTOR } from '@/lib/hero-selector'
+import { ContactMeButton } from './contact-me-button'
 import { Hero } from './hero'
 
 const base = { name: 'Ada Lovelace', tagline: 'Writes programs.' }
@@ -49,5 +50,16 @@ describe('Hero Contact me button (R12.3)', () => {
   it('still shows the button without a status line', () => {
     const html = renderToStaticMarkup(<Hero {...base} currentFocus="" />)
     expect(html).toContain('Contact me')
+  })
+})
+
+describe('Contact me button (R12.2, R12.3)', () => {
+  const html = renderToStaticMarkup(<ContactMeButton />)
+  it('uses liquid glass in the default light theme', () => {
+    expect(html).toMatch(/<div[^>]*data-glass="liquid"/)
+  })
+  it('holds no arrow or icon', () => {
+    expect(html).toMatch(/<button[^>]*>Contact me<\/button>/)
+    expect(html).not.toMatch(/→|↗|<svg/)
   })
 })

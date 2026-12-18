@@ -7,6 +7,8 @@ import { useActiveSection } from '@/features/header/hooks/use-active-section'
 import { useHeaderVisibility } from '@/features/header/hooks/use-header-visibility'
 import { menuScrollBehavior } from '@/features/header/lib/menu-scroll'
 import { navDotPlacement } from '@/features/header/lib/nav-dot'
+import { MenuIcon } from '@/components/icons/menu'
+import { ThemeSwitch } from '@/components/theme-switch'
 
 /** One header link: the section's anchor id, its `/#id` href and label. */
 export type NavItem = { id: string; href: string; label: string }
@@ -35,7 +37,7 @@ function placeNavDot(nav: HTMLElement, dot: HTMLElement, instant: boolean) {
 }
 
 /**
- * The sticky glass pill: the monogram (BT) plus one link per nav item from 768px up; below
+ * The sticky glass pill: the monogram (BT) plus one link per nav item from 640px up; below
  * that, the monogram plus a menu button opening a native `<dialog>` glass sheet (D10, D14).
  */
 export function SiteHeader({
@@ -104,7 +106,7 @@ export function SiteHeader({
         <nav
           ref={navRef}
           aria-label="Sections"
-          className="relative hidden items-center gap-1 md:flex"
+          className="relative hidden items-center gap-1 sm:flex"
         >
           <span ref={dotRef} aria-hidden="true" className="nav-dot" />
           {items.map(({ id, href, label }) => (
@@ -118,18 +120,20 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <ThemeSwitch />
         <button
           type="button"
           ref={menuButtonRef}
           aria-haspopup="dialog"
+          aria-label="Menu"
           onClick={() => {
             closedByLinkPick.current = false
             dialogRef.current?.showModal()
             setMenuOpen(true)
           }}
-          className="rounded-pill px-3 py-1.5 md:hidden"
+          className="rounded-pill px-3 py-1.5 sm:hidden"
         >
-          Menu
+          <MenuIcon open={menuOpen} />
         </button>
       </Glass>
       <dialog

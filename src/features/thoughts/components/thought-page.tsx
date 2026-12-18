@@ -1,6 +1,9 @@
+import { ArrowLeft } from '@/components/icons/arrows'
 import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
+import { markdownComponents } from '@/components/markdown-components'
+import { Prose } from '@/components/prose'
 import { NotFoundPage } from '@/components/not-found-page'
 import { getThoughts } from '@/features/thoughts/lib/load-thought-bodies'
 import { toParagraphs } from '@/features/thoughts/lib/paragraphs'
@@ -53,7 +56,7 @@ export default function ThoughtPage({
         to="/#thoughts"
         className="text-meta text-accent underline-offset-4 hover:underline"
       >
-        ← Back to thoughts
+        <ArrowLeft /> Back to thoughts
       </Link>
       <h1
         id={THOUGHT_HEADING_ID}
@@ -68,9 +71,9 @@ export default function ThoughtPage({
       >
         {formatThoughtDate(thought.date, 'long')}
       </time>
-      <div className="text-body text-ink mt-8 space-y-4 [&_a]:text-accent [&_a]:underline [&_code]:text-ink-strong">
+      <Prose>
         {thought.format === 'md' ? (
-          <Markdown>{thought.body}</Markdown>
+          <Markdown components={markdownComponents}>{thought.body}</Markdown>
         ) : (
           toParagraphs(thought.body).map((p) => (
             <p key={p} className="whitespace-pre-line">
@@ -78,7 +81,7 @@ export default function ThoughtPage({
             </p>
           ))
         )}
-      </div>
+      </Prose>
     </article>
   )
 }

@@ -35,7 +35,9 @@ describe('routes', () => {
     expect(html).toContain('A first note')
     expect(html).toContain('2026-03-14')
     expect(html).toMatch(/<a href="\/#thoughts"/)
-    expect(html).toContain('<a href="https://example.com">the example site</a>')
+    expect(html).toMatch(
+      /<a href="https:\/\/example\.com" target="_blank" rel="noreferrer">the example site/,
+    )
     expect(html).toContain('<code>src/content/thoughts/</code>')
   })
 

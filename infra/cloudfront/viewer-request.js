@@ -2,6 +2,8 @@
 // Paste this whole file into the console; changing it means pasting it again.
 //
 // - Apex host -> 301 to the same path and query on https://www.budhilthijm.com
+// - /projects/<slug> (optional trailing slash) -> /projects/<slug>/index.html,
+//   the page the post-build script wrote with that project's own tags (D63)
 // - Last path segment without a file extension -> rewritten to /index.html
 // - Anything else passes through unchanged, so a missing asset gets a 404 (D37)
 
@@ -39,6 +41,12 @@ function handler(event) {
         },
       },
     }
+  }
+
+  var project = /^\/projects\/([^/.]+)\/?$/.exec(request.uri)
+  if (project) {
+    request.uri = '/projects/' + project[1] + '/index.html'
+    return request
   }
 
   var lastSegment = request.uri.split('/').pop()
