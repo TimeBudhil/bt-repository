@@ -13,6 +13,7 @@ export default {
     'KanjiVG',
   ],
   links: {},
+  preview: 'search-options.jpg',
   startDate: '2026-02',
   order: 1,
   featured: true,
