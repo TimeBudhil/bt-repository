@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { AppLink } from '@/components/app-link'
 
-/** A link to another page of this site; a plain router link until task 13 makes it real (R17.3). */
+/**
+ * A link to another page of this site or to a full URL, in `page.tsx` (R17.3).
+ * `to` must be a string literal: `tests/site-links.test.ts` checks each one (D72).
+ */
 export function SiteLink({
   to,
   children,
@@ -9,5 +12,5 @@ export function SiteLink({
   to: string
   children: ReactNode
 }) {
-  return <Link to={to}>{children}</Link>
+  return <AppLink href={to}>{children}</AppLink>
 }

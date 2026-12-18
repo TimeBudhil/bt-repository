@@ -39,6 +39,10 @@ export async function checkContent(): Promise<void> {
     module[getter]()
   }
   assertProjectImages(join(root, 'src/content/projects'))
+  const links = await importFromSrc<{ checkSiteLinks: () => void }>(
+    'src/app/check-site-links.ts',
+  )
+  links.checkSiteLinks()
 }
 
 if (import.meta.main) {

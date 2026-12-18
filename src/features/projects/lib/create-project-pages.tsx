@@ -5,6 +5,7 @@ import {
   type ReactElement,
 } from 'react'
 import Markdown from 'react-markdown'
+import { markdownComponents } from '@/components/markdown-components'
 import { figureImageClass } from '@/features/projects/components/figure'
 import { ProjectPage } from '@/features/projects/components/project-page'
 import type { ImageMeta } from '@/features/projects/types/image-meta'
@@ -57,6 +58,7 @@ export function createProjectPages({ md, tsx, images }: ProjectPageGlobs) {
             <ProjectPage project={project}>
               <Markdown
                 components={{
+                  ...markdownComponents,
                   img: ({ src, alt }) => {
                     const image = resolveImage(slug, src, images)
                     return (
