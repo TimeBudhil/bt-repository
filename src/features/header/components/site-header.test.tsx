@@ -38,3 +38,10 @@ describe('SiteHeader hide on scroll', () => {
     expect(html).not.toMatch(/<header[^>]*data-hidden/)
   })
 })
+
+describe('SiteHeader pill (R12.2)', () => {
+  it('uses the glass frosted mode', () => {
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? ''
+    expect(header).toMatch(/<div[^>]*data-glass="frosted"/)
+  })
+})

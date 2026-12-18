@@ -6,10 +6,12 @@
 
 **Covers:** R10.5, N2.6
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t01`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
-- [ ] R10.5's criterion holds: a scan finds the dark token block and no colour literal outside the tokens file
-- [ ] The blob blend token is `normal` in light and the P1a screen blend in dark (token test)
-- [ ] N2.6's criterion holds: each dark text token is at least 4.5:1 on each dark background token (contrast test)
+- [x] R10.5's criterion holds: a scan finds the dark token block and no colour literal outside the tokens file
+- [x] The blob blend token is `normal` in light and the P1a screen blend in dark (token test)
+- [x] N2.6's criterion holds: each dark text token is at least 4.5:1 on each dark background token (contrast test)
 - [ ] Setting `data-theme='dark'` by hand recolours every page, blobs, band, frosted surfaces and spill included (manual)
-- [ ] npm run check passes
+- [x] npm run check passes
+
+_Unverified:_ the data-theme=dark recolour item is a manual check by Budhil.

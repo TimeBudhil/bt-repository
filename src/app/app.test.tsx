@@ -97,7 +97,8 @@ describe('App', () => {
     const section = match![0]
     expect(section.match(/<svg/g)?.length).toBeGreaterThanOrEqual(1)
     const { email, github, linkedin } = getContact()
-    expect(section).toContain(`href="mailto:${escape(email)}"`)
+    expect(section).not.toContain('mailto:')
+    expect(section).toContain(escape(email))
     if (github) expect(section).toContain(`href="${escape(github)}"`)
     if (linkedin) expect(section).toContain(`href="${escape(linkedin)}"`)
   })

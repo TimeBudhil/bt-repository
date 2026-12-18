@@ -1,10 +1,9 @@
-import { ArrowRight } from '@/components/icons/arrows'
 import { Glass } from '@/components/glass/glass'
 import { scrollToContact } from '@/features/hero/lib/contact-scroll'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 
 /**
- * "Contact me" with an arrow in the shared liquid glass (D25, the one deliberate use outside the chrome, D18).
+ * "Contact me" in the shared glass's frosted mode (D25, D67), no arrow.
  * The app's pointer listener adds the Ripple to any button (R13.2); it lifts 2px on hover.
  */
 export function ContactMeButton() {
@@ -16,7 +15,7 @@ export function ContactMeButton() {
           onClick={() => scrollToContact(document, prefersReducedMotion())}
           className="text-ink-strong relative block rounded-full px-6 py-3 text-contact-me font-medium"
         >
-          Contact me <ArrowRight className="inline" />
+          Contact me
         </button>
       </Glass>
     </div>
