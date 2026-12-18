@@ -6,7 +6,7 @@
 
 **Covers:** R17.1, R17.2, R17.3, R17.4
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t13`)
 
 - [ ] R17.1 and R17.2 hold in render tests: an internal link is a router link with no `target`; an external one has `target="_blank"`, `rel="noreferrer"` and the icon
 - [ ] R17.3's criterion holds: SiteLink matches both for an internal and an external `to`
