@@ -11,9 +11,9 @@
 - [x] Render test: the header pill and Contact me button use the frosted mode (R12.2)
 - [x] Render test: the Contact me button holds no arrow (R12.3)
 - [x] Liquid-glass code is still present and no component uses it (scan)
-- [ ] R12.2's criterion holds in Chrome, Safari and Firefox: frosted, readable over the blobs, no edge bending (manual)
+- [x] R12.2's criterion holds in Chrome, Safari and Firefox: frosted, readable over the blobs, no edge bending (manual)
 - [ ] Resizing the window eases the pill with its fill following, and is instant under reduced motion (manual)
 - [ ] R12.3's criterion holds: clicking lands on Contact, hover lifts 2px, reduced motion jumps instantly (manual)
 - [x] npm run check passes
 
-_Unverified:_ the three manual items (Chrome/Safari/Firefox frosted look, pill resize easing, Contact me click/hover/reduced motion): manual check by Budhil.
+_Unverified:_ pill resize easing and Contact me click/hover/reduced motion: manual check by Budhil (frosted look confirmed 2026-12-17).
