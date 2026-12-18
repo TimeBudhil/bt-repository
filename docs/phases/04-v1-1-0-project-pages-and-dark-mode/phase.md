@@ -2,6 +2,7 @@
 
 _Written 2026-12-17 · closes R5.5, R6.2, R6.6, R8.5, R10.5, R10.6, R10.7, R10.8, R11.3, R12.2, R12.3, R13.6, R13.8, R15, R16, R17, R18 · checks N1.6, N1.7, N1.8, N2.6, N2.7, N2.8, N4.1, N5.3 · decisions D4, D6, D8, D9, D12, D14, D15, D16, D19, D20, D22, D23, D24, D25, D26, D27, D29, D34, D44, D47, D49, D53, D54, D55, D56, D57, D58, D59, D61, D62, D63, D64, D65, D66, D67, D68, D69, D70, D71, D72, D73, D74 · blocked by: 03 · status `🟡`_
 
+
 ## Problem Statement
 
 v1.0.0 is live, but a project is only a row on the main page: there is nowhere to show how it was built, and a shared project link previews as the site-wide card. The site has one light theme, so a visitor reading at night has no dark option. On phones the menu is a text button, its liquid-glass sheet is hard to read over the moving blobs, and text is on the small side. Blobs pop in at full strength at the bottom edge, the email item opens a mail client, arrows can render as emoji on iOS, and opening a thought feels slow on mobile.
@@ -19,7 +20,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 5. As a visitor, I want each featured project's title to link to its project page, so that I can read more (R6.2).
 6. As a visitor, I want a project's repo and demo, when it has them, as small ↗ links in its row, and no ↗ when it has none (R6.2).
 7. As a visitor, I want projects still listed featured-only, in content order, with period, summary and tech list as before (R6.2, D8).
-8. As a visitor, I want clicking the email item to copy the address and show "Copied" in place of the handle for 2s, so that I don't get thrown into a mail app (R6.6, D61).
+8. As a visitor, I want clicking the email item to copy the address and swap its copy icon for a checkmark for 2s, with the button keeping its size, so that I don't get thrown into a mail app (R6.6, D61).
 9. As a screen-reader user, I want "Copied" announced, and the copy button to have an accessible name (R6.6, N2.8).
 10. As a visitor whose browser blocks the clipboard, I want the address selected instead, so that I can copy it myself (R6.6).
 11. As a visitor, I want blobs to fade in from nothing over about 1.5s, on load and every time one re-enters from below, so that none pops in (R8.5).
@@ -71,7 +72,7 @@ Each project gets its own folder and project page at `/projects/:slug`, written 
 
 - **Mobile header (R5.5):** the existing `<dialog>` sheet (D14) stays; the "Menu" text becomes an SVG hamburger/✕ icon button with an accessible name, and the theme switch sits beside it below 640px (D53).
 - **Projects row (R6.2):** the title becomes a router link to `/projects/<slug>`; repo and demo become small SVG ↗ links (D62).
-- **Copy button (R6.6):** the email item becomes a button (D61) using the Clipboard API, with "Copied" in an `aria-live` region and a selection fallback on rejection.
+- **Copy button (R6.6):** the email item becomes a button (D61) using the Clipboard API, swapping the copy icon for an SVG checkmark for 2s with the handle and width unchanged, "Copied" in a visually hidden `aria-live` region, and a selection fallback on rejection.
 - **Blob fade (R8.5):** the updraft's pure blob function gains an opacity ramp from 0 to full over the first ~1.5s of each lap, so a re-entry starts at 0 too; reduced motion keeps its frozen frame (D9, D20).
 - **Dark theme (R10.5, D6, D65):** one `[data-theme='dark']` block in the tokens file holds the P1a values, including the blob screen blend as a token (`normal` in light), the nav hover/active, contact hover, band, grain, spill and glass tokens. Components don't change for it. Source of the values: the prototype `../prototypes/d60-dark-type-glass`, P1a plus its shared dark block.
 - **Theme switch and persistence (R10.6–R10.8, D16, D70):** the switch lives at the right end of the header pill, writes `localStorage['theme']` and flips `data-theme` on `<html>`. An inline script in `index.html` applies a stored `dark` before first paint; with nothing stored, or storage blocked, the page is light whatever the OS says.
