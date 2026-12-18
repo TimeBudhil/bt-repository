@@ -7,7 +7,7 @@
 
 **Covers:** R16.1, R16.2
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t12`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] Render test: a row with a preview names it and a row without one renders nothing extra
 - [x] Pure test: the preview position follows the pointer with an offset and is clamped inside the viewport
