@@ -7,13 +7,12 @@
 
 **Covers:** R6.6, N2.8 [copy button]
 
-**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
+**Status:** `✅` verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] R6.6's criterion holds in a render test: click calls `clipboard.writeText` with the address, the checkmark replaces the copy icon with the handle text unchanged, and Copied is in an `aria-live` region
 - [x] A rejected write selects the address (render test)
 - [x] The item has no `href` (render test)
 - [x] N2.8's criterion holds for the copy button: it has an accessible name (render test)
 - [x] The checkmark returns to the copy icon after 2s (fake-timer test)
-- [ ] The button width does not change when copied (manual)
-  _Unverified:_ manual check by Budhil
+- [x] The button width does not change when copied (manual)
 - [x] npm run check passes
