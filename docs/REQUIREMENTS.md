@@ -121,13 +121,13 @@ _Last updated: 2026-12-17_
 | R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
 | R11.3 | Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass | `✅` |
 
-### R12: Band and glass `🟡`
+### R12: Band and glass `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `✅` |
-| R12.2 | The header pill and the Contact me button use the original liquid glass (D25) in the light theme and the frosted fill of D67 in the dark theme; when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render liquid glass in light and frosted in dark, readable over the blobs; resizing the window animates the pill's size with no stretched or misaligned fill | `🟡` |
-| R12.3 | A "Contact me" glass button (liquid in light, frosted in dark, D67; no arrow in either theme) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `🟡` |
+| R12.2 | The header pill and the Contact me button use the original liquid glass (D25) in the light theme and the frosted fill of D67 in the dark theme; when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render liquid glass in light and frosted in dark, readable over the blobs; resizing the window animates the pill's size with no stretched or misaligned fill | `🔵` |
+| R12.3 | A "Contact me" glass button (liquid in light, frosted in dark, D67; no arrow in either theme) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `🔵` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
 ### R13: Micro-animations `🟡`
