@@ -6,7 +6,7 @@
 
 **Covers:** R13.6, N1.6
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t14`)
 
 - [x] Pure test: main page to project page gives open, and back gives back (transition kind)
 - [x] The spill reads the `--spill` token and no colour literal (token scan)
