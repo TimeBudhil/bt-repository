@@ -100,7 +100,7 @@ _Last updated: 2026-12-17_
 | R9.7 | Uploaded files carry Cache-Control by type: hashed `/assets/*` one year immutable, `index.html` no-cache, `/fonts/*` one week | `curl -I` on production shows `max-age=31536000, immutable`, `no-cache` and `max-age=604800` on those three | `✅` |
 | R9.8 | A missing file returns 404, not 403 | `curl -I https://www.budhilthijm.com/assets/nope.js` returns 404 | `✅` |
 
-### R10: Dark theme `🔵`
+### R10: Dark theme `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -109,9 +109,9 @@ _Last updated: 2026-12-17_
 | R10.3 | _Retired 2026-12-07: moved to S10._ | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches the theme | `⬜` |
 | R10.4 | _Retired 2026-12-07: moved to S11._ | After choosing dark, a reload renders dark with no flash of light | `⬜` |
 | R10.5 | One `[data-theme='dark']` token block (R4.2) recolours the whole page, blobs and glass included, with no component edits; its values are D65's P1a dusk palette, the blobs' screen blend included as a token | Setting the attribute recolours every page; the token check finds no colour literal outside the tokens file | `✅` |
-| R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `🔵` |
-| R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `🔵` |
-| R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `🔵` |
+| R10.6 | The site loads in the light theme whatever the OS colour-scheme setting (D16) | With the OS set to dark, a first visit renders light | `✅` |
+| R10.7 | A theme switch (sun/moon icon button) at the right end of the header pill, on every page and width, flips light and dark; keyboard-operable, with `aria-pressed` matching the theme | Clicking it or pressing Enter on it flips `data-theme`; `aria-pressed` matches; it shows at 375px and 1280px | `✅` |
+| R10.8 | The visitor's theme choice is remembered and applied before first paint | After choosing dark, a reload renders dark with no flash of light | `✅` |
 
 ### R11: Typography `✅`
 
@@ -121,13 +121,13 @@ _Last updated: 2026-12-17_
 | R11.2 | Name and project titles at weight 500, tracking −0.015em and 1.1× their scale size; quotes in italic | Computed styles on the main page match | `✅` |
 | R11.3 | Text sizes go up one step across the type scale for readability, with the section labels four steps up; Newsreader stays (D66) | Body text and section labels compute to 1.1875rem at 375px and 1280px; N1.1 and N3.2 still pass | `✅` |
 
-### R12: Band and glass `🔵`
+### R12: Band and glass `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | R12.1 | A solid band (`--bg-top` at 50%) sits behind all text from the hero to Contact, running 6rem past the container on md+ (0.75rem on phones) and fading over 4rem at the sides and 5rem top and bottom | At 1280px and 375px every line of text sits on the solid part of the band | `✅` |
-| R12.2 | The header pill and the Contact me button use the original liquid glass (D25) in the light theme and the frosted fill of D67 in the dark theme; when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render liquid glass in light and frosted in dark, readable over the blobs; resizing the window animates the pill's size with no stretched or misaligned fill | `🔵` |
-| R12.3 | A "Contact me" glass button (liquid in light, frosted in dark, D67; no arrow in either theme) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `🔵` |
+| R12.2 | The header pill and the Contact me button use the original liquid glass (D25) in the light theme and the frosted fill of D67 in the dark theme; when the window resizes, the pill eases to its new size and its fill follows (instant under reduced motion) | In Chrome, Safari and Firefox the pill and button render liquid glass in light and frosted in dark, readable over the blobs; resizing the window animates the pill's size with no stretched or misaligned fill | `✅` |
+| R12.3 | A "Contact me" glass button (liquid in light, frosted in dark, D67; no arrow in either theme) under the status line scrolls smoothly to Contact, centred in view, and lifts 2px on hover | Clicking it lands on Contact; the button holds no arrow; under reduced motion the jump is instant | `✅` |
 | R12.4 | Hovering a contact item fades in (200ms) a pill in the glass's colour, with no flicker | Moving the mouse on and off an item repeatedly shows no flicker | `✅` |
 
 ### R13: Micro-animations `🟡`
@@ -141,7 +141,7 @@ _Last updated: 2026-12-17_
 | R13.5 | Pressing a thought row sinks it 4px and scales it to 0.98, springing back on release; a mouse click leaves no highlight on the title, while keyboard focus keeps its ring | Mouse press sinks the row and leaves no outline or selection; Tab still shows the focus ring | `✅` |
 | R13.6 | Opening a thought or a project reveals it in a circle growing from the upper left; going back spills terracotta `#f07533` from the upper left, then reveals home, fast enough to meet N1.6 | Opening and leaving a thought and a project shows both transitions | `⬜` |
 | R13.7 | Under reduced motion every micro-animation is off or instant except colour fades | With the OS setting on, no hover, press, click, dot or page transition moves | `✅` |
-| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `🔵` |
+| R13.8 | Every arrow (`↗`, `→`) and icon is an inline SVG, never a text glyph, so no platform renders it as an emoji (D62) | A check finds no `↗` or `→` character in `src/` components; on iOS the project and contact arrows render as line icons | `✅` |
 
 ### R14: Deploy guide `✅`
 
