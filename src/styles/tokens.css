@@ -1,6 +1,7 @@
 /* Every visual value lives here (D6). Components use only the token-backed
    utilities below. A theme is a [data-theme='name'] block overriding these. */
 :root {
+  color-scheme: light;
   /* Page background */
   --bg-top: #f4ebdc;
   --bg-mid: #efe1cb;
