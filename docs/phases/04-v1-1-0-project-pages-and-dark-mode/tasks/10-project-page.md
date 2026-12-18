@@ -6,7 +6,7 @@
 
 **Covers:** R15.3, R15.4, R15.6, R6.2
 
-**Status:** `⬜` ready
+**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t10`)
 
 - [ ] R15.3 and R15.4 hold in render tests: the Markdown and TSX fixtures render with the shared header, and `/projects/nope` shows the 404
 - [ ] R15.6's criterion holds in a render test: tab title, no robots meta, back link to `/#projects`, focus on the heading
