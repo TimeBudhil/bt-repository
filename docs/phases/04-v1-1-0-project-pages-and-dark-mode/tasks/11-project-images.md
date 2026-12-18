@@ -6,7 +6,7 @@
 
 **Covers:** R15.5, N1.7
 
-**Status:** `🟡` in progress (branch `phase/04-v1-1-0-project-pages-and-dark-mode-t11`)
+**Status:** `🔵` built, not verified (branch `phase/04-v1-1-0-project-pages-and-dark-mode`)
 
 - [x] R15.5's criterion holds: fixtures with a missing image and a missing alt each fail naming the file
 - [x] N1.7's criterion holds: a fixture image over 300 KB fails the check

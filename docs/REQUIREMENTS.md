@@ -151,7 +151,7 @@ _Last updated: 2026-12-17_
 | R14.2 | The deploy guide is gitignored | `git check-ignore docs/DEPLOY.md` prints the path | `✅` |
 | R14.3 | The deploy guide ends with a verification checklist: the `curl` checks of R9.4–R9.8, N4.3, N4.4 and N7.1 | Each check in the list is a copy-pasteable command with its expected result | `✅` |
 
-### R15: Project pages `🟡`
+### R15: Project pages `🔵`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
@@ -159,7 +159,7 @@ _Last updated: 2026-12-17_
 | R15.2 | Each folder holds exactly one of `page.md` or `page.tsx` | A folder with neither, or with both, fails `npm run build` naming the folder | `✅` |
 | R15.3 | `/projects/:slug` renders `page.md` as Markdown (relative image paths such as `images/x.png` resolve) or lazy-loads `page.tsx`; an unknown slug shows the 404 | One `.md` and one `.tsx` project both render; `/projects/nope` shows the 404; build output puts project page bodies in separate chunks | `✅` |
 | R15.4 | Shared blocks `<ProjectPage>` (title, dates, tech, repo/demo links), `<Step title>`, `<Figure src alt caption>` and `<SiteLink to>` build `page.tsx`; `page.md` gets the same header and figure styling (D56) | A `page.tsx` using all four blocks renders; a `page.md` project shows the same header | `✅` |
-| R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `🟡` |
+| R15.5 | Every image needs alt text; an image referenced in `page.md` or `project.ts` that doesn't exist fails the build | A missing alt or a missing image file fails `npm run build` naming the file | `🔵` |
 | R15.6 | A project page sets its tab title `<project title> · <profile name>`, has no `noindex`, links back to `/#projects`, and focus lands on its heading on open (D58) | The tab shows the project title; the page head has no robots meta; the back link lands on Projects | `✅` |
 
 ### R16: Project previews `⬜`
@@ -244,7 +244,7 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N1.4 | The webfont doesn't hold up first paint: `font-display: swap` and the roman file preloaded | Preload tag present in the built `index.html`; N1.1's LCP stays under 2.5s | `✅` |
 | N1.5 | Micro-animations change only `transform` and `opacity` and never toggle `backdrop-filter` | A 10s trace while clicking and scrolling shows no long task over 50ms | `✅` |
 | N1.6 | Opening a thought or project feels as quick as a typical mobile site: page code is prefetched and the transition is shortened | On a phone (or Chrome mid-tier mobile throttling), the thought's heading is on screen within 300ms of the tap | `🟡` |
-| N1.7 | Project images stay light: each ≤ 300 KB, with width and height set and `loading="lazy"` below the fold | A check fails on any image over 300 KB; Lighthouse shows no CLS from project images | `🟡` |
+| N1.7 | Project images stay light: each ≤ 300 KB, with width and height set and `loading="lazy"` below the fold | A check fails on any image over 300 KB; Lighthouse shows no CLS from project images | `🔵` |
 | N1.8 | Project pages load fast on phones, and project code stays out of the main bundle | Lighthouse mobile Performance ≥ 95 on a production project page; N1.2 still passes | `⬜` |
 
 ### N2: Accessibility `🟡`
