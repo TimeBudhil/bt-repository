@@ -166,7 +166,7 @@ _Last updated: 2026-12-17_
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
-| R16.1 | On pointer devices from 640px up, hovering or focusing a project row fades in its preview image beside the row (200ms); a project without a preview shows none | Hovering and Tab-focusing a row shows its preview; under reduced motion it appears without a fade | `🟡` |
+| R16.1 | On pointer devices from 640px up, hovering a project row fades in its preview image (200ms) at the mouse pointer, following it while over the row and kept inside the viewport; keyboard focus shows it beside the row; a project without a preview shows none | Hovering a row shows its preview at the pointer and it follows the mouse; Tab-focusing a row shows it beside the row; near the viewport edge it stays fully on screen; under reduced motion it appears without a fade | `🟡` |
 | R16.2 | Below 640px or on touch-only devices, each project row shows its preview as a small inline thumbnail (D59) | At 375px each row with a preview shows the thumbnail; no hover is needed | `🟡` |
 
 ### R17: Site links `✅`
@@ -361,7 +361,7 @@ _Skipped areas:_ Reliability: a static host, with no failure modes of its own to
 - **D56:** `page.tsx` is built from shared blocks (`ProjectPage`, `Step`, `Figure`, `SiteLink`), is lazy-loaded and receives the parsed project.
 - **D57:** Site links are plain Markdown links in thoughts and `page.md` and `<SiteLink to>` in TSX: site paths stay in the tab with the transition, full URLs open a new tab with ↗, and a link to a missing page fails the check.
 - **D58:** Project pages are indexable (no `noindex`); only thought pages stay out of search (D39).
-- **D59:** The project preview shows on hover and focus for pointer devices from 640px up, and as a small inline thumbnail below 640px or on touch-only devices.
+- **D59:** The project preview shows on hover at the mouse pointer (following it) and on keyboard focus beside the row, for pointer devices from 640px up, and as a small inline thumbnail below 640px or on touch-only devices.
 - **D60:** One prototype round in `../prototypes` picks the dark palette (O3), the font and the larger text sizes (O6), and whether the glass sheet gets a more solid fill (O7), before the rows they block are built.
 - **D61:** The Contact email is a copy button with a copy icon, never a `mailto:` link.
 - **D62:** Arrows and icons are inline SVGs, never text glyphs.
