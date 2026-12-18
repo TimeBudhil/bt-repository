@@ -36,6 +36,10 @@ export async function checkContent(): Promise<void> {
     const module = await importFromSrc<Record<string, () => unknown>>(loader)
     module[getter]()
   }
+  const links = await importFromSrc<{ checkSiteLinks: () => void }>(
+    'src/app/check-site-links.ts',
+  )
+  links.checkSiteLinks()
 }
 
 if (import.meta.main) {
