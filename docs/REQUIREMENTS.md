@@ -277,13 +277,13 @@ Budhil's own list: not requirements yet. An idea becomes a Stretch item or an R 
 | N4.3 | robots.txt lets search engines crawl and tells known AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot and similar) to stay out | Production `/robots.txt` has `Disallow: /` for each listed AI crawler and none for Googlebot or Bingbot | `✅` |
 | N4.4 | Thought pages are kept out of search results by a robots `noindex` meta tag the thought page adds | On production, an open `/thoughts/<slug>` has `<meta name="robots" content="noindex">` in its head (devtools, or Search Console URL inspection); the main page has none | `✅` |
 
-### N5: Maintainability `🟡`
+### N5: Maintainability `✅`
 
 | ID | Requirement | Acceptance criterion | Status |
 |----|-------------|----------------------|--------|
 | N5.1 | Pure seams have unit tests | Vitest covers every `parseX`, the section registry, `blobPosition` and the contrast check | `✅` |
 | N5.2 | README explains the three cheap changes | README has sections for adding a section, editing content and changing the theme | `✅` |
-| N5.3 | README explains adding a project: the folder, `project.ts`, `page.md` or `page.tsx`, images, the optional `og.png`, and site links | Following it adds a project that renders, appears on the main page when featured, and passes `npm run check` | `🟡` |
+| N5.3 | README explains adding a project: the folder, `project.ts`, `page.md` or `page.tsx`, images, the optional `og.png`, and site links | Following it adds a project that renders, appears on the main page when featured, and passes `npm run check` | `✅` |
 
 ### N6: Cost `✅`
 
