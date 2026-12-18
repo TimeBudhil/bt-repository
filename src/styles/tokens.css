@@ -103,6 +103,8 @@
   --duration-thought-press: 90ms;
   --scale-thought-press: 0.98;
   --duration-nudge: 200ms;
+  --icon-arrow-size: 1em;
+  --icon-arrow-drop: -0.1em;
   --nudge-link-x: 3px;
   --nudge-link-y: -3px;
   --nudge-arrow-from-x: -6px;
@@ -246,6 +248,8 @@
   --duration-nudge-time: var(--duration-nudge);
   --duration-ripple-time: var(--duration-ripple);
   --duration-ring-time: var(--duration-ring);
+  --spacing-icon-arrow-size: var(--icon-arrow-size);
+  --spacing-icon-arrow-drop: var(--icon-arrow-drop);
   --spacing-nudge-link-x: var(--nudge-link-x);
   --spacing-nudge-link-y: var(--nudge-link-y);
   --spacing-nudge-arrow-from-x: var(--nudge-arrow-from-x);

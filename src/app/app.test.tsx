@@ -86,7 +86,7 @@ describe('App', () => {
       const href = projectLink(project.links)
       if (href) {
         expect(projects).toContain(`href="${escape(href)}"`)
-        expect(projects).toContain('↗')
+        expect(projects).toContain('<svg')
       }
     }
   })

@@ -15,7 +15,7 @@ describe('ContactItems', () => {
         contact={{ ...contact, github: 'https://github.com/jane' }}
       />,
     )
-    expect(html.match(/<svg/g)).toHaveLength(4)
+    expect(html.match(/fill-current/g)).toHaveLength(3)
     for (const text of ['Gmail', 'LinkedIn', 'GitHub', 'jane@example.com'])
       expect(html).toContain(text)
   })
@@ -23,7 +23,7 @@ describe('ContactItems', () => {
   it('renders no GitHub item for a blank GitHub value', () => {
     const html = renderToStaticMarkup(<ContactItems contact={contact} />)
     expect(html).not.toContain('GitHub')
-    expect(html.match(/<svg/g)).toHaveLength(3)
+    expect(html.match(/fill-current/g)).toHaveLength(2)
   })
 
   it('opens external items in a new tab with screen-reader text, not mailto', () => {
