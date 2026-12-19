@@ -32,7 +32,7 @@ What I have currently doesn't differ too much from this initial container diagra
 
 ![Latest Container Diagram](images/container.png)
 
-Now, to the fun stuff. What does the application look like?
+Now, to a more concrete look at what we've created. Here's what the application looks like:
 
 ![The dictionary's home page: a search box under the 辞 logo, with the word of the day, 写生 (sketching), below it](images/home.jpg)
 
