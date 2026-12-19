@@ -79,10 +79,10 @@ describe('project page route', () => {
     }
   })
 
-  it('has a back link to Projects, a focusable heading and no band (D29)', async () => {
+  it('has a back link to Projects, a focusable heading and the band', async () => {
     const html = await render('/projects/valid-md')
     expect(html).toMatch(/<a [^>]*href="\/#projects"/)
     expect(html).toMatch(/<h1[^>]*id="project-heading"[^>]*tabindex="-1"/)
-    expect(html).not.toContain('data-band')
+    expect(html.match(/data-band/g)).toHaveLength(1)
   })
 })

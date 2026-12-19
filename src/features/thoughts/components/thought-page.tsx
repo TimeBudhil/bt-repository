@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
 import { markdownComponents } from '@/components/markdown-components'
+import { Band } from '@/components/band'
 import { Prose } from '@/components/prose'
 import { NotFoundPage } from '@/components/not-found-page'
 import { getThoughts } from '@/features/thoughts/lib/load-thought-bodies'
@@ -51,37 +52,39 @@ export default function ThoughtPage({
   if (!thought) return <NotFoundPage />
 
   return (
-    <article data-page className="max-w-reading pt-hero pb-section">
-      <Link
-        to="/#thoughts"
-        className="text-meta text-accent underline-offset-4 hover:underline"
-      >
-        <ArrowLeft /> Back to thoughts
-      </Link>
-      <h1
-        id={THOUGHT_HEADING_ID}
-        tabIndex={-1}
-        className="text-title text-ink-strong mt-6 font-semibold outline-none"
-      >
-        {thought.title}
-      </h1>
-      <time
-        dateTime={thought.date}
-        className="text-meta text-ink-muted mt-1 block tabular-nums"
-      >
-        {formatThoughtDate(thought.date, 'long')}
-      </time>
-      <Prose>
-        {thought.format === 'md' ? (
-          <Markdown components={markdownComponents}>{thought.body}</Markdown>
-        ) : (
-          toParagraphs(thought.body).map((p) => (
-            <p key={p} className="whitespace-pre-line">
-              {p}
-            </p>
-          ))
-        )}
-      </Prose>
-    </article>
+    <Band>
+      <article data-page className="pt-hero pb-section">
+        <Link
+          to="/#thoughts"
+          className="text-meta text-accent underline-offset-4 hover:underline"
+        >
+          <ArrowLeft /> Back to thoughts
+        </Link>
+        <h1
+          id={THOUGHT_HEADING_ID}
+          tabIndex={-1}
+          className="text-title text-ink-strong mt-6 font-semibold outline-none"
+        >
+          {thought.title}
+        </h1>
+        <time
+          dateTime={thought.date}
+          className="text-meta text-ink-muted mt-1 block tabular-nums"
+        >
+          {formatThoughtDate(thought.date, 'long')}
+        </time>
+        <Prose>
+          {thought.format === 'md' ? (
+            <Markdown components={markdownComponents}>{thought.body}</Markdown>
+          ) : (
+            toParagraphs(thought.body).map((p) => (
+              <p key={p} className="whitespace-pre-line">
+                {p}
+              </p>
+            ))
+          )}
+        </Prose>
+      </article>
+    </Band>
   )
 }

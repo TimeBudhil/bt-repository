@@ -71,16 +71,17 @@ describe('routes', () => {
     expect(html).toContain('id="about"')
   })
 
-  it('puts the Band behind the Hero and every section on the main page only (D18, D29)', async () => {
+  it('puts the Band behind the Hero and every section on the main page, and once on a thought page (D18)', async () => {
     const home = await render('/')
     expect(home.match(/data-band/g)).toHaveLength(1)
     const band = home.indexOf('data-band')
     expect(band).toBeLessThan(home.indexOf('<h1'))
     expect(band).toBeLessThan(home.indexOf('id="about"'))
     expect(band).toBeLessThan(home.indexOf('id="contact"'))
-    for (const path of ['/thoughts/first-note', '/nope']) {
-      expect(await render(path)).not.toContain('data-band')
-    }
+    expect(
+      (await render('/thoughts/first-note')).match(/data-band/g),
+    ).toHaveLength(1)
+    expect(await render('/nope')).not.toContain('data-band')
   })
 
   it('gives the thought heading and the Thoughts section a focus target (N2.5)', async () => {
