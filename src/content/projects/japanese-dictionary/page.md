@@ -2,7 +2,6 @@ A Japanese-English dictionary built for language learners, in the spirit of jish
 
 
 
-
 In my language learning journey, jisho.org (webapp) and shirabe jisho (ios app) as well as anki and yomitan have been fundamental to finding & learning new vocabulary. The difficulty in using them for me has always been a lack of unity in the experience. 
 
 If I wanted to learn new vocabulary through a novel I'm reading, I would take a photo with google translate (to get a copyable text) then paste that into Jisho.org, use Yomitan to save that into my Anki deck. Which is relatively effective, however those tiny barriers add up and I get in my own way of progress for the sake of vocabulary mining. When in some cases, simply reading and trying to figure out the meaning from context on my own without consulting a dictionary is also a very strong way to get familiar with the language—especially with books that are matched to my level that introduce words initially with furigana. 
