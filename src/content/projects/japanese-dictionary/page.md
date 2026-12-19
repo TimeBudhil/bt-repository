@@ -10,7 +10,7 @@ So, there were some issues in the primary resource → saved vocabulary pipeline
 
 The first step of creating such a multi-functional application is to first create the basis that allows for those possibilities, and so I made the dictionary.
 
-This project started in the midst of my masters program, when I had yet to learn software architecture, so my first architectural designs were poor, and my current ones are more structurally sound. Here is my first diagram:
+This project started in the early portion of my masters program, when I had yet to learn software architecture. As a result, my first architectural designs were poor, although my current ones are more structurally sound. Here is my first diagram:
 ![First Architectural Diagram (April 2026)](images/initial_architecture_diagram.png)
 
 Take a good look. What are this design's strengths? What are its weaknesses? It's a simple modular architecture enabling extensibility & maintainability.
