@@ -28,7 +28,7 @@ export function ProjectPage({
   ].filter((link) => link.href)
 
   return (
-    <article data-page className="max-w-reading pt-hero pb-section">
+    <article data-page className="pt-hero pb-section">
       <Link
         to="/#projects"
         className="text-meta text-accent underline-offset-4 hover:underline"

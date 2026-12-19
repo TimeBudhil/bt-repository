@@ -280,6 +280,8 @@ describe('built project image variants (N1.7, N1.8, D73)', () => {
     const code = loaderCode()
     expect(code).toMatch(/-640\.webp 640w/)
     expect(code).toMatch(/-1080\.webp 1080w/)
-    expect(code).toContain('min(65ch, calc(100vw - 2 * 1.5rem))')
+    expect(code).toContain(
+      'min(calc(56rem - 2 * 1.5rem), calc(100vw - 2 * 1.5rem))',
+    )
   })
 })
