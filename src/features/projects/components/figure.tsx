@@ -13,6 +13,7 @@ export function ProjectImage({
   srcSet,
   sizes,
   priority,
+  maxWidth,
 }: {
   src: string | undefined
   alt: string | undefined
@@ -21,6 +22,8 @@ export function ProjectImage({
   srcSet?: string
   sizes?: string
   priority?: boolean
+  /** A CSS width the image is capped at, from a Markdown image's `w=` option. */
+  maxWidth?: string
 }) {
   return (
     <img
@@ -34,6 +37,7 @@ export function ProjectImage({
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       className={figureImageClass}
+      style={maxWidth ? { width: maxWidth } : undefined}
     />
   )
 }

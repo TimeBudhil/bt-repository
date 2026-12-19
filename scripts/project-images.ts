@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { root } from './import-from-src.ts'
+import { parseImageLayout } from '../src/features/projects/lib/image-layout.ts'
 
 export const IMAGE_LIMIT_BYTES = 300 * 1024
 
@@ -14,10 +15,16 @@ const shown = (path: string) => relative(root, path)
 
 /** Markdown `![alt](src)` images and `<Figure ... />` tags in a page file. */
 function pageImages(file: string, text: string) {
-  const found: { alt: string | undefined; src: string | undefined }[] = []
+  const found: {
+    alt: string | undefined
+    src: string | undefined
+    title?: string
+  }[] = []
   if (file.endsWith('.md')) {
-    for (const m of text.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]*)/g)) {
-      found.push({ alt: m[1], src: m[2] })
+    for (const m of text.matchAll(
+      /!\[([^\]]*)\]\(\s*<?([^)\s>]*)>?(?:\s+"([^"]*)")?/g,
+    )) {
+      found.push({ alt: m[1], src: m[2], title: m[3] })
     }
   } else {
     for (const m of text.matchAll(/<Figure\b[^>]*?\/?>/gs)) {
@@ -39,11 +46,17 @@ export function checkProjectFolder(dir: string): string[] {
   for (const name of ['page.md', 'page.tsx']) {
     const file = join(dir, name)
     if (!existsSync(file)) continue
-    for (const { alt, src } of pageImages(file, readFileSync(file, 'utf8'))) {
+    for (const { alt, src, title } of pageImages(
+      file,
+      readFileSync(file, 'utf8'),
+    )) {
       if (!alt?.trim()) {
         problems.push(
           `${shown(file)}: image ${src ?? '(dynamic)'} has no alt text`,
         )
+      }
+      for (const problem of parseImageLayout(title).problems) {
+        problems.push(`${shown(file)}: image ${src ?? '(dynamic)'}: ${problem}`)
       }
       if (src && !REMOTE.test(src) && !existsSync(join(dir, src))) {
         problems.push(`${shown(file)}: image ${src} does not exist`)

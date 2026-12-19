@@ -73,4 +73,24 @@ describe('project page', () => {
       expect(tag).toContain('sizes="90vw"')
     }
   })
+
+  it('lays adjacent images out as a row and caps widths from the title', async () => {
+    const page = createProjectPages({
+      md: {
+        '/c/p/page.md': async () =>
+          '![One](images/a.jpg "w=15rem gap=2rem")\n![Two](images/a.jpg "w=15rem")\n\n![Solo](images/a.jpg)',
+      },
+      tsx: {},
+      images: { '/c/p/images/a.jpg': { src: '/a.jpg', width: 10, height: 20 } },
+    })
+    await page.preload('p')
+    const html = renderToString(
+      <MemoryRouter>
+        <Suspense fallback="FALLBACK">{page('p', project)}</Suspense>
+      </MemoryRouter>,
+    )
+    expect(html).toMatch(/<div class="flex flex-wrap[^"]*" style="gap:2rem">/)
+    expect(html).toContain('width:15rem')
+    expect(html.match(/<div class="flex flex-wrap/g)).toHaveLength(1)
+  })
 })
