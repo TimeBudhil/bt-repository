@@ -6,11 +6,11 @@ If I wanted to learn new vocabulary through a novel I'm reading, I would take a 
 
 There are already similar tools: Mekuru for android, MaruReader, Yomiomi, Yomiwa (ocr), but some have too many paywalls, and others are just difficult to use.
 
-So, there were some issues in the primary resource $\rightarrow$ saved vocabulary pipelines (OCR, yomitan integration), matching my level to new primary resources, ease of use of different tools, and pricing of those tools. As such, I set out to create my own version of those applications to boost my learning—not only in language learning, but also to deepen my knowledge of software architecture and the software/product development life cycle.
+So, there were some issues in the primary resource → saved vocabulary pipelines (OCR, yomitan integration), matching my level to new primary resources, ease of use of different tools, and pricing of those tools. As such, I set out to create my own version of those applications to boost my learning—not only in language learning, but also to deepen my knowledge of software architecture and the software/product development life cycle.
 
 The first step of creating such a multi-functional application is to first create the basis that allows for those possibilities, and so I made the dictionary.
 
-This project started in the midst of my masters program, when I had yet to learn software architecture, so my first architectural designs were poor, and my current ones are less poor.
+This project started in the midst of my masters program, when I had yet to learn software architecture, so my first architectural designs were poor, and my current ones are more structurally sound. Here is my first diagram:
 ![First Architectural Diagram (April 2026)](images/initial_architecture_diagram.png)
 
 Take a good look. What are this design's strengths? What are its weaknesses? It's a simple modular architecture enabling extensibility & maintainability.
@@ -24,7 +24,7 @@ Yet despite being my first draft, I ended up implementing this version of the ap
 
 While naive in my initial designs, it's precisely this forward-facing initiative that is vital to learning.
 
-![Updated Container Diagram](images/container_diagram_v3.JPG)
+![Updated Container Diagram](images/container_diagram_v3.JPG 'w=40rem')
 
 This is more "zoomed out" looking at a bigger scale. I realized that manually updating the dictionary from upstream resources would be difficult and so the "updater component" came to be. "API Backend" (now "japanese-dictionary-services") includes now all the business logic: the parsing, normalization, searching, ranking, lists, and other features I had not thought up at the time.
 
