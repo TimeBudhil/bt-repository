@@ -12,3 +12,5 @@ As such, our next phase is prototyping. The goal of this is to identify & refine
 While I have made some prototypes, I will only share results after the MVP is built. 
 
 Come back at a later date for more updates for this application! 
+
+Questions? [Get in touch](/#contact).
