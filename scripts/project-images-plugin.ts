@@ -20,16 +20,19 @@ const QUERY = '?image-meta'
 export const VARIANT_WIDTHS = [640, 1080]
 const WEBP_QUALITY = 80
 
-/** The `sizes` of a project image: the reading column, or the screen less its
- * gutters, read from the tokens file so it follows the layout (N1.8). */
+/** The `sizes` of a project image: the page container (the home page's width,
+ * less its gutters) or the screen less its gutters, read from the tokens file
+ * so it follows the layout (N1.8). */
 export function imageSizes(): string {
   const css = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8')
   const token = (name: string) =>
     new RegExp(`--${name}:\\s*([^;]+);`).exec(css)?.[1].trim()
-  const reading = token('size-reading')
+  const container = token('size-container')
   const gutter = token('space-gutter')
-  if (!reading || !gutter) throw new Error('tokens.css lacks reading or gutter')
-  return `min(${reading}, calc(100vw - 2 * ${gutter}))`
+  if (!container || !gutter) {
+    throw new Error('tokens.css lacks container or gutter')
+  }
+  return `min(calc(${container} - 2 * ${gutter}), calc(100vw - 2 * ${gutter}))`
 }
 
 /** The widths to emit for a source `width` wide, smallest first. */
@@ -59,7 +62,12 @@ export function projectImages(): Plugin {
         this.error(`${file}: image is over 300 KB, compress or resize it`)
       }
       const bytes = await readFile(file)
-      const { width, height } = imageSize(bytes)
+      const size = imageSize(bytes)
+      // EXIF orientations 5-8 turn the photo a quarter turn: browsers and
+      // sharp's `.rotate()` show it that way, so the stored size swaps.
+      const turned = (size.orientation ?? 1) >= 5
+      const width = turned ? size.height : size.width
+      const height = turned ? size.width : size.height
       const meta: {
         width: number
         height: number
@@ -76,6 +84,7 @@ export function projectImages(): Plugin {
         for (const w of variantWidths(width)) {
           const fileName = `assets/${stem}-${hash}-${w}.webp`
           const source = await sharp(bytes)
+            .rotate() // apply EXIF orientation (phone photos)
             .resize({ width: w, withoutEnlargement: true })
             .webp({ quality: WEBP_QUALITY })
             .toBuffer()
